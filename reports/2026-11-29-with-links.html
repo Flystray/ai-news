@@ -108,9 +108,6 @@
   <li><strong>形态</strong>：Agent Skill（SKILL.md 流程 + 参考手册 + 纯标准库基准脚本）</li>
   <li><strong>适用对象</strong>：vLLM、SGLang、llama.cpp、ExLlama/TabbyAPI、MLX-LM、TensorRT-LLM 等任意 OpenAI 兼容推理服务，Claude Code 及任何加载 SKILL.md 的 agent，也可以完全脱离 agent 手动执行</li>
 </ul>
-<ul>
-  <li class="sources"><strong>数据来源</strong>：仓库 README 与官方文档 + 第三方报道（截至 2026-11-29）——<a href="https://www.aiboss88.com/en/news/project-inference-optimisation-skill" target="_blank" rel="noopener">AiBoss88 独立稿</a>、<a href="https://wqu.guru/i/01M7QDA911FWYB57GHVSMG1784" target="_blank" rel="noopener">WQU 热榜点评</a>、<a href="https://www.diedong.com/sybil-solutions-inference-optimisation-skill.html" target="_blank" rel="noopener">蝶动AI导航</a>、<a href="https://github.com/sybil-solutions/local-ai-registry/pull/453" target="_blank" rel="noopener">原始数据 local-ai-registry PR #453</a></li>
-</ul>
 </div>
 <p>本地部署大模型的人大概都干过同一件事：对着启动命令改参数，跑一轮 benchmark，快了两成就收工。inference-optimisation-skill 把这套「凭感觉」的流程换成了实验科学：先算出这台机器的理论速度上限，再一次只动一个变量，每个候选配置都要赢过前后两侧的对照组才算数，失败也记档。最反直觉的一点是，它承认「大部分单次测出来的提速都是噪声」——文档里直接写明运行间噪声通常有 ±5–10%，一个没有对照组的「优化」基本等于掷骰子。</p>
 <h2>项目背景：调推理参数是在噪声里掷骰子</h2>
@@ -118,7 +115,7 @@
 <p>第一是不知道「快」的天花板在哪。同样 30 tok/s 的解码速度，在 115 GB/s 带宽的核显上可能已接近物理极限，在 900 GB/s 的 H200 上就是严重异常。没有上限做参照，调参的人无从判断该继续挖还是该收手。</p>
 <p>第二是测量本身不可信。流式输出按 chunk 计数会把 token 数报错，提示长度不用真 tokenizer 量就会有偏差，缓存命中让第二次跑显得神速，笔记本没插电时整机降频——任何一条都会让数据失真。更隐蔽的是统一内存架构：GPU 占用既不出现在 cgroup 计数里，也不反映在 MemAvailable 上，内存爆了都看不见。</p>
 <p>第三是经验没法沉淀。vLLM、SGLang、llama.cpp、ExLlama 各有各的坑，Intel、NVIDIA、Apple、AMD 各有各的怪癖，这些知识散落在论坛帖子和个人笔记里，下次换张卡又得重踩一遍。</p>
-<p>2026 年 11 月 16 日，sybil-solutions 把他们多轮真实爬坡调优的过程蒸馏成了一个 agent skill 发上 GitHub。仓库只有 34KB，却在一周内冲进中文多个 AI 热榜——AiBoss88 的独立稿把它称为「把专家调参经验变成可执行流程」的典型（<a href="https://www.aiboss88.com/en/news/project-inference-optimisation-skill" target="_blank" rel="noopener">AiBoss88</a>），WQU 热榜的推荐语则建议「做本地部署的同学直接拿自己的链路压测一遍」（<a href="https://wqu.guru/i/01M7QDA911FWYB57GHVSMG1784" target="_blank" rel="noopener">WQU</a>）。13 天 2,932 星，日均约 225。</p>
+<p>2026 年 11 月 16 日，sybil-solutions 把他们多轮真实爬坡调优的过程蒸馏成了一个 agent skill 发上 GitHub。仓库只有 34KB，却在一周内冲进中文多个 AI 热榜，科技媒体 AiBoss88 的独立稿把它称作「把专家调参经验变成可执行流程」的典型，热榜 WQU 的推荐语则建议做本地部署的人直接拿自己的链路压测一遍。13 天 2,932 星，日均约 225。</p>
 <h2>核心功能</h2>
 <h3>1. 物理上限先行：ceiling.py</h3>
 <p>调优第一步不是改参数，而是算极限。<code>ceiling.py</code> 读一份记录实测带宽、峰值算力、各部件体积的 JSON，输出解码、预填充、TTFT、启动时间、KV 容量五条天花板。解码按访存受限算：把稠密权重、激活专家、LM head、KV 读取的每 token 字节数除以实测带宽；推测解码再除以平均接受长度，并加上草稿模型的读取开销。预填充按算力受限算：每 token 约 2 倍活跃参数 FLOPs，除以实测峰值的 50% 作为工程上限。上限算出来，agent 就能提前告诉你「你要的 100 tok/s 超过物理了」，省掉无意义的折腾。</p>
@@ -129,7 +126,7 @@
 <h3>4. 稳定性门禁：快之前先保证对</h3>
 <p>任何配置要被尊为「best」，先过三道门：约 50% 和 100% 上下文长度的大海捞针精确命中；若 KV 池按 N 用户配置，跑一轮并发满长 soak；声称无损的改动补贪心输出等价校验。SKILL.md 还明确禁止在批量请求中途强杀服务进程——一次 mid-prefill 的强停曾触发过 GPU 驱动故障。</p>
 <h3>5. 失败也发表：接 local-ai-registry</h3>
-<p>爬坡产物发布前要在干净构建上复跑六项验收门禁，再与最佳配置做 A/B 证明一致。数据落在姊妹仓库 local-ai-registry（506★），口号是「每台机器一份带证据的配方」。B390 核显那轮爬坡的完整复验记录在 <a href="https://github.com/sybil-solutions/local-ai-registry/pull/453" target="_blank" rel="noopener">PR #453</a>（已合并）：解码 28.6 → 41.0 tok/s，预填充 255 → 667 tok/s，KV 从 264K 扩到 4×256K。</p>
+<p>爬坡产物发布前要在干净构建上复跑六项验收门禁，再与最佳配置做 A/B 证明一致。数据落在姊妹仓库 local-ai-registry（506★），口号是「每台机器一份带证据的配方」。B390 核显那轮爬坡的完整复验记录在编号 453 的合并请求里（已合并）：解码 28.6 → 41.0 tok/s，预填充 255 → 667 tok/s，KV 从 264K 扩到 4×256K。</p>
 <h2>技术亮点</h2>
 <h3>1. 杠杆清单是一座带负结果的证据库</h3>
 <p>references/levers.md 不是参数速查表，而是按收益排序、逐条带实测证据的杠杆目录。比如草稿头词表剪枝：目标模型仍对全词表验证所以输出不变，B70 上裁到 1,940 块中的 512 块（覆盖率 98.6%），单路解码 +27%；再如验证阶段要用解码式 attention，否则每千 token 上下文多付 3.5ms。更珍贵的是负结果：Apple M4 上开 3 个 MTP 草稿反而从 6.35 掉到 3.25 tok/s；图捕获开启后再做三次算子融合全部 0% 收益。这些「别试了」的记录，比任何正面技巧都省时间。</p>
@@ -181,10 +178,13 @@ python3 $S/scripts/bench.py show                                     # 台账对
 <h2>写在最后</h2>
 <p>这个项目真正值得学的是它的立场：<strong>把「提速」从形容词变回动词</strong>。先算物理上限，你就知道自己是在爬坡还是在平地打转；先设对照组，你就不会被 ±10% 的噪声骗出虚假的成就感；把失败写进台账，下一个机器、下一个模型就能跳过你踩过的坑。它恰好证明了一件事：agent 时代最值钱的不是又一个自动化脚本，而是被验证过的人类方法论。</p>
 <p>行动建议分两步：先用 bench.py 给自己的服务拍一张基线 X 光片（半小时内），对照 ceiling.py 的输出判断还有多少肉可吃；如果差距在 30% 以上，再把完整爬坡流程交给 agent，让它拿着台账一 lever 一个 lever 地爬。跑出来的配方不妨发回 local-ai-registry——「每台机器一份带证据的配方」，这个生态值得长下去。</p>
-<blockquote>
-  <p>项目地址：<a href="https://github.com/sybil-solutions/inference-optimisation-skill" target="_blank" rel="noopener">https://github.com/sybil-solutions/inference-optimisation-skill</a></p>
-  <p>原始数据与配方库：<a href="https://github.com/sybil-solutions/local-ai-registry（B390" target="_blank" rel="noopener">https://github.com/sybil-solutions/local-ai-registry（B390</a> 复验见 PR #453）</p>
-</blockquote>
+<h2>参考来源</h2>
+<ul class="sources">
+  <li>AiBoss88 独立稿 — <a href="https://www.aiboss88.com/en/news/project-inference-optimisation-skill" target="_blank" rel="noopener">链接</a> — 提供了把该项目概括为「专家调参经验流水线」的第三方评价</li>
+  <li>WQU 热榜 — <a href="https://wqu.guru/i/01M7QDA911FWYB57GHVSMG1784" target="_blank" rel="noopener">链接</a> — 提供了榜单推荐语与本地部署场景的使用建议</li>
+  <li>local-ai-registry PR #453 — <a href="https://github.com/sybil-solutions/local-ai-registry/pull/453" target="_blank" rel="noopener">链接</a> — 提供了 B390 核显那轮爬坡的发前复验原始记录</li>
+  <li>仓库 issue #3 — <a href="https://github.com/sybil-solutions/inference-optimisation-skill/issues/3" target="_blank" rel="noopener">链接</a> — 提供了对解码上限公式并发重复计算的质疑</li>
+</ul>
 <footer>👤 fly的AI学习 | 每日更新 AI 大模型最新动态</footer>
 </div>
 </body>
