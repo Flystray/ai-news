@@ -77,7 +77,8 @@
         "pierridotite/mobile-agent-testers",
         "robosimstudio/robosimstudio",
         "alesha-pro/llm.asm",
-        "sous-labs/songe"
+        "sous-labs/songe",
+        "sybil-solutions/inference-optimisation-skill"
     ],
     "meta": [
         {
@@ -212,6 +213,13 @@
             "org": "sous-labs",
             "topic": "local-finetuning",
             "title": "翻过的车不白翻，Songe 让本地模型睡觉时长记性"
+        },
+        {
+            "repo": "sybil-solutions/inference-optimisation-skill",
+            "date": "2026-11-29",
+            "org": "sybil-solutions",
+            "topic": "llm-serving-tuning",
+            "title": "爬坡调推理，inference-optimisation"
         }
     ]
 }

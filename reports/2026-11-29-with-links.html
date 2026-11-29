@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>爬坡调推理，inference-optimisation</title>
+<style>
+  :root{
+    --grad-a:#667eea; --grad-b:#764ba2;
+    --text:#e0e0e0; --muted:#a8a8b8; --dim:#8a8a9a;
+    --card:rgba(255,255,255,0.03); --border:rgba(255,255,255,0.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(135deg,#0f0f1a,#1a1a2e,#16213e);
+    background-attachment:fixed;
+    color:#e0e0e0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.8;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    padding:0 16px 96px;
+  }
+  .wrap{max-width:820px;margin:0 auto;}
+  header{padding:56px 0 8px;}
+  .article-title{
+    font-size:34px;line-height:1.35;font-weight:800;letter-spacing:.5px;margin:0 0 18px;
+    background:linear-gradient(120deg,#667eea,#764ba2 70%,#9f7aea);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:#8b9cf0;
+  }
+  .subtitle{
+    font-size:14px;color:#a8a8b8;letter-spacing:.6px;margin:0 0 32px;padding-bottom:22px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .subtitle span{color:#667eea;}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;
+    padding:24px 26px;margin:0 0 34px;
+  }
+  .card h3{margin:0 0 14px;font-size:15px;letter-spacing:1.5px;color:#b9b9ff;}
+  .card ul{margin:0;padding-left:20px;}
+  .card li{margin:7px 0;}
+  h2{
+    font-size:21px;color:#ffffff;margin:46px 0 20px;padding-left:14px;
+    border-left:4px solid;border-image:linear-gradient(180deg,#667eea,#764ba2) 1;line-height:1.5;
+  }
+  h3{font-size:17px;color:#b8bcf5;margin:28px 0 12px;font-weight:600;}
+  p{margin:0 0 18px;}
+  a{color:#8b93f8;text-decoration:none;border-bottom:1px dotted rgba(139,147,248,0.5);}
+  a:hover{color:#aeb6ff;border-bottom-color:#aeb6ff;}
+  strong{color:#f0f0f5;}
+  code{
+    background:rgba(102,126,234,0.12);border:1px solid rgba(102,126,234,0.25);
+    border-radius:6px;padding:1px 7px;font-size:14px;
+    font-family:Consolas,Menlo,monospace;color:#c3c9ff;
+  }
+  pre{
+    background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:14px;
+    padding:18px 20px;overflow-x:auto;margin:0 0 20px;
+  }
+  pre code{background:none;border:none;padding:0;color:#d6daff;font-size:13.5px;line-height:1.7;}
+  blockquote{
+    margin:0 0 20px;padding:14px 20px;border-left:3px solid;
+    border-image:linear-gradient(180deg,#667eea,#764ba2) 1;
+    background:rgba(255,255,255,0.04);border-radius:0 12px 12px 0;
+    color:#c9c9de;font-style:italic;
+  }
+  blockquote p{margin:0 0 8px;}
+  blockquote p:last-child{margin:0;}
+  .table-wrap{overflow-x:auto;margin:0 0 20px;border-radius:14px;border:1px solid var(--border);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px;}
+  th{background:rgba(102,126,234,0.16);color:#dfe3ff;text-align:left;padding:11px 14px;font-weight:600;}
+  td{padding:11px 14px;border-top:1px solid rgba(255,255,255,0.06);vertical-align:top;}
+  tbody tr:nth-child(odd){background:rgba(255,255,255,0.03);}
+  tbody tr:nth-child(even){background:rgba(255,255,255,0.015);}
+  td strong{color:#ffd98a;}
+  ul{margin:0 0 18px;padding-left:22px;}
+  ol{margin:0 0 18px;padding-left:24px;}
+  li{margin:8px 0;}
+  .sources{font-size:14px;color:var(--muted);}
+  .sources li{margin:6px 0;}
+  footer{
+    margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);
+    text-align:center;color:#9a9ab8;font-size:14px;letter-spacing:.5px;
+  }
+  @media (max-width:600px){
+    .article-title{font-size:26px;}
+    h2{font-size:19px;}
+    body{padding:0 14px 72px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 class="article-title">爬坡调推理，inference-optimisation</h1>
+  <p class="subtitle"><span>GitHub AI 项目日报</span> · 2026-11-29 · 公众号「fly的AI学习」</p>
+</header>
+<div class="card">
+  <h3>项目速览</h3>
+<ul>
+  <li><strong>项目地址</strong>：<a href="https://github.com/sybil-solutions/inference-optimisation-skill" target="_blank" rel="noopener">sybil-solutions/inference-optimisation-skill</a></li>
+  <li><strong>Star/Fork</strong>：⭐ 2,932 · 🍴 269（截至 2026-11-29，创建于 2026-11-16，13 天）</li>
+  <li><strong>主要语言</strong>：Python（15.4KB）+ Shell（2.4KB），文档与配置另计</li>
+  <li><strong>开源协议</strong>：MIT</li>
+  <li><strong>形态</strong>：Agent Skill（SKILL.md 流程 + 参考手册 + 纯标准库基准脚本）</li>
+  <li><strong>适用对象</strong>：vLLM、SGLang、llama.cpp、ExLlama/TabbyAPI、MLX-LM、TensorRT-LLM 等任意 OpenAI 兼容推理服务，Claude Code 及任何加载 SKILL.md 的 agent，也可以完全脱离 agent 手动执行</li>
+</ul>
+<ul>
+  <li class="sources"><strong>数据来源</strong>：仓库 README 与官方文档 + 第三方报道（截至 2026-11-29）——<a href="https://www.aiboss88.com/en/news/project-inference-optimisation-skill" target="_blank" rel="noopener">AiBoss88 独立稿</a>、<a href="https://wqu.guru/i/01M7QDA911FWYB57GHVSMG1784" target="_blank" rel="noopener">WQU 热榜点评</a>、<a href="https://www.diedong.com/sybil-solutions-inference-optimisation-skill.html" target="_blank" rel="noopener">蝶动AI导航</a>、<a href="https://github.com/sybil-solutions/local-ai-registry/pull/453" target="_blank" rel="noopener">原始数据 local-ai-registry PR #453</a></li>
+</ul>
+</div>
+<p>本地部署大模型的人大概都干过同一件事：对着启动命令改参数，跑一轮 benchmark，快了两成就收工。inference-optimisation-skill 把这套「凭感觉」的流程换成了实验科学：先算出这台机器的理论速度上限，再一次只动一个变量，每个候选配置都要赢过前后两侧的对照组才算数，失败也记档。最反直觉的一点是，它承认「大部分单次测出来的提速都是噪声」——文档里直接写明运行间噪声通常有 ±5–10%，一个没有对照组的「优化」基本等于掷骰子。</p>
+<h2>项目背景：调推理参数是在噪声里掷骰子</h2>
+<p>本地推理调优有三个老大难。</p>
+<p>第一是不知道「快」的天花板在哪。同样 30 tok/s 的解码速度，在 115 GB/s 带宽的核显上可能已接近物理极限，在 900 GB/s 的 H200 上就是严重异常。没有上限做参照，调参的人无从判断该继续挖还是该收手。</p>
+<p>第二是测量本身不可信。流式输出按 chunk 计数会把 token 数报错，提示长度不用真 tokenizer 量就会有偏差，缓存命中让第二次跑显得神速，笔记本没插电时整机降频——任何一条都会让数据失真。更隐蔽的是统一内存架构：GPU 占用既不出现在 cgroup 计数里，也不反映在 MemAvailable 上，内存爆了都看不见。</p>
+<p>第三是经验没法沉淀。vLLM、SGLang、llama.cpp、ExLlama 各有各的坑，Intel、NVIDIA、Apple、AMD 各有各的怪癖，这些知识散落在论坛帖子和个人笔记里，下次换张卡又得重踩一遍。</p>
+<p>2026 年 11 月 16 日，sybil-solutions 把他们多轮真实爬坡调优的过程蒸馏成了一个 agent skill 发上 GitHub。仓库只有 34KB，却在一周内冲进中文多个 AI 热榜——AiBoss88 的独立稿把它称为「把专家调参经验变成可执行流程」的典型（<a href="https://www.aiboss88.com/en/news/project-inference-optimisation-skill" target="_blank" rel="noopener">AiBoss88</a>），WQU 热榜的推荐语则建议「做本地部署的同学直接拿自己的链路压测一遍」（<a href="https://wqu.guru/i/01M7QDA911FWYB57GHVSMG1784" target="_blank" rel="noopener">WQU</a>）。13 天 2,932 星，日均约 225。</p>
+<h2>核心功能</h2>
+<h3>1. 物理上限先行：ceiling.py</h3>
+<p>调优第一步不是改参数，而是算极限。<code>ceiling.py</code> 读一份记录实测带宽、峰值算力、各部件体积的 JSON，输出解码、预填充、TTFT、启动时间、KV 容量五条天花板。解码按访存受限算：把稠密权重、激活专家、LM head、KV 读取的每 token 字节数除以实测带宽；推测解码再除以平均接受长度，并加上草稿模型的读取开销。预填充按算力受限算：每 token 约 2 倍活跃参数 FLOPs，除以实测峰值的 50% 作为工程上限。上限算出来，agent 就能提前告诉你「你要的 100 tok/s 超过物理了」，省掉无意义的折腾。</p>
+<h3>2. 带对照的基准 harness：bench.py</h3>
+<p><code>bench.py</code> 是一个只依赖标准库的压测器，对任何 OpenAI 兼容服务生效。它测启动时间、短提示 TTFT、单路解码（N 次取中位数）、并发聚合吞吐、多档长度冷预填充，外加长上下文大海捞针。几处细节看得出功夫：token 数一律取服务端 usage 统计，绝不数流式 chunk；预填充提示词每次注入唯一头部以击穿前缀缓存；解码输出检测 8-gram 重复率，复读机式的「高速」会被打上 LOOP 标记直接作废；接了电池直接拒跑，内存看门狗超限就杀掉整个 run。所有结果落 <code>ledger.jsonl</code>，一条一个 run。</p>
+<h3>3. 只认对照组的爬坡循环</h3>
+<p>实验纪律写在 SKILL.md 里，属于「非协商条款」：一次只改一个变量，每个实验独立配置文件；每轮 ≥6 个解码样本取中位数；候选配置必须同时赢过前后两侧的对照组，且任何其他指标回退不超过 3%，否则拒绝。单次意外的大胜必须复测。这是标准的 A/B/A 干预实验设计——针对的正是推理跑分里 ±5–10% 的运行间噪声。</p>
+<h3>4. 稳定性门禁：快之前先保证对</h3>
+<p>任何配置要被尊为「best」，先过三道门：约 50% 和 100% 上下文长度的大海捞针精确命中；若 KV 池按 N 用户配置，跑一轮并发满长 soak；声称无损的改动补贪心输出等价校验。SKILL.md 还明确禁止在批量请求中途强杀服务进程——一次 mid-prefill 的强停曾触发过 GPU 驱动故障。</p>
+<h3>5. 失败也发表：接 local-ai-registry</h3>
+<p>爬坡产物发布前要在干净构建上复跑六项验收门禁，再与最佳配置做 A/B 证明一致。数据落在姊妹仓库 local-ai-registry（506★），口号是「每台机器一份带证据的配方」。B390 核显那轮爬坡的完整复验记录在 <a href="https://github.com/sybil-solutions/local-ai-registry/pull/453" target="_blank" rel="noopener">PR #453</a>（已合并）：解码 28.6 → 41.0 tok/s，预填充 255 → 667 tok/s，KV 从 264K 扩到 4×256K。</p>
+<h2>技术亮点</h2>
+<h3>1. 杠杆清单是一座带负结果的证据库</h3>
+<p>references/levers.md 不是参数速查表，而是按收益排序、逐条带实测证据的杠杆目录。比如草稿头词表剪枝：目标模型仍对全词表验证所以输出不变，B70 上裁到 1,940 块中的 512 块（覆盖率 98.6%），单路解码 +27%；再如验证阶段要用解码式 attention，否则每千 token 上下文多付 3.5ms。更珍贵的是负结果：Apple M4 上开 3 个 MTP 草稿反而从 6.35 掉到 3.25 tok/s；图捕获开启后再做三次算子融合全部 0% 收益。这些「别试了」的记录，比任何正面技巧都省时间。</p>
+<h3>2. 测量纪律工程化</h3>
+<p>方法论文档 methodology.md 把测量陷阱列成了清单：按块计 token、提示长度没按真 tokenizer 校准、接受计数漂移、统一内存记账。对应的工程手段都进了脚本：usage 统计、内存探针覆盖驱动层驻留（统一内存 GPU 上 cgroups 看不到的部分）、AC 电源检测、固定提示面板——因为「接受率与速度取决于内容，所以绝不随机化提示词」。</p>
+<h3>3. skill 形态本身是抽象层创新</h3>
+<p>它不是又一个 benchmark 工具，而是把「一位资深工程师调优时会怎么想、怎么验证、什么时候停」编译成了 agent 可执行的流程：SKILL.md 是主流程，references 按需加载，scripts 可脱离 agent 单独跑。给 agent 一句「在 40 GiB 内存上限下爬坡调优 ：8000 端口的模型」，它就能自己盘点机器、算上限、排队实验、记台账、出报告。这是「把人岗经验装进 agent」的一个相当干净的样板。</p>
+<h2>适用人群</h2>
+<ul>
+  <li><strong>本地部署党</strong>：有一张消费级卡或核显、想榨干硬件的人。bench.py 免依赖免安装，五分钟就能给自己的服务拍一张基线 X 光片，最大的收益是知道自己离天花板还有多远。</li>
+  <li><strong>推理服务运维</strong>：自建 vLLM/SGLang 服务、被吞吐和 OOM 折磨的团队。杠杆清单里的并发与 KV 配置条目（如混合 SSM 模型的状态槽才是并发瓶颈）是能直接抄的作业。</li>
+  <li><strong>agent 工程师</strong>：想让 agent 自主完成性能调优的人。这套「上限先行 + 对照实验 + 台账」的流程骨架可以整体搬到其他调优场景（数据库、构建速度、训练吞吐）。</li>
+  <li><strong>量化/内核爱好者</strong>：levers.md 和 gotchas.md 里按硬件分栈的坑位记录，是一份罕见的公开踩坑合集，Intel Arc 部分尤其细。</li>
+</ul>
+<h2>快速上手</h2>
+<p>不装 agent 也能跑：</p>
+<pre><code>git clone https://github.com/sybil-solutions/inference-optimisation-skill
+cd inference-optimisation-skill
+S=skills/inference-optimisation
+python3 $S/scripts/ceiling.py $S/examples/ceiling-ornith-b390.json   # 看天花板示例
+mkdir -p configs &amp;&amp; cp $S/examples/config-existing-server.json configs/base.json
+# 编辑 base.json 里的 base_url 与 model
+python3 $S/scripts/bench.py run configs/base.json --long 131072      # 一轮基线
+python3 $S/scripts/bench.py show                                     # 台账对比表
+</code></pre>
+<p>给 Claude Code 用则把 <code>skills/inference-optimisation</code> 拷进 <code>~/.claude/skills/</code>，然后直接说「帮我在 40 GiB 上限下爬坡调优 8000 端口的模型」。两个常见坑：内存探针按配置可选，统一内存机器务必配上 <code>mem.sh</code> 否则峰值测不准；<code>require_ac</code> 默认开，笔记本用户插电再跑。</p>
+<h2>对比分析</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>维度</th><th>inference-optimisation-skill</th><th>手动调参 + 引擎自带 bench</th><th>通用 benchmark 工具（如 agg bench 类）</th></tr></thead>
+<tbody>
+<tr><td>核心思路</td><td>上限先行 + 对照实验 + 台账</td><td>试参数看手感</td><td>固定脚本测吞吐</td></tr>
+<tr><td>噪声治理</td><td>A/B/A 对照、中位数、复测</td><td>基本没有</td><td>部分（多次取均值）</td></tr>
+<tr><td>正确性验证</td><td>捞针 + soak + 等价校验</td><td>无</td><td>无</td></tr>
+<tr><td>经验沉淀</td><td>杠杆清单含负结果</td><td>散落笔记</td><td>无</td></tr>
+<tr><td>使用门槛</td><td>会跑 Python 即可</td><td>零门槛但靠经验</td><td>低</td></tr>
+<tr><td>局限/风险</td><td>只给方法和测量，不自动改引擎内核；收益依赖具体硬件</td><td>主观、不可复现</td><td>快但容易被缓存和噪声骗</td></tr>
+</tbody></table></div>
+<p>表格之外补一句：它和引擎自带的 auto-tune（如 vLLM 的自动 KV 配置）不冲突——auto-tune 优化单点，这个 skill 优化「实验方法」本身，产出的是可复现、可发表的结论。</p>
+<h2>局限</h2>
+<ol>
+  <li><strong>性能数字全部来自仓库作者自己的爬坡记录</strong>，原始数据虽以 local-ai-registry 的 PR 形式公开（如 #453），且 issues 区有社区独立实测帖（2×RTX 3060、M2 Max 等五组结果帖），但没有第三方对整表数字做过独立复测，HN 上目前也没有讨论帖。</li>
+  <li><strong>仓库以单次提交发布</strong>（fda968e，2026-11-16，作者 0xSero），无 release、无版本号、无演进历史，遇到问题只能对 HEAD 提 issue。</li>
+  <li><strong>上限模型有简化</strong>。issue #3 指出解码上限公式在并发场景重复计算了并发数（仍 open），ceiling.py 的输出应视为量级参照而非精确预言。</li>
+  <li><strong>硬件覆盖不均</strong>。实测证据集中在 Intel Arc B390/B70 与 RTX 3090/3060，Apple 平台的证据最少且偏负面（MTP 反例），NVIDIA 数据中心卡的记录只有一组。</li>
+  <li><strong>流程偏重</strong>。完整爬坡要几十轮基准、每轮 ≥6 采样，跑完是小时级投入；只想要「一键加速」的用户会失望，这是方法论文不是加速器。</li>
+  <li><strong>采样量有下限无上限</strong>。±5–10% 的噪声估计来自项目自身场景，低噪声服务器环境或高噪声共享主机上，≥6 样本的中位数可能偏松或偏紧。</li>
+</ol>
+<h2>写在最后</h2>
+<p>这个项目真正值得学的是它的立场：<strong>把「提速」从形容词变回动词</strong>。先算物理上限，你就知道自己是在爬坡还是在平地打转；先设对照组，你就不会被 ±10% 的噪声骗出虚假的成就感；把失败写进台账，下一个机器、下一个模型就能跳过你踩过的坑。它恰好证明了一件事：agent 时代最值钱的不是又一个自动化脚本，而是被验证过的人类方法论。</p>
+<p>行动建议分两步：先用 bench.py 给自己的服务拍一张基线 X 光片（半小时内），对照 ceiling.py 的输出判断还有多少肉可吃；如果差距在 30% 以上，再把完整爬坡流程交给 agent，让它拿着台账一 lever 一个 lever 地爬。跑出来的配方不妨发回 local-ai-registry——「每台机器一份带证据的配方」，这个生态值得长下去。</p>
+<blockquote>
+  <p>项目地址：<a href="https://github.com/sybil-solutions/inference-optimisation-skill" target="_blank" rel="noopener">https://github.com/sybil-solutions/inference-optimisation-skill</a></p>
+  <p>原始数据与配方库：<a href="https://github.com/sybil-solutions/local-ai-registry（B390" target="_blank" rel="noopener">https://github.com/sybil-solutions/local-ai-registry（B390</a> 复验见 PR #453）</p>
+</blockquote>
+<footer>👤 fly的AI学习 | 每日更新 AI 大模型最新动态</footer>
+</div>
+</body>
+</html>
