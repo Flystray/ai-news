@@ -78,7 +78,8 @@
         "robosimstudio/robosimstudio",
         "alesha-pro/llm.asm",
         "sous-labs/songe",
-        "sybil-solutions/inference-optimisation-skill"
+        "sybil-solutions/inference-optimisation-skill",
+        "EL4CTEO/fast-anything"
     ],
     "meta": [
         {
@@ -220,6 +221,13 @@
             "org": "sybil-solutions",
             "topic": "llm-serving-tuning",
             "title": "爬坡调推理，inference-optimisation"
+        },
+        {
+            "repo": "EL4CTEO/fast-anything",
+            "date": "2026-11-30",
+            "org": "EL4CTEO",
+            "topic": "hotpath-porting",
+            "title": "先验收再上线，fast-anything 只搬最慢的函数"
         }
     ]
 }
