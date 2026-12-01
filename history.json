@@ -79,7 +79,8 @@
         "alesha-pro/llm.asm",
         "sous-labs/songe",
         "sybil-solutions/inference-optimisation-skill",
-        "EL4CTEO/fast-anything"
+        "EL4CTEO/fast-anything",
+        "expo/exact"
     ],
     "meta": [
         {
@@ -228,6 +229,13 @@
             "org": "EL4CTEO",
             "topic": "hotpath-porting",
             "title": "先验收再上线，fast-anything 只搬最慢的函数"
+        },
+        {
+            "repo": "expo/exact",
+            "date": "2026-12-01",
+            "org": "expo",
+            "topic": "agent-native-ui",
+            "title": "AI 自己截图验收，Expo Exact 重做跨平台框架"
         }
     ]
 }
