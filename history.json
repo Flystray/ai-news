@@ -80,7 +80,8 @@
         "sous-labs/songe",
         "sybil-solutions/inference-optimisation-skill",
         "EL4CTEO/fast-anything",
-        "expo/exact"
+        "expo/exact",
+        "google-deepmind/detectorscope"
     ],
     "meta": [
         {
@@ -236,6 +237,13 @@
             "org": "expo",
             "topic": "agent-native-ui",
             "title": "AI 自己截图验收，Expo Exact 重做跨平台框架"
+        },
+        {
+            "repo": "google-deepmind/detectorscope",
+            "date": "2026-12-02",
+            "org": "google-deepmind",
+            "topic": "interpretable-ai-detection",
+            "title": "DetectorScope 让 AI 文本检测器说出依据"
         }
     ]
 }
