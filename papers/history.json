@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "module": "paper-digest",
+    "owner": "fly的AI学习",
+    "interval_days": 3,
+    "repo": "Flystray/ai-news",
+    "remote_subdir": "papers",
+    "html_policy": "复用 ai-news 站点，papers/ 子目录，不新建仓库",
+    "topic": "扩散模型 × 推荐系统（优先），推荐系统其他方向、扩散方法进展次之"
+  },
+  "papers": [
+    {
+      "date": "2026-11-29",
+      "arxiv_id": "2610.36954",
+      "title": "When Diffusion Recommenders Stop Sampling: Preserving Generative Diversity",
+      "short": "DARTS",
+      "venue": "arXiv (ICLR 2027 under review)",
+      "score": 88,
+      "family": "diffusion-target-item",
+      "authors": [
+        "Castres Saint Martin",
+        "Rakotomamonjy",
+        "Gallinari"
+      ],
+      "slug": "darts",
+      "file": "digests/2026-11-29-darts.md",
+      "html": "reports/2026-11-29-darts.html",
+      "pushed": false
+    },
+    {
+      "date": "2026-12-02",
+      "arxiv_id": "2611.23710",
+      "title": "CONCORD-Rec: Catalog-Conditioned Modality Utility for Semantic-ID Diffusion Recommendation",
+      "short": "CONCORD-Rec",
+      "venue": "arXiv (cs.IR preprint)",
+      "score": 79,
+      "family": "discrete-diffusion-semantic-id",
+      "authors": [
+        "Jin",
+        "Shi",
+        "Yu",
+        "Ma",
+        "Liu",
+        "Yi",
+        "Luo"
+      ],
+      "slug": "concordrec",
+      "file": "digests/2026-12-02-concordrec.md",
+      "html": "reports/2026-12-02-concordrec.html",
+      "pushed": false
+    }
+  ]
+}
