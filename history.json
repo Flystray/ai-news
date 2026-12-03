@@ -1,249 +1,257 @@
 {
-    "projects": [
-        "google-ai-edge/LiteRT-LM",
-        "volcengine/openviking",
-        "mintplex-labs/anything-llm",
-        "bytedance/deer-flow",
-        "affaan-m/everything-claude-code",
-        "lancedb/lancedb",
-        "promptfoo/promptfoo",
-        "camel-ai/owl",
-        "holaboss-ai/holaos",
-        "mattpocock/skills",
-        "open-webui/open-webui",
-        "shanraisshan/claude-code-best-practice",
-        "llama-stack/llama-stack",
-        "666ghj/mirofish",
-        "tirth8205/code-review-graph",
-        "safishamsi/graphify",
-        "hiyouga/llamafactory",
-        "mempalace/mempalace",
-        "aiming-lab/metaclaw",
-        "significant-gravitas/autogpt",
-        "hkuds/deeptutor",
-        "langchain-ai/langchain",
-        "google/adk-python",
-        "fikrikarim/parlor",
-        "rclone/rclone",
-        "jackchen-me/open-multi-agent",
-        "modelscope/ms-swift",
-        "pathwaycom/pathway",
-        "google-research/timesfm",
-        "deepset-ai/haystack",
-        "microsoft/vibevoice",
-        "genieincodebottle/generative-ai",
-        "microsoft/markitdown",
-        "onestardao/wfgy",
-        "sgl-project/sglang",
-        "huggingface/ml-intern",
-        "yeachan-heo/oh-my-claudecode",
-        "huggingface/transformers",
-        "sickn33/antigravity-awesome-skills",
-        "nousresearch/hermes-agent",
-        "ghostwright/phantom",
-        "mindverse/second-me",
-        "amitshekhariitbhu/ai-engineering-interview-questions",
-        "microsoft/agent-framework",
-        "huggingface/smolagents",
-        "windy3f3f3f3f/how-claude-code-works",
-        "infiniflow/ragflow",
-        "cft0808/edict",
-        "rtk-ai/rtk",
-        "code-yeongyu/oh-my-openagent",
-        "agentscope-ai/reme",
-        "juliusbrussee/caveman",
-        "lsdefine/GenericAgent",
-        "openai/codex",
-        "Fincept-Corporation/FinceptTerminal",
-        "nexu-io/open-design",
-        "TauricResearch/TradingAgents",
-        "screenpipe/screenpipe",
-        "Lum1104/Understand-Anything",
-        "datalab-to/indra",
-        "microsoft/TokenEconomizer",
-        "tangency-labs/solidcraft",
-        "rehan-remade/universal-modder",
-        "onehumanbeing/esp32-iphone-agent",
-        "KKKKhazix/agent-autoloop",
-        "Leonxlnx/earshot",
-        "wici-ai/inferssd",
-        "chenxiachan/textfold",
-        "erkamyaman/rust-anything",
-        "divagr18/qwenputer",
-        "miuuyy/Octopus-SI-OS",
-        "reason-machines/reason-network",
-        "storytold/craft-anything",
-        "JuneYaooo/rea-video",
-        "pierridotite/mobile-agent-testers",
-        "robosimstudio/robosimstudio",
-        "alesha-pro/llm.asm",
-        "sous-labs/songe",
-        "sybil-solutions/inference-optimisation-skill",
-        "EL4CTEO/fast-anything",
-        "expo/exact",
-        "google-deepmind/detectorscope"
-    ],
-    "meta": [
-        {
-            "repo": "datalab-to/indra",
-            "date": "2026-11-10",
-            "org": "datalab-to",
-            "topic": "document-parsing",
-            "title": "1M 参数的 OCR 跑在 CPU 上，比 Tesseract 快 15 倍"
-        },
-        {
-            "repo": "microsoft/TokenEconomizer",
-            "date": "2026-11-11",
-            "org": "microsoft",
-            "topic": "cost-optimization",
-            "title": "微软把 coding agent 当黑盒，六轮后账单降三成"
-        },
-        {
-            "repo": "tangency-labs/solidcraft",
-            "date": "2026-11-12",
-            "org": "tangency-labs",
-            "topic": "cad",
-            "title": "AI 画的 3D 零件改不了尺寸？给它一条参数化时间线"
-        },
-        {
-            "repo": "rehan-remade/universal-modder",
-            "date": "2026-11-13",
-            "org": "rehan-remade",
-            "topic": "game-modding",
-            "title": "AI 改游戏不难，难在把踩过的坑留给下一个 agent"
-        },
-        {
-            "repo": "onehumanbeing/esp32-iphone-agent",
-            "date": "2026-11-14",
-            "org": "onehumanbeing",
-            "topic": "device-agent",
-            "title": "一块约 40 元的板子，让 AI 不越狱操控真 iPhone"
-        },
-        {
-            "repo": "KKKKhazix/agent-autoloop",
-            "date": "2026-11-15",
-            "org": "KKKKhazix",
-            "topic": "agent-orchestration",
-            "title": "Agent 等拍板就退出进程，三天不回不烧一分 Token"
-        },
-        {
-            "repo": "Leonxlnx/earshot",
-            "date": "2026-11-16",
-            "org": "Leonxlnx",
-            "topic": "audio-agent",
-            "title": "AI 会写代码渲染影片，却听不见自己配的音效"
-        },
-        {
-            "repo": "wici-ai/inferssd",
-            "date": "2026-11-17",
-            "org": "wici-ai",
-            "topic": "local-inference",
-            "title": "763B 模型跑进 48GB 笔记本，硬盘换页赢了 mmap"
-        },
-        {
-            "repo": "chenxiachan/textfold",
-            "date": "2026-11-18",
-            "org": "chenxiachan",
-            "topic": "reading-interface",
-            "title": "别让 AI 摘要论文，TextFold 把原文折成五层地图"
-        },
-        {
-            "repo": "erkamyaman/rust-anything",
-            "date": "2026-11-19",
-            "org": "erkamyaman",
-            "topic": "rust-migration",
-            "title": "AI 重写代码，rust-anything 拿原行为判卷"
-        },
-        {
-            "repo": "divagr18/qwenputer",
-            "date": "2026-11-20",
-            "org": "divagr18",
-            "topic": "in-weights-compute",
-            "title": "不训练一个参数，Qwenputer 把 CPU 焊进模型权重"
-        },
-        {
-            "repo": "miuuyy/Octopus-SI-OS",
-            "date": "2026-11-21",
-            "org": "miuuyy",
-            "topic": "agent-os",
-            "title": "模型说了不算，Octopus 用内核重算每一步权限"
-        },
-        {
-            "repo": "reason-machines/reason-network",
-            "date": "2026-11-22",
-            "org": "reason-machines",
-            "topic": "agent-messaging",
-            "title": "人肉网线该剪了，Reason Network 替你接"
-        },
-        {
-            "repo": "storytold/craft-anything",
-            "date": "2026-11-23",
-            "org": "storytold",
-            "topic": "software-reimplementation",
-            "title": "不读一行源码，Craft Anything 复刻到90分"
-        },
-        {
-            "repo": "JuneYaooo/rea-video",
-            "date": "2026-11-24",
-            "org": "JuneYaooo",
-            "topic": "video-reverse",
-            "title": "爆款视频是拍的还是 AI？rea-video 逐镜拆给你看"
-        },
-        {
-            "repo": "pierridotite/mobile-agent-testers",
-            "date": "2026-11-25",
-            "org": "pierridotite",
-            "topic": "agent-qa",
-            "title": "5 美元测 20 台手机，mobile-agent-testers"
-        },
-        {
-            "repo": "robosimstudio/robosimstudio",
-            "date": "2026-11-26",
-            "org": "robosimstudio",
-            "topic": "robot-real2sim",
-            "title": "拍段视频，RoboSimStudio 让 AI 造出仿真替身"
-        },
-        {
-            "repo": "alesha-pro/llm.asm",
-            "date": "2026-11-27",
-            "org": "alesha-pro",
-            "topic": "assembly-inference",
-            "title": "不写一行 C，llm.asm 让 Qwen3 开机即聊"
-        },
-        {
-            "repo": "sous-labs/songe",
-            "date": "2026-11-28",
-            "org": "sous-labs",
-            "topic": "local-finetuning",
-            "title": "翻过的车不白翻，Songe 让本地模型睡觉时长记性"
-        },
-        {
-            "repo": "sybil-solutions/inference-optimisation-skill",
-            "date": "2026-11-29",
-            "org": "sybil-solutions",
-            "topic": "llm-serving-tuning",
-            "title": "爬坡调推理，inference-optimisation"
-        },
-        {
-            "repo": "EL4CTEO/fast-anything",
-            "date": "2026-11-30",
-            "org": "EL4CTEO",
-            "topic": "hotpath-porting",
-            "title": "先验收再上线，fast-anything 只搬最慢的函数"
-        },
-        {
-            "repo": "expo/exact",
-            "date": "2026-12-01",
-            "org": "expo",
-            "topic": "agent-native-ui",
-            "title": "AI 自己截图验收，Expo Exact 重做跨平台框架"
-        },
-        {
-            "repo": "google-deepmind/detectorscope",
-            "date": "2026-12-02",
-            "org": "google-deepmind",
-            "topic": "interpretable-ai-detection",
-            "title": "DetectorScope 让 AI 文本检测器说出依据"
-        }
-    ]
+  "projects": [
+    "google-ai-edge/LiteRT-LM",
+    "volcengine/openviking",
+    "mintplex-labs/anything-llm",
+    "bytedance/deer-flow",
+    "affaan-m/everything-claude-code",
+    "lancedb/lancedb",
+    "promptfoo/promptfoo",
+    "camel-ai/owl",
+    "holaboss-ai/holaos",
+    "mattpocock/skills",
+    "open-webui/open-webui",
+    "shanraisshan/claude-code-best-practice",
+    "llama-stack/llama-stack",
+    "666ghj/mirofish",
+    "tirth8205/code-review-graph",
+    "safishamsi/graphify",
+    "hiyouga/llamafactory",
+    "mempalace/mempalace",
+    "aiming-lab/metaclaw",
+    "significant-gravitas/autogpt",
+    "hkuds/deeptutor",
+    "langchain-ai/langchain",
+    "google/adk-python",
+    "fikrikarim/parlor",
+    "rclone/rclone",
+    "jackchen-me/open-multi-agent",
+    "modelscope/ms-swift",
+    "pathwaycom/pathway",
+    "google-research/timesfm",
+    "deepset-ai/haystack",
+    "microsoft/vibevoice",
+    "genieincodebottle/generative-ai",
+    "microsoft/markitdown",
+    "onestardao/wfgy",
+    "sgl-project/sglang",
+    "huggingface/ml-intern",
+    "yeachan-heo/oh-my-claudecode",
+    "huggingface/transformers",
+    "sickn33/antigravity-awesome-skills",
+    "nousresearch/hermes-agent",
+    "ghostwright/phantom",
+    "mindverse/second-me",
+    "amitshekhariitbhu/ai-engineering-interview-questions",
+    "microsoft/agent-framework",
+    "huggingface/smolagents",
+    "windy3f3f3f3f/how-claude-code-works",
+    "infiniflow/ragflow",
+    "cft0808/edict",
+    "rtk-ai/rtk",
+    "code-yeongyu/oh-my-openagent",
+    "agentscope-ai/reme",
+    "juliusbrussee/caveman",
+    "lsdefine/GenericAgent",
+    "openai/codex",
+    "Fincept-Corporation/FinceptTerminal",
+    "nexu-io/open-design",
+    "TauricResearch/TradingAgents",
+    "screenpipe/screenpipe",
+    "Lum1104/Understand-Anything",
+    "datalab-to/indra",
+    "microsoft/TokenEconomizer",
+    "tangency-labs/solidcraft",
+    "rehan-remade/universal-modder",
+    "onehumanbeing/esp32-iphone-agent",
+    "KKKKhazix/agent-autoloop",
+    "Leonxlnx/earshot",
+    "wici-ai/inferssd",
+    "chenxiachan/textfold",
+    "erkamyaman/rust-anything",
+    "divagr18/qwenputer",
+    "miuuyy/Octopus-SI-OS",
+    "reason-machines/reason-network",
+    "storytold/craft-anything",
+    "JuneYaooo/rea-video",
+    "pierridotite/mobile-agent-testers",
+    "robosimstudio/robosimstudio",
+    "alesha-pro/llm.asm",
+    "sous-labs/songe",
+    "sybil-solutions/inference-optimisation-skill",
+    "EL4CTEO/fast-anything",
+    "expo/exact",
+    "google-deepmind/detectorscope",
+    "zaxiu88888/issue-rag"
+  ],
+  "meta": [
+    {
+      "repo": "datalab-to/indra",
+      "date": "2026-11-10",
+      "org": "datalab-to",
+      "topic": "document-parsing",
+      "title": "1M 参数的 OCR 跑在 CPU 上，比 Tesseract 快 15 倍"
+    },
+    {
+      "repo": "microsoft/TokenEconomizer",
+      "date": "2026-11-11",
+      "org": "microsoft",
+      "topic": "cost-optimization",
+      "title": "微软把 coding agent 当黑盒，六轮后账单降三成"
+    },
+    {
+      "repo": "tangency-labs/solidcraft",
+      "date": "2026-11-12",
+      "org": "tangency-labs",
+      "topic": "cad",
+      "title": "AI 画的 3D 零件改不了尺寸？给它一条参数化时间线"
+    },
+    {
+      "repo": "rehan-remade/universal-modder",
+      "date": "2026-11-13",
+      "org": "rehan-remade",
+      "topic": "game-modding",
+      "title": "AI 改游戏不难，难在把踩过的坑留给下一个 agent"
+    },
+    {
+      "repo": "onehumanbeing/esp32-iphone-agent",
+      "date": "2026-11-14",
+      "org": "onehumanbeing",
+      "topic": "device-agent",
+      "title": "一块约 40 元的板子，让 AI 不越狱操控真 iPhone"
+    },
+    {
+      "repo": "KKKKhazix/agent-autoloop",
+      "date": "2026-11-15",
+      "org": "KKKKhazix",
+      "topic": "agent-orchestration",
+      "title": "Agent 等拍板就退出进程，三天不回不烧一分 Token"
+    },
+    {
+      "repo": "Leonxlnx/earshot",
+      "date": "2026-11-16",
+      "org": "Leonxlnx",
+      "topic": "audio-agent",
+      "title": "AI 会写代码渲染影片，却听不见自己配的音效"
+    },
+    {
+      "repo": "wici-ai/inferssd",
+      "date": "2026-11-17",
+      "org": "wici-ai",
+      "topic": "local-inference",
+      "title": "763B 模型跑进 48GB 笔记本，硬盘换页赢了 mmap"
+    },
+    {
+      "repo": "chenxiachan/textfold",
+      "date": "2026-11-18",
+      "org": "chenxiachan",
+      "topic": "reading-interface",
+      "title": "别让 AI 摘要论文，TextFold 把原文折成五层地图"
+    },
+    {
+      "repo": "erkamyaman/rust-anything",
+      "date": "2026-11-19",
+      "org": "erkamyaman",
+      "topic": "rust-migration",
+      "title": "AI 重写代码，rust-anything 拿原行为判卷"
+    },
+    {
+      "repo": "divagr18/qwenputer",
+      "date": "2026-11-20",
+      "org": "divagr18",
+      "topic": "in-weights-compute",
+      "title": "不训练一个参数，Qwenputer 把 CPU 焊进模型权重"
+    },
+    {
+      "repo": "miuuyy/Octopus-SI-OS",
+      "date": "2026-11-21",
+      "org": "miuuyy",
+      "topic": "agent-os",
+      "title": "模型说了不算，Octopus 用内核重算每一步权限"
+    },
+    {
+      "repo": "reason-machines/reason-network",
+      "date": "2026-11-22",
+      "org": "reason-machines",
+      "topic": "agent-messaging",
+      "title": "人肉网线该剪了，Reason Network 替你接"
+    },
+    {
+      "repo": "storytold/craft-anything",
+      "date": "2026-11-23",
+      "org": "storytold",
+      "topic": "software-reimplementation",
+      "title": "不读一行源码，Craft Anything 复刻到90分"
+    },
+    {
+      "repo": "JuneYaooo/rea-video",
+      "date": "2026-11-24",
+      "org": "JuneYaooo",
+      "topic": "video-reverse",
+      "title": "爆款视频是拍的还是 AI？rea-video 逐镜拆给你看"
+    },
+    {
+      "repo": "pierridotite/mobile-agent-testers",
+      "date": "2026-11-25",
+      "org": "pierridotite",
+      "topic": "agent-qa",
+      "title": "5 美元测 20 台手机，mobile-agent-testers"
+    },
+    {
+      "repo": "robosimstudio/robosimstudio",
+      "date": "2026-11-26",
+      "org": "robosimstudio",
+      "topic": "robot-real2sim",
+      "title": "拍段视频，RoboSimStudio 让 AI 造出仿真替身"
+    },
+    {
+      "repo": "alesha-pro/llm.asm",
+      "date": "2026-11-27",
+      "org": "alesha-pro",
+      "topic": "assembly-inference",
+      "title": "不写一行 C，llm.asm 让 Qwen3 开机即聊"
+    },
+    {
+      "repo": "sous-labs/songe",
+      "date": "2026-11-28",
+      "org": "sous-labs",
+      "topic": "local-finetuning",
+      "title": "翻过的车不白翻，Songe 让本地模型睡觉时长记性"
+    },
+    {
+      "repo": "sybil-solutions/inference-optimisation-skill",
+      "date": "2026-11-29",
+      "org": "sybil-solutions",
+      "topic": "llm-serving-tuning",
+      "title": "爬坡调推理，inference-optimisation"
+    },
+    {
+      "repo": "EL4CTEO/fast-anything",
+      "date": "2026-11-30",
+      "org": "EL4CTEO",
+      "topic": "hotpath-porting",
+      "title": "先验收再上线，fast-anything 只搬最慢的函数"
+    },
+    {
+      "repo": "expo/exact",
+      "date": "2026-12-01",
+      "org": "expo",
+      "topic": "agent-native-ui",
+      "title": "AI 自己截图验收，Expo Exact 重做跨平台框架"
+    },
+    {
+      "repo": "google-deepmind/detectorscope",
+      "date": "2026-12-02",
+      "org": "google-deepmind",
+      "topic": "interpretable-ai-detection",
+      "title": "DetectorScope 让 AI 文本检测器说出依据"
+    },
+    {
+      "repo": "zaxiu88888/issue-rag",
+      "date": "2026-12-03",
+      "org": "zaxiu88888",
+      "topic": "rag-evaluation",
+      "title": "issue-rag 把评分器审了一遍，撤回了 4 倍这个结论"
+    }
+  ]
 }
