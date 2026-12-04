@@ -82,7 +82,8 @@
     "EL4CTEO/fast-anything",
     "expo/exact",
     "google-deepmind/detectorscope",
-    "zaxiu88888/issue-rag"
+    "zaxiu88888/issue-rag",
+    "microsoft/FreeHand"
   ],
   "meta": [
     {
@@ -252,6 +253,13 @@
       "org": "zaxiu88888",
       "topic": "rag-evaluation",
       "title": "issue-rag 把评分器审了一遍，撤回了 4 倍这个结论"
+    },
+    {
+      "repo": "microsoft/FreeHand",
+      "date": "2026-12-04",
+      "org": "microsoft",
+      "topic": "agent-harness",
+      "title": "只留一个工具，FreeHand 反而跑赢原厂框架"
     }
   ]
 }
