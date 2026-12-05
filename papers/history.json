@@ -47,6 +47,27 @@
       "slug": "concordrec",
       "file": "digests/2026-12-02-concordrec.md",
       "html": "reports/2026-12-02-concordrec.html",
+      "pushed": true,
+      "url": "https://flystray.github.io/ai-news/papers/2026-12-02-concordrec.html"
+    },
+    {
+      "date": "2026-12-05",
+      "arxiv_id": "2508.17618",
+      "title": "FlowRec: Prior-Informed Flow Matching for Efficient Sequential Recommendation Generation",
+      "short": "FlowRec",
+      "venue": "DASFAA 2026 (CCF B)",
+      "score": 85,
+      "family": "flow-matching-seqrec",
+      "authors": [
+        "Li",
+        "Cheng",
+        "Ye",
+        "Liu",
+        "Chen"
+      ],
+      "slug": "flowrec",
+      "file": "digests/2026-12-05-flowrec.md",
+      "html": "reports/2026-12-05-flowrec.html",
       "pushed": false
     }
   ]
