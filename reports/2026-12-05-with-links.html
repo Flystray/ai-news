@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三件事挤进一套 8GB 模型，WePM 少占六成内存</title>
+<style>
+  :root{
+    --grad-a:#667eea; --grad-b:#764ba2;
+    --text:#e0e0e0; --muted:#a8a8b8; --dim:#8a8a9a;
+    --card:rgba(255,255,255,0.03); --border:rgba(255,255,255,0.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(135deg,#0f0f1a,#1a1a2e,#16213e);
+    background-attachment:fixed;
+    color:#e0e0e0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.8;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    padding:0 16px 96px;
+  }
+  .wrap{max-width:820px;margin:0 auto;}
+  header{padding:56px 0 8px;}
+  .article-title{
+    font-size:34px;line-height:1.35;font-weight:800;letter-spacing:.5px;margin:0 0 18px;
+    background:linear-gradient(120deg,#667eea,#764ba2 70%,#9f7aea);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:#8b9cf0;
+  }
+  .subtitle{
+    font-size:14px;color:#a8a8b8;letter-spacing:.6px;margin:0 0 32px;padding-bottom:22px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .subtitle span{color:#667eea;}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;
+    padding:24px 26px;margin:0 0 34px;
+  }
+  .card h3{margin:0 0 14px;font-size:15px;letter-spacing:1.5px;color:#b9b9ff;}
+  .card ul{margin:0;padding-left:20px;}
+  .card li{margin:7px 0;}
+  h2{
+    font-size:21px;color:#ffffff;margin:46px 0 20px;padding-left:14px;
+    border-left:4px solid;border-image:linear-gradient(180deg,#667eea,#764ba2) 1;line-height:1.5;
+  }
+  h3{font-size:17px;color:#b8bcf5;margin:28px 0 12px;font-weight:600;}
+  p{margin:0 0 18px;}
+  a{color:#8b93f8;text-decoration:none;border-bottom:1px dotted rgba(139,147,248,0.5);}
+  a:hover{color:#aeb6ff;border-bottom-color:#aeb6ff;}
+  strong{color:#f0f0f5;}
+  code{
+    background:rgba(102,126,234,0.12);border:1px solid rgba(102,126,234,0.25);
+    border-radius:6px;padding:1px 7px;font-size:14px;
+    font-family:Consolas,Menlo,monospace;color:#c3c9ff;
+  }
+  pre{
+    background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:14px;
+    padding:18px 20px;overflow-x:auto;margin:0 0 20px;
+  }
+  pre code{background:none;border:none;padding:0;color:#d6daff;font-size:13.5px;line-height:1.7;}
+  blockquote{
+    margin:0 0 20px;padding:14px 20px;border-left:3px solid;
+    border-image:linear-gradient(180deg,#667eea,#764ba2) 1;
+    background:rgba(255,255,255,0.04);border-radius:0 12px 12px 0;
+    color:#c9c9de;font-style:italic;
+  }
+  blockquote p{margin:0 0 8px;}
+  blockquote p:last-child{margin:0;}
+  .table-wrap{overflow-x:auto;margin:0 0 20px;border-radius:14px;border:1px solid var(--border);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px;}
+  th{background:rgba(102,126,234,0.16);color:#dfe3ff;text-align:left;padding:11px 14px;font-weight:600;}
+  td{padding:11px 14px;border-top:1px solid rgba(255,255,255,0.06);vertical-align:top;}
+  tbody tr:nth-child(odd){background:rgba(255,255,255,0.03);}
+  tbody tr:nth-child(even){background:rgba(255,255,255,0.015);}
+  td strong{color:#ffd98a;}
+  ul{margin:0 0 18px;padding-left:22px;}
+  ol{margin:0 0 18px;padding-left:24px;}
+  li{margin:8px 0;}
+  .sources{font-size:14px;color:var(--muted);}
+  .sources li{margin:6px 0;}
+  .fetch-date{font-size:12.5px;color:#8a8a9a;margin:-4px 0 14px;}
+  footer{
+    margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);
+    text-align:center;color:#9a9ab8;font-size:14px;letter-spacing:.5px;
+  }
+  @media (max-width:600px){
+    .article-title{font-size:26px;}
+    h2{font-size:19px;}
+    body{padding:0 14px 72px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 class="article-title">三件事挤进一套 8GB 模型，WePM 少占六成内存</h1>
+  <p class="subtitle"><span>GitHub AI 项目日报</span> · 2026-12-05 · 公众号「fly的AI学习」</p>
+</header>
+<div class="card">
+  <h3>项目速览</h3>
+<ul>
+  <li><strong>项目地址</strong>：<a href="https://github.com/Tencent/WePocketModel" target="_blank" rel="noopener">Tencent/WePocketModel</a></li>
+  <li><strong>官网</strong>：<a href="https://tencent.github.io/WePocketModel/" target="_blank" rel="noopener">WePocketModel 项目主页</a></li>
+  <li><strong>Star/Fork</strong>：⭐ 873 · 🍴 17</li>
+  <li><strong>主要语言</strong>：Python（约 96%）</li>
+  <li><strong>开源协议</strong>：Apache-2.0（代码；模型权重另有各自许可）</li>
+  <li><strong>形态</strong>：模型权重 + 推理运行时 + LoRA 微调</li>
+  <li><strong>文档</strong>：arXiv 技术报告、inference 与 finetune 指南</li>
+</ul>
+</div>
+<p>一个手机 App 想同时「找照片、看懂图、决定下一步」，通常装的不是一个模型，而是三个。这背后是端侧 AI 一项容易被忽略的成本：每类能力都要带自己的视觉编码器和语言主干。三套骨干各占一份常驻内存，加起来能到 21 到 43GB。腾讯微信团队开源的 WePocketModel（简称 WePM），把检索、生成、决策三类能力收进同一套 4B 骨干，BF16 权重约 8GB。更值得看的是它换的那个问法：不再只问模型有多小，而是问每 GB 常驻内存能换来多少类真正可用的能力。</p>
+<h2>项目背景：端侧的成本，藏在重复的骨干里</h2>
+<p>先把这笔账算清楚。本地做个个人助理：从相册找出上次旅行的照片，看着截图答「这张发票多少钱」，再挑一个下一步操作。按常规做法，这需要三个模型。一个把图文压成向量做检索，一个看懂画面生成回答，一个在选项里做判断。</p>
+<p>所谓骨干（backbone），就是模型里那套共用的底座，负责把图像和文字读成机器能算的表示。三个模型各带一套骨干，等于同一份「看懂世界」的能力买了三遍。论文里搭了六组这样的组合，每组配一个生成、一个表征、一个决策模型，BF16 权重常驻内存落在 21 到 43GB 之间。笔记本都吃力，手机基本不用想。</p>
+<p>这里要区分两个概念。常驻内存是模型加载后一直占着、切到后台也不还给系统的那块，和你一次问答临时申请的显存不是一回事。端侧设备真正紧张的是前者，因为它决定了这个 App 能不能一直开着、随时响应。过去省内存主要靠量化和裁剪，都是在一套模型里做减法。WePM 换了个方向：先问三件事能不能共用一套底座，再去解决共用以后的冲突。</p>
+<p>按论文的对比口径，它与能力密度最高的那组三模型拼盘相比，常驻权重少 61.9%，三类能力的综合分还略高一点，65.06 对 64.82。仓库 11 月 23 日开源，到 12 月 1 日累计下载过 1.5 万次。</p>
+<h2>核心功能</h2>
+<p>三类能力合进一个模型，难点不在参数量，而在它们要的东西互相打架。WePM 的三处设计逐一对应这三类冲突，顺着这条线读，比记三个缩写更有用。</p>
+<h3>1. 一套底座，三个出口</h3>
+<p>我翻了 inference 目录下的源码，三条能力走同一个主干，区别只在输入末尾挂什么、最后从哪读出结果。检索这条，在末尾加一个学出来的 E 位置，取它的隐状态做投影和归一化，得到一串用于比对的向量。生成这条不挂额外位置，照常一个字一个字往外写。决策这条加一个独立的 J 位置，把隐状态直接映射到候选分数上。</p>
+<p>代码里管这套叫 <code>task_slots_v1</code>。我在 <code>decision_config.py</code> 里核到它的约束：位置数固定为 1、读出位固定为 0、生成路径不许带软位置，否则直接报错。决策接口只收三种题，写在 <code>decision_protocol.py</code> 里：<code>choice</code> 从候选里选，<code>score</code> 按有序档位打分，<code>noul</code> 判断真伪。</p>
+<p>仓库给了个现成请求。一条客服消息说收到的商品不对、想要换货，候选项是安排换货、忽略并关单、告知无法帮助。模型不生成回复，直接给三个候选各自的概率。这比解析一段自由文本省事得多。换任务也不用换模型，同一份权重加载一次，改一下末尾位置和读出头就行。</p>
+<h3>2. 视觉预算分三档花</h3>
+<p>一张图送进模型前会被切成小块，也就是 token。块数有上限，超了装不下，给多了又拖慢推理，所以 WePM 给它设了固定预算。</p>
+<p>MGVB（Multi-Granularity Visual Budgeting，多粒度视觉预算）把这份预算拆成全局、区域、细粒度三档。我在 <code>mgvb.py</code> 里看到默认值：总预算 256，全局 8 块，区域 64 块，剩下 184 块给细粒度。区域和细粒度选哪些块会参考当前的文字条件，没给文字时走一套不依赖问题的兜底选法。</p>
+<p>为什么要分档？因为三类任务看图的粗细完全不同。找一张相似照片，看整体轮廓就够；读图里的小字，得盯住局部；判断某个按钮该不该点，又只看那一小块。如果都拿同一份均匀切块的图，细活拿不到细节，粗活又浪费预算。按粒度分开、按条件动态挑，才能在有限块数里伺候三种需求。</p>
+<h3>3. 三类任务怎么一起训</h3>
+<p>最难的一环在训练。三套语料是分别收集的，标注形式对不上：生成的答案是文字，检索的标注是「哪个更相关」，决策的标注是对或错。硬把它们凑成配对数据既贵，对开放输入也说不清该怎么配。除此之外，三类任务的损失量级和更新节奏也不一样，数据多的那类很容易把共享参数拽偏。</p>
+<p>ULKD 用两位冻结的教师处理第一种冲突。一位顺着学生自己写出来的序列，逐词给软性的分布指导；另一位给候选之间的相对偏好和表示对齐。两边都只给分布，不逼模型补出唯一答案，也就绕开了配对标注这个坑。</p>
+<p>SEMO 处理第二种冲突。它把每个任务的影响拆成损失权重和参与频率两个旋钮，事先定好。训练时按批次顺序分别做前向和反向，每张计算图用完就释放，梯度先累积，最后只做一次参数更新。联合梯度保持不变，但激活内存降下来了。对多任务联合训练来说，这往往是能不能跑起来的分水岭。</p>
+<h2>技术亮点</h2>
+<h3>先定义「怎么算赢」：HCD</h3>
+<p>论文没有一上来报准确率，而是先提出一个叫 HCD 的度量（heterogeneous capability density，异构能力密度）。它数的不是跑了多少个 benchmark，而是能力家族。OCR、看图问答、写图片描述都归到生成这一类，不重复计数。质量取调和平均，某一项特别高也拉不动总分，最后除以常驻内存。</p>
+<p>这个定义把「统一模型到底值不值」变成可算的问题：有限内存里能装下多少类都够用的能力。只堆单项分数或只比参数量，都答不了。按论文口径，WePM-4B 的 HCD 是 0.244，六组拼盘落在 0.045 到 0.092。</p>
+<p>有个口径差异要讲清楚。仓库写 HCD 提升 2.7 到 5.4 倍，那是跟六组分别比；论文摘要和机器之心的解读写 2.64 倍，是只跟密度最高的那组比。比较基准不同，两个数并不冲突。读这类结果时，先看清「跟谁比」比记住倍数更重要。</p>
+<h3>决策不写字，只给概率</h3>
+<p>让模型判断该不该点某个按钮，常见做法是让它写一段话，程序再从话里抠出「该」或「不该」。多绕一圈不说，还得处理它写偏了、写多了、换了措辞怎么办。</p>
+<p>WePM 的决策头不生成文字。一次前向，把候选描述末尾的隐状态算成分数，归一化后直接给概率。代码里候选上限写到 255 个，输出维度固定，不随并行度变化。置信度低时可以把请求转给人工或更大的模型，不必去解析自由文本。这也是「判别」和「生成」分开做接口的干净例子：要判断时，输出概率比输出一句话更接近程序想要的东西。</p>
+<p>机器之心的报道里记了一个游戏助手的例子，很能说明三类能力怎么串起来。玩家说「做一个工作台，放进门口的箱子」。模型要看当前画面，再看背包和箱子里有什么，判断材料够不够，然后定下一步动作。检索、回话、判断挤在同一条链路里，用的是同一份权重。两个演示案例都在本地跑完，数据不出设备。</p>
+<h2>适用人群</h2>
+<ul>
+  <li>做端侧 App 的人：一套权重覆盖找内容、答问题、定动作，不用同时养三个进程。</li>
+  <li>用 Mac 或纯 CPU 部署的人：GGUF 和 MLX 两种格式都给了，4B 的 Q4 量化语言权重约 3.19GB 落盘。</li>
+  <li>要按任务微调的人：finetune 里三套 adapters 分开挂，只动语言块的线性层，避免改一个任务拖垮另外两个。</li>
+  <li>处理敏感数据的人：推理可以全本地，个人图片和文字不用上传。</li>
+  <li>想直接替掉云端大模型的人：先别，理由在下面。</li>
+</ul>
+<h2>快速上手</h2>
+<pre><code>git clone https://github.com/Tencent/WePocketModel
+cd WePocketModel
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r inference/requirements.txt
+bash examples/gpu/generation/run.sh single_text
+</code></pre>
+<p>默认拉 4B 模型。想跑决策题，把任务换成 decision：</p>
+<pre><code>CUDA_VISIBLE_DEVICES=0 python inference/infer.py \
+  --model tencent/WePocketModel1.0-4B --task decision \
+  --decision-json examples/gpu/demo_data/decision/request.json \
+  --output results/decision.json
+</code></pre>
+<p>两条前置要留意。NVIDIA 显卡需先按自己的 CUDA 版本装 torch，示例用 cu128 的 2.10.0 版，纯 CPU 走另一套 wheel。GGUF 还要本地编译 C++ 运行库，要求 CMake 3.20 以上和 C++17 编译器。4B 在 CPU 按 FP32 存约 17GB 权重，仓库建议 24GB 系统内存。</p>
+<h2>对比分析</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>维度</th><th>WePM-4B</th><th>三模型拼盘（六组）</th><th>统一检索生成基线 ULME</th></tr></thead>
+<tbody>
+<tr><td>常驻权重（BF16）</td><td>约 8GB</td><td>21–43GB</td><td>未单列</td></tr>
+<tr><td>覆盖能力</td><td>表征 / 生成 / 决策</td><td>三类各一套模型</td><td>表征 + 生成</td></tr>
+<tr><td>检索生成 Joint</td><td>52.74</td><td>不适用</td><td>38.15</td></tr>
+<tr><td>三类能力综合分</td><td>65.06</td><td>64.21–64.82</td><td>未覆盖决策</td></tr>
+<tr><td>本地运行格式</td><td>Transformers / GGUF / MLX</td><td>视各模型而定</td><td>视实现而定</td></tr>
+<tr><td>局限 / 风险</td><td>权重许可另计、社区薄、指标自定义</td><td>内存与调度开销大</td><td>不含结构化决策</td></tr>
+</tbody></table></div>
+<p>这张表比的是「同一台设备上装几套」，不是单模型刷榜。专用大模型在单项任务上仍可能更强；只做 OCR 或只做图文检索，没必要上统一模型。它的价值出现在一条链路要连着用三种能力的时候。</p>
+<h2>写在最后</h2>
+<p>两点判断。</p>
+<p>第一，这个项目动的是端侧的成本结构。过去省内存靠量化、靠裁剪，都是在一套模型里做减法；WePM 先问三件事能不能共用一套底座，再调三者怎么不打架。61.9% 有前提：只算 BF16 权重，不含 KV 缓存（生成时暂存前面内容的空间）、激活和运行时开销，仓库自己写明了。真机未必省这么多。深求社区也有读者追问，这个百分比跟哪组基线算的，论文里该标得更清楚。</p>
+<p>第二，给一个能马上做的动作。别急着下 4B 权重。先翻出你手头那个端侧功能，数一遍它同时用了几种模型能力，再量一下这几套权重加起来占多少常驻内存。两个数字自己就能算。如果确实有三套、总和远超 8GB，再拿 2B 或 GGUF 版本跑一次同样的链路，看综合分和内存各动多少。</p>
+<p>有一处我没能确认完：没有下载 4B 权重复跑论文里的 76 项基准，上面的分数都来自论文和仓库。社区也还薄，2 个关注、17 个 fork、2 个未关闭 issue，讨论主要来自媒体报道，独立复现我没找到。另有两处口径：代码是 Apache-2.0，模型权重要看各自托管页，GitHub 因此显示未判定；8GB 和 21–43GB 都只是权重，不是整机占用。刚开源不久，结论先当方向看。</p>
+<h2>参考来源</h2>
+<p class="fetch-date">数据抓取：2026-12-05</p>
+<ul class="sources">
+  <li>arXiv 2611.27365 — <a href="https://arxiv.org/abs/2611.27365" target="_blank" rel="noopener">链接</a> — 提供 HCD 定义、76 项基准与 61.9% 内存对比的原始数字</li>
+  <li>机器之心（经新浪财经） — <a href="https://finance.sina.com.cn/roll/2026-11-23/doc-iniztmty2309911.shtml" target="_blank" rel="noopener">链接</a> — 独立拆解三类冲突、MGVB / ULKD / SEMO 与两个本地案例</li>
+  <li>深求社区 — <a href="https://deepseek.club/topic/6080" target="_blank" rel="noopener">链接</a> — 对 61.9% 的基线口径提出独立质疑，并汇总双尺寸与量化格式</li>
+</ul>
+<footer>👤 fly的AI学习 | 每日更新 AI 大模型最新动态</footer>
+</div>
+</body>
+</html>

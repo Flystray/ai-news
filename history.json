@@ -83,7 +83,8 @@
     "expo/exact",
     "google-deepmind/detectorscope",
     "zaxiu88888/issue-rag",
-    "microsoft/FreeHand"
+    "microsoft/FreeHand",
+    "Tencent/WePocketModel"
   ],
   "meta": [
     {
@@ -260,6 +261,13 @@
       "org": "microsoft",
       "topic": "agent-harness",
       "title": "只留一个工具，FreeHand 反而跑赢原厂框架"
+    },
+    {
+      "repo": "Tencent/WePocketModel",
+      "date": "2026-12-05",
+      "org": "Tencent",
+      "topic": "on-device-unified-multimodal",
+      "title": "三件事挤进一套 8GB 模型，WePM 少占六成内存"
     }
   ]
 }
