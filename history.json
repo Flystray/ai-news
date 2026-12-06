@@ -84,7 +84,8 @@
     "google-deepmind/detectorscope",
     "zaxiu88888/issue-rag",
     "microsoft/FreeHand",
-    "Tencent/WePocketModel"
+    "Tencent/WePocketModel",
+    "whitecircle/halo"
   ],
   "meta": [
     {
@@ -268,6 +269,13 @@
       "org": "Tencent",
       "topic": "on-device-unified-multimodal",
       "title": "三件事挤进一套 8GB 模型，WePM 少占六成内存"
+    },
+    {
+      "repo": "whitecircle/halo",
+      "date": "2026-12-06",
+      "org": "whitecircle",
+      "topic": "distributed-post-training",
+      "title": "Halo 把分布式训练包在模型外面，不重写架构"
     }
   ]
 }

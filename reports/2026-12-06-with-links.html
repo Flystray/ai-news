@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halo 把分布式训练包在模型外面，不重写架构</title>
+<style>
+  :root{
+    --grad-a:#667eea; --grad-b:#764ba2;
+    --text:#e0e0e0; --muted:#a8a8b8; --dim:#8a8a9a;
+    --card:rgba(255,255,255,0.03); --border:rgba(255,255,255,0.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(135deg,#0f0f1a,#1a1a2e,#16213e);
+    background-attachment:fixed;
+    color:#e0e0e0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.8;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    padding:0 16px 96px;
+  }
+  .wrap{max-width:820px;margin:0 auto;}
+  header{padding:56px 0 8px;}
+  .article-title{
+    font-size:34px;line-height:1.35;font-weight:800;letter-spacing:.5px;margin:0 0 18px;
+    background:linear-gradient(120deg,#667eea,#764ba2 70%,#9f7aea);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:#8b9cf0;
+  }
+  .subtitle{
+    font-size:14px;color:#a8a8b8;letter-spacing:.6px;margin:0 0 32px;padding-bottom:22px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .subtitle span{color:#667eea;}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;
+    padding:24px 26px;margin:0 0 34px;
+  }
+  .card h3{margin:0 0 14px;font-size:15px;letter-spacing:1.5px;color:#b9b9ff;}
+  .card ul{margin:0;padding-left:20px;}
+  .card li{margin:7px 0;}
+  h2{
+    font-size:21px;color:#ffffff;margin:46px 0 20px;padding-left:14px;
+    border-left:4px solid;border-image:linear-gradient(180deg,#667eea,#764ba2) 1;line-height:1.5;
+  }
+  h3{font-size:17px;color:#b8bcf5;margin:28px 0 12px;font-weight:600;}
+  p{margin:0 0 18px;}
+  a{color:#8b93f8;text-decoration:none;border-bottom:1px dotted rgba(139,147,248,0.5);}
+  a:hover{color:#aeb6ff;border-bottom-color:#aeb6ff;}
+  strong{color:#f0f0f5;}
+  code{
+    background:rgba(102,126,234,0.12);border:1px solid rgba(102,126,234,0.25);
+    border-radius:6px;padding:1px 7px;font-size:14px;
+    font-family:Consolas,Menlo,monospace;color:#c3c9ff;
+  }
+  pre{
+    background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:14px;
+    padding:18px 20px;overflow-x:auto;margin:0 0 20px;
+  }
+  pre code{background:none;border:none;padding:0;color:#d6daff;font-size:13.5px;line-height:1.7;}
+  blockquote{
+    margin:0 0 20px;padding:14px 20px;border-left:3px solid;
+    border-image:linear-gradient(180deg,#667eea,#764ba2) 1;
+    background:rgba(255,255,255,0.04);border-radius:0 12px 12px 0;
+    color:#c9c9de;font-style:italic;
+  }
+  blockquote p{margin:0 0 8px;}
+  blockquote p:last-child{margin:0;}
+  .table-wrap{overflow-x:auto;margin:0 0 20px;border-radius:14px;border:1px solid var(--border);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px;}
+  th{background:rgba(102,126,234,0.16);color:#dfe3ff;text-align:left;padding:11px 14px;font-weight:600;}
+  td{padding:11px 14px;border-top:1px solid rgba(255,255,255,0.06);vertical-align:top;}
+  tbody tr:nth-child(odd){background:rgba(255,255,255,0.03);}
+  tbody tr:nth-child(even){background:rgba(255,255,255,0.015);}
+  td strong{color:#ffd98a;}
+  ul{margin:0 0 18px;padding-left:22px;}
+  ol{margin:0 0 18px;padding-left:24px;}
+  li{margin:8px 0;}
+  .sources{font-size:14px;color:var(--muted);}
+  .sources li{margin:6px 0;}
+  .fetch-date{font-size:12.5px;color:#8a8a9a;margin:-4px 0 14px;}
+  footer{
+    margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);
+    text-align:center;color:#9a9ab8;font-size:14px;letter-spacing:.5px;
+  }
+  @media (max-width:600px){
+    .article-title{font-size:26px;}
+    h2{font-size:19px;}
+    body{padding:0 14px 72px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 class="article-title">Halo 把分布式训练包在模型外面，不重写架构</h1>
+  <p class="subtitle"><span>GitHub AI 项目日报</span> · 2026-12-06 · 公众号「fly的AI学习」</p>
+</header>
+<div class="card">
+  <h3>项目速览</h3>
+<ul>
+  <li><strong>项目地址</strong>：<a href="https://github.com/whitecircle/halo" target="_blank" rel="noopener">whitecircle/halo</a></li>
+  <li><strong>官网</strong>：<a href="https://whitecircle.com/halo" target="_blank" rel="noopener">whitecircle.com/halo</a></li>
+  <li><strong>Star/Fork</strong>：⭐ 2431 · 🍴 878</li>
+  <li><strong>主要语言</strong>：Python（约 96%）</li>
+  <li><strong>开源协议</strong>：Halo License（Apache-2.0 加补充商业条款）</li>
+  <li><strong>形态</strong>：训练框架（CLI + Python SDK + Docker 镜像）</li>
+  <li><strong>文档</strong>：human-docs / agent-docs 双套，随镜像附 12 个 agent skills</li>
+</ul>
+</div>
+<p>一个开源模型想用自己的数据再训一遍，通常得先回答一个不太体面的问题：这套训练框架认不认我这个模型。Halo 是 White Circle 开源的训练框架，专治模型大到多卡之后冒出来的那一堆麻烦。它最反直觉的一点是不碰模型本身，把专家并行、上下文并行这些能力像外壳一样套在 Hugging Face 原生模型外面，训完存出来的仍是标准权重文件。接一个新模型写的是几十行适配代码，模型实现本身一行不动。</p>
+<h2>项目背景：模型一大，顺手的工具就不够用了</h2>
+<p>手上有一批自己的数据，想让一个现成的大模型照你的规矩回答，这是很多团队都会碰到的活。麻烦出在模型一大：八张 B300 摆好、35B 参数，平时顺手的 TRL、Axolotl 这类工具是按单卡或单机写的，一过几十亿参数就装不下，尤其缺处理混合专家的并行能力。换 Megatron 那种重型栈，又得先把模型按它的格式重写、把权重文件转过去，等于另养一套代码，以后上游每改一次模型结构都要跟着同步。</p>
+<p>这里先把两个词说清楚。所谓后训练，就是拿一个已经预训练好的模型，用你自己那批数据再教一段，让它更贴某个任务，微调是其中最常见的一种。所谓混合专家模型（MoE），是把一个大模型拆成很多个分管不同任务的小网络，每次只叫醒其中几个来算，参数总量可以很大，单次计算却未必重；麻烦在于这些小网络散在不同显卡上时，卡与卡之间要频繁搬运数据。把一次训练摊到多张卡、多台机器上，行话叫分布式训练，搬数据这件事就是它的主要开销。</p>
+<p>于是中间空出一段：轻量工具够不着，重型栈又太重，很少有人系统地把这段补上。Halo 冲的就是这里。它把各种并行做成可插的一层，模型代码保持 Hugging Face 原样，存盘还是 SafeTensors，<code>from_pretrained</code> 直接读，vLLM 也能直接加载。官网给出的对比是，同样接 Qwen3.5，Megatron-Bridge 要写 627 行，接 Bailing/Ling 要 1925 行，Halo 的例子是 127 行。技术媒体 ChooseAI 的独立拆解把它放在 TRL 装不下、又犯不上搬去 Megatron 的中间地带，还记了一个落地数字：用 Halo 对 GLM-4.7-Flash-Coder 做多节点微调后，SWE-rebench-V2 的解决率从 33.15% 升到 41.65%，这一条是厂商披露、媒体转述，我没有独立复现的条件。</p>
+<h2>核心功能</h2>
+<h3>1. 把并行套在模型外面，而不是改写模型</h3>
+<p>Halo 的专家并行（EP）层、上下文并行（CP）wrapper 都是继承一个基类的薄层，靠命名认领某个 Hugging Face 类，注册进表里，之后 FSDP、EP、ETP、存盘各条路径照旧走。加一个 MoE 家族，要写的是 <code>halo/distributed/expert_parallel/families/</code> 下一个文件、一条冻结的 <code>MoEFamilySpec</code> 配置、名册里一行 import，没有第二份分布式模型代码。</p>
+<p>我核过仓库里那份模型接入成本说明：多数 EP 层文件不到 90 行，复用了现成权重排布的更省，Laguna 借 GLM-4 的只写 21 行，Qwen3-Next 借 Qwen3.5-MoE 的 25 行，Qwen3.8-Flash-Next 借 Qwen3-Next 的 11 行。例外是 Muse Spark 92 行、GPT-OSS 168 行，后者因为门控权重交错排布，还得自己算一份 SwiGLU。上下文并行同理，只有一个 <code>UlyssesAttention</code> 子类。整个仓库没有把任何模型 vendored 进来。</p>
+<h3>2. 五种并行各一个开关，非法组合在配置阶段就拒掉</h3>
+<p>EP、CP、TP、ETP、PP 各自独立配置。规则写死：EP 只能和 CP、TP、ETP 之一搭，PP 只能和 EP 或 ETP 搭，别的配对在读取配置时就报错，不等权重加载完才发现跑不动。底层用的是 PyTorch 自带的 FSDP2、DTensor、DeviceMesh，专家之间的跨卡通信交给 DeepEP。</p>
+<p>这样换来一个实在的好处：SFT、偏好优化、蒸馏、在线与离线 GRPO、异步多轮强化学习，共用同一套并行和存盘代码。加一种训练方法只写损失函数和启动脚本，不用再写一份分布式实现，换方法就是换一个 YAML 配置。</p>
+<h3>3. 异步 GRPO 把生成答案和训练拆成两个进程</h3>
+<p>GRPO 的做法是让模型对同一道题生成若干条不同尝试，按结果打分，再朝得分高的方向调参。所谓异步，指生成答案的部分不再和训练挤在一个进程里：rollout 跑在单独的 vLLM 或 SGLang 容器，环境由 Ray actor 托管，训练侧把更新后的权重通过原生 NCCL 推给推理引擎，训练端仍是普通 Transformers，不挂 Megatron 后端，也不依赖 veRL。</p>
+<p>仓库里一份 react_math 配方很具体：四张卡训练，另外四张卡起一个 rollout server，<code>max_turns</code> 设 10，每道题采 8 条完整轨迹，学习率 1e-6，<code>beta</code> 设 0 就不额外加载一份参考模型。一条轨迹里每一轮模型输出，都会变成共享这条轨迹优势值的训练行。更细的一处在 code-contests 配方：每个训练与评测 episode 的整段 transcript，连推理过程在内，都要发给一个审计模型核对有没有抄近路或滥用工具；judge 服务一挂就按 <code>on_error: invalid</code> 处理、这一步不训练，连续两步没有有效 episode 直接停跑。</p>
+<h2>技术亮点</h2>
+<h3>1. 代价是每来一个新家族补一层，换来模型实现只有一份</h3>
+<p>维护第二份分布式模型实现，意味着上游改结构要跟着同步、权重格式自己兜底、评测流水线两头对齐。Halo 选择包一层，代价是每接一个新 MoE 家族都要补一个适配文件。对已经把数据、评测、部署都建在 Hugging Face 生态上的团队，这一条基本决定了迁移成本：训完的检查点谁都能读，不必再走一道格式转换。</p>
+<h3>2. 优化器把每个参数的常驻开销压到 6 字节</h3>
+<p><code>AdamWBF16</code> 用随机舍入把权重和优化器状态都留在 bf16，每个参数 6 字节，对比 FP32 主权重加动量的 12 字节，再加 2 字节 bf16 工作副本。8×B300 上的全参 SFT 对比表里，Qwen3.6-35B-A3B 在 64k 打包行上跑出 23,637 tok/s/GPU，TRL 1.17.1 是 16,126，NeMo AutoModel 0.7.0 是 12,340；122B 模型在 128k 行上 NeMo 只有 4,683，Megatron Bridge 直接放不下。这些数字出自 White Circle 自己的测试，口径我放在后面拆。</p>
+<p>那份表格还写明了测法：所有行都在预热过 Triton 内核缓存之后测，新缓存下 Qwen3.5-35B-A3B 头二十来步只有稳态速度的约 40%；每个 Halo 数字取 3 次运行的中位数，对手则是各自最优布局的单次结果，Megatron 的峰值显存是 nvidia-smi 采样、其余是 torch 分配峰值，表下自己标了「不要直接比」。</p>
+<h2>适用人群</h2>
+<ul>
+  <li>已有一套 Hugging Face 数据与评测流水线、模型从 7B 换到 30B 以上开始装不下的团队：省掉往重型栈搬模型的迁移。</li>
+  <li>要训 MoE 的工程师：EP、ETP 开箱可用，新家族自己补一个几十行的适配层。</li>
+  <li>做工具调用、代码题这类多轮强化学习的研究者：环境、审计、否决式打分都写在配方里，不用自己拼 rollout 集群。</li>
+  <li>只有单卡的人也能试：Qwen3-4B 的 QLoRA 例子峰值 7.9 GiB（batch 1、4k），先验证流程再决定要不要上多机。</li>
+  <li>不适合：只有消费级显卡又想全参训大模型的，以及需要托管界面、实验跟踪、弹性调度的人，这几样 Halo 目前都不提供。</li>
+</ul>
+<h2>快速上手</h2>
+<p>前置依赖是 Docker 或 rootless Podman、NVIDIA 驱动和对应架构的镜像，宿主机不需要装 torch 或 CUDA。最省事的路子是官方那个轻量启动器：</p>
+<pre><code>pip install whitehalo
+whitehalo doctor    # 检查容器、驱动、GPU 架构、磁盘
+whitehalo setup     # 拉取并重命名匹配当前显卡的镜像
+whitehalo launch sft examples/sft/qwen3/qwen3-4b-ultrachat-lora.yaml
+</code></pre>
+<p>进到容器里，<code>halo</code> 才是训练用的命令，按参数自动选 <code>python</code>、<code>torchrun</code> 或 <code>accelerate launch</code>：</p>
+<pre><code>halo launch sft examples/sft/qwen3_5/qwen3.5-35b-a3b-ultrachat-ep.yaml -n 8
+halo launch --list
+</code></pre>
+<p>两个常见的坑：Blackwell（B200/B300）与 Hopper（H100/H200）镜像分开拉，没有 <code>latest</code> 标签；<code>main</code> 分支领先于已发布镜像，要跑 <code>main</code> 得自己用 <code>make build-blackwell</code> 或 <code>make build-hopper</code> 构建，否则就用对应 release tag 的检出。</p>
+<h2>对比分析</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>维度</th><th>Halo</th><th>TRL / Axolotl</th><th>Megatron-Core / NeMo</th></tr></thead>
+<tbody>
+<tr><td>模型接入</td><td>包一层，新 MoE 家族 EP 层普遍 &lt;90 行</td><td>原生 HF，无并行</td><td>需按框架重写模型、转换权重格式</td></tr>
+<tr><td>存盘格式</td><td>标准 SafeTensors，<code>from_pretrained</code> 直接读</td><td>标准 HF</td><td>自有格式，需转换</td></tr>
+<tr><td>并行维度</td><td>EP/CP/TP/ETP/PP 五种，配置期校验组合</td><td>基本没有</td><td>全，但面向 500 卡以上集群</td></tr>
+<tr><td>训练阶段</td><td>预训练到 SFT、偏好、蒸馏、异步 GRPO 共用一套</td><td>以 SFT 和部分 RL 为主</td><td>以预训练为主</td></tr>
+<tr><td>RL 采样</td><td>训练与 rollout 分进程，NCCL 推权重</td><td>单进程</td><td>需另行搭建</td></tr>
+<tr><td>上手成本</td><td>Docker 镜像加一个 YAML，单卡可跑 LoRA</td><td>pip 装完即用</td><td>集群 + 模型迁移</td></tr>
+<tr><td>局限/风险</td><td>性能为厂商自测，许可带商业条款</td><td>大模型与 MoE 装不下</td><td>太重，离开 HF 生态</td></tr>
+</tbody></table></div>
+<p>这张表的分界其实很清楚：单机几张卡、模型不超过十几 B，TRL 那套更轻，不必上 Halo；真到了几百卡的预训练集群，Megatron 仍是更成熟的选择。Halo 吃的是中间那段，判断标准是你的模型还留在 Hugging Face 生态里，但单卡已经装不下。</p>
+<h2>局限</h2>
+<p>性能数字全部为厂商自测。仓库公开了测试脚本，技术媒体 RuntimeWire 的独立核实指出 2.3 到 2.8 倍这个区间出自 White Circle 自己的基准，Latenode 的报道也提醒要在自己的模型和负载上复跑才算数；我没有八张 B300，这一点没法替它确认。而且不同模型差距不小，同一批测试里 Qwen3-30B-A3B 从接近持平到 1.8 倍都有。</p>
+<p>早期报道与当前版本对不上。ChooseAI 那篇写「不支持流水线并行」，是 1.0 时期的口径；1.2.0 已经把 PP 加进来，只是还不支持 LoRA，单机上也只在配 EP 时见到 9.2% 的增益。遇到这类说法，以仓库代码为准。</p>
+<p>硬件门槛不低，官方基准跑在 8×B300 或 Hopper 镜像上。许可也不是纯 Apache-2.0：把训练能力作为服务卖给第三方，滚动 12 个月相关营收超过 2000 万美元要和 White Circle 另签商业协议；年营收过线又对外发布用它训的模型，还要在模型卡上标一行「Trained with Halo」。自己训、自己用、任意规模内部使用不受限。</p>
+<p>还有几处边界值得先知道：PP 暂不支持 LoRA，SGLang 的环境 RL 配方只有 ep1，Qwen3.8-Flash-Next 与 Inkling 2 只有 vLLM 配方。异步 RL 的默认 local 沙箱并不隔离进程，策略写出来的代码能读到 trainer 的环境变量，包括 <code>--env-file</code> 里的密钥，跑不可信代码要显式切到 bubblewrap 或 remote 后端，前者还需要额外的容器权限。</p>
+<h2>写在最后</h2>
+<p>这个项目真正动的不是吞吐数字，是迁移成本：让一个模型支持多机训练，从重写模型变成补一层适配，同时不把检查点锁进私有格式。代价是它把自己绑在了 Hugging Face 的模型实现和 PyTorch 那套分布式原语上，上游大改就得跟着调。</p>
+<p>给个具体建议：先拿公开的那份对比脚本，在自己的机器、自己的模型和序列长度上复一行，再决定要不要迁；同时把 LICENSE 里的补充条款读一遍，商业用量先让法务过一眼。别只盯着 2.8 倍那个数。</p>
+<h2>参考来源</h2>
+<p class="fetch-date">数据抓取：2026-12-06</p>
+<ul class="sources">
+  <li>White Circle 发布说明 — <a href="https://whitecircle.com/research/halo" target="_blank" rel="noopener">链接</a> — 说明框架定位与「从单卡到集群」的设计目标</li>
+  <li>RuntimeWire — <a href="https://runtimewire.com/zh/article/white-circle-halo-hugging-face-post-training-framework" target="_blank" rel="noopener">链接</a> — 独立核实吞吐为厂商自测，并指出修改版 Apache 许可含商业条件</li>
+  <li>ChooseAI — <a href="https://www.chooseai.io/news/7303" target="_blank" rel="noopener">链接</a> — 拆出 TRL 与 Megatron 之间的定位，记录 GLM-4.7-Flash-Coder 落地数字</li>
+  <li>Latenode — <a href="https://latenode.com/news/white-circle-releases-halo-as-a-hugging-face-post-training-stack" target="_blank" rel="noopener">链接</a> — 提醒性能需按自身负载复核、商业条款需法务评估</li>
+</ul>
+<footer>👤 fly的AI学习 | 每日更新 AI 大模型最新动态</footer>
+</div>
+</body>
+</html>
