@@ -85,7 +85,8 @@
     "zaxiu88888/issue-rag",
     "microsoft/FreeHand",
     "Tencent/WePocketModel",
-    "whitecircle/halo"
+    "whitecircle/halo",
+    "Verlintas/NOIR"
   ],
   "meta": [
     {
@@ -276,6 +277,13 @@
       "org": "whitecircle",
       "topic": "distributed-post-training",
       "title": "Halo 把分布式训练包在模型外面，不重写架构"
+    },
+    {
+      "repo": "Verlintas/NOIR",
+      "date": "2026-12-07",
+      "org": "Verlintas",
+      "topic": "android-privacy-audit",
+      "title": "权限清单看不出数据去向，NOIR 从安装包里翻出端点"
     }
   ]
 }

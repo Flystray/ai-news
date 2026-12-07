@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>权限清单看不出数据去向，NOIR 从安装包里翻出端点</title>
+<style>
+  :root{
+    --grad-a:#667eea; --grad-b:#764ba2;
+    --text:#e0e0e0; --muted:#a8a8b8; --dim:#8a8a9a;
+    --card:rgba(255,255,255,0.03); --border:rgba(255,255,255,0.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(135deg,#0f0f1a,#1a1a2e,#16213e);
+    background-attachment:fixed;
+    color:#e0e0e0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.8;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    padding:0 16px 96px;
+  }
+  .wrap{max-width:820px;margin:0 auto;}
+  header{padding:56px 0 8px;}
+  .article-title{
+    font-size:34px;line-height:1.35;font-weight:800;letter-spacing:.5px;margin:0 0 18px;
+    background:linear-gradient(120deg,#667eea,#764ba2 70%,#9f7aea);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:#8b9cf0;
+  }
+  .subtitle{
+    font-size:14px;color:#a8a8b8;letter-spacing:.6px;margin:0 0 32px;padding-bottom:22px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .subtitle span{color:#667eea;}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;
+    padding:24px 26px;margin:0 0 34px;
+  }
+  .card h3{margin:0 0 14px;font-size:15px;letter-spacing:1.5px;color:#b9b9ff;}
+  .card ul{margin:0;padding-left:20px;}
+  .card li{margin:7px 0;}
+  h2{
+    font-size:21px;color:#ffffff;margin:46px 0 20px;padding-left:14px;
+    border-left:4px solid;border-image:linear-gradient(180deg,#667eea,#764ba2) 1;line-height:1.5;
+  }
+  h3{font-size:17px;color:#b8bcf5;margin:28px 0 12px;font-weight:600;}
+  p{margin:0 0 18px;}
+  a{color:#8b93f8;text-decoration:none;border-bottom:1px dotted rgba(139,147,248,0.5);}
+  a:hover{color:#aeb6ff;border-bottom-color:#aeb6ff;}
+  strong{color:#f0f0f5;}
+  code{
+    background:rgba(102,126,234,0.12);border:1px solid rgba(102,126,234,0.25);
+    border-radius:6px;padding:1px 7px;font-size:14px;
+    font-family:Consolas,Menlo,monospace;color:#c3c9ff;
+  }
+  pre{
+    background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:14px;
+    padding:18px 20px;overflow-x:auto;margin:0 0 20px;
+  }
+  pre code{background:none;border:none;padding:0;color:#d6daff;font-size:13.5px;line-height:1.7;}
+  blockquote{
+    margin:0 0 20px;padding:14px 20px;border-left:3px solid;
+    border-image:linear-gradient(180deg,#667eea,#764ba2) 1;
+    background:rgba(255,255,255,0.04);border-radius:0 12px 12px 0;
+    color:#c9c9de;font-style:italic;
+  }
+  blockquote p{margin:0 0 8px;}
+  blockquote p:last-child{margin:0;}
+  .table-wrap{overflow-x:auto;margin:0 0 20px;border-radius:14px;border:1px solid var(--border);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px;}
+  th{background:rgba(102,126,234,0.16);color:#dfe3ff;text-align:left;padding:11px 14px;font-weight:600;}
+  td{padding:11px 14px;border-top:1px solid rgba(255,255,255,0.06);vertical-align:top;}
+  tbody tr:nth-child(odd){background:rgba(255,255,255,0.03);}
+  tbody tr:nth-child(even){background:rgba(255,255,255,0.015);}
+  td strong{color:#ffd98a;}
+  ul{margin:0 0 18px;padding-left:22px;}
+  ol{margin:0 0 18px;padding-left:24px;}
+  li{margin:8px 0;}
+  .sources{font-size:14px;color:var(--muted);}
+  .sources li{margin:6px 0;}
+  .fetch-date{font-size:12.5px;color:#8a8a9a;margin:-4px 0 14px;}
+  footer{
+    margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);
+    text-align:center;color:#9a9ab8;font-size:14px;letter-spacing:.5px;
+  }
+  @media (max-width:600px){
+    .article-title{font-size:26px;}
+    h2{font-size:19px;}
+    body{padding:0 14px 72px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 class="article-title">权限清单看不出数据去向，NOIR 从安装包里翻出端点</h1>
+  <p class="subtitle"><span>GitHub AI 项目日报</span> · 2026-12-07 · 公众号「fly的AI学习」</p>
+</header>
+<div class="card">
+  <h3>项目速览</h3>
+<ul>
+  <li><strong>项目地址</strong>：<a href="https://github.com/Verlintas/NOIR" target="_blank" rel="noopener">Verlintas/NOIR</a></li>
+  <li><strong>官网</strong>：<a href="https://verlintas.dev/noir/" target="_blank" rel="noopener">verlintas.dev/noir</a></li>
+  <li><strong>Star/Fork</strong>：⭐ 3825 · 🍴 329</li>
+  <li><strong>主要语言</strong>：Kotlin（约 84%）</li>
+  <li><strong>开源协议</strong>：MIT</li>
+  <li><strong>形态</strong>：命令行工具（终端 TUI + 便携包）</li>
+  <li><strong>文档</strong>：自带中英双语界面，<code>noir doctor</code> 输出环境自检</li>
+</ul>
+</div>
+<p>手机里装了几百个应用，想知道哪个能读位置、哪个会连广告服务器，过去通常只有两条路：装权限管理应用，或者 root 之后抓包看实时流量。NOIR 换了条路，它跑在电脑上，借一根数据线读取应用清单和安装包，把权限、能读到的数据、代码里写死的上报地址串成一张表。最反直觉的是它完全不抓流量，结论都来自静态的安装包内容，工具本身也不联网。交出的是一份能复查、能回滚的自查清单，不是一键清理。</p>
+<h2>项目背景：权限列表太抽象，看不出数据到底去了哪</h2>
+<p>半年前你给一个手电筒应用点过「允许定位」，现在多半记不清了。等哪天想查，打开系统设置只看到一页页权限名：READ_CONTACTS、ACCESS_FINE_LOCATION、READ_SMS。这些名字告诉你应用能碰什么，却不告诉你碰完之后把数据交给了谁。</p>
+<p>想弄清去向，抓包最准，但得配证书、挂常驻代理，一台台盯着看，多数人不愿为一次自查折腾这些。装个权限管理应用翻清单倒是省事，可它自己也要一堆权限，清单再长也只是权限名的罗列，看不出哪个权限对应哪个上报地址。</p>
+<p>NOIR 走的是第三条。它用 adb 连手机，所谓 adb，就是安卓留的一根数据线调试接口，电脑上能借它读设备信息、执行受限命令，不必越狱或 root。它做的叫静态分析：不运行应用、不看实时流量，只把安装包拆开读内容。这个仓库 2026 年 10 月 31 日才建，一个多月攒到近四千星，靠的就是把这件事做得足够轻：免 root、不上传、不用装 Java，结果只留在自己电脑指定的目录里。</p>
+<h2>核心功能</h2>
+<h3>1. 端点在手机上抽，只把几 KB 送回电脑</h3>
+<p>扫几百个应用，最直觉的做法是把每个安装包拖回电脑解开找网址。NOIR 反过来：它在手机这一侧用 <code>unzip</code> 加 <code>strings</code> 把安装包里的 dex 过一遍，把长得像网址的字符串挑出来，只回传几 KB 文本。所谓 dex，就是安卓把代码编译成的二进制文件，网址常量往往就写在里面。</p>
+<p>这里有个容易忽略的工程细节。一台装了五百个应用的手机，dex 文件的名字和数量并不固定，逐个去试会产生几十万次调用。NOIR 先用 <code>unzip -l</code> 把每个包里真实存在的 dex 列出来，再只对这些文件动手；设备缺这两个工具时自动退回本地解析。</p>
+<h3>2. 把权限翻译成能读到什么，再和端点配对</h3>
+<p>光有一串域名其实没用。NOIR 多做了一步：把 READ_CONTACTS 这类权限名映射到人能理解的数据类别，位置、通讯录、短信、通话记录、麦克风、相机、屏幕、应用列表、设备标识、文件、日历、账号，一共十二类，再和抽出来的上报域名配对，得出哪类数据可能流向哪个地址。权限列表和安装包里的地址，头一次进了同一张表。</p>
+<p>配对前还得补一个坑。安卓允许一批系统应用共用同一个 Linux 用户身份，<code>android.uid.system</code> 下面常挂着五十多个包，权限记录不写在各自名下，而集中在系统输出尾部的共享用户段。不把这份权限并集合并回每个包，最该被看见的那批应用反而会整片消失。NOIR 专门处理了这段，清单层还会列出没有权限保护的入口、明文传输这些项目。</p>
+<p>风险分也做得刻意简单：每声明一个权限、可枚举应用列表的特权、录屏能力、命令类端点各按固定分值累加，没有引入机器学习，翻到明细就能对上每一分的来历。识别厂商时以包名为主、域名为辅投票，避开把清单里普遍存在的 <code>schemas.android.com</code> 命名空间当成上报地址、把一批应用统统错标成同一家的坑。</p>
+<h3>3. 处置分三档，每条都能退回去</h3>
+<p>给出清单之后，动作被分成可安全自动执行、需要人工确认、不建议动三档，每条配一条回滚命令。默认完全只读，加 <code>--apply</code> 也只调整 app-ops 这类权限开关，动手前先记下原模式写进 <code>rollback.txt</code>，照着文件就能恢复。卸载是另一条单独的命令，要逐个确认，而且从不建议卸载用户自己装的应用：一个聊天应用上报得多，不构成删掉它的理由。</p>
+<p>导出的域名清单同样分档。统计、广告、崩溃上报归一类，可以整份导进拦截工具；推送、登录、更新、支付、应用商店、云同步单独一类，标明禁止拦截。跨平台改 DNS 很容易把手机网络整个断掉，所以 NOIR 只导出清单，不替你改设置。</p>
+<h2>技术亮点</h2>
+<h3>1. 用静态证据换来免 root、免联网</h3>
+<p>整套设计的核心取舍，是拿静态证据换上手门槛。抓包能证明一次传输真的发生过，代价是证书、常驻代理和一台台盯着；静态分析只要一根数据线，代价是只能证明应用具备某项能力、代码里写着某个地址，证明不了某次传输真的发生。它给的是能力清单，不是流量记录，想看真实数据仍得配合网络层工具。</p>
+<p>还有个坑值得提前说：官网首页那块终端仪表盘，显示一次扫描跑过 501 个应用、标出 256 个、列出 31 个上报域名，页面自己注明整段是模拟流程，不接真实设备。这组数字适合看界面长什么样，不适合当成某台手机的实测结果。</p>
+<h3>2. 建议分级比评分更见克制</h3>
+<p>同类工具容易在扫出一堆红字之后顺势给一个一键优化。NOIR 反着来：系统应用不能真正卸载，恢复出厂或系统更新会装回来，所以只建议改权限开关或在 DNS 层拦；用户级卸载也只删当前用户的数据，系统分区里的安装包还在。连反编译后检索到的高风险调用，像执行命令、动态加载代码、截屏、无障碍接管，也只是列成信号让人复核。</p>
+<h3>3. 两次扫描能比出手机有没有变差</h3>
+<p>每次真机扫描会在本机留一份压缩快照，<code>noir diff</code> 把两份报告的应用、分数、权限、端点拆成新增、移除、变化三类。同一个应用从 1.2.0 升到 1.3.0，分数从 18 涨到 26，多出一条读短信权限和一个 collect 上报地址，这样的变化会被单独列出来。装系统更新前先比一次，比事后追查省事；也可以不连手机，直接对两个安装包离线比对。</p>
+<h2>适用人群</h2>
+<ul>
+  <li>想给自己手机做一次盘点的普通用户：不用 root、不用配证书，一根数据线出一份可复查的清单。</li>
+  <li>做隐私合规或安全评估的人：结构化结果、CSV、SARIF、JUnit 能塞进现有流水线，<code>--fail-on-score</code> 让分数过线的构建失败。</li>
+  <li>应用开发者：安装前用 <code>noir apk</code> 直接审一个安装包，看新版本有没有多申报权限、多加一个上报地址。</li>
+  <li>不太适合：只想一键清理、或需要证明某次数据确实被传出去的人，前者它不做，后者得靠抓包。</li>
+  <li>也不支持 iOS，审计逻辑绑在安卓的系统权限输出和 APK 格式上。</li>
+</ul>
+<h2>快速上手</h2>
+<p>最省事的是去发布页下对应系统的便携包，解压后双击启动器，包里自带运行时，不必先装 Java。第一次运行会进向导：查 adb，缺了就问要不要自动下载；等设备插线，最多等 180 秒，还会把开发者模式和 USB 调试的开通步骤一步步打出来，小米机型会提示连点「MIUI 版本」7 次、插线后勾选「一律允许 USB 调试」。</p>
+<pre><code>noir              # 进向导，全程只问两三个 y/n
+noir doctor       # 环境自检：java / adb / jadx / 设备
+noir scan         # 全量扫描，输出 JSON / Markdown / HTML / CSV
+noir apk app.apk  # 不连手机，直接审一个安装包
+noir diff old/report.json new/report.json --fail-on-regression
+</code></pre>
+<p>两个常见的坑：不少数据线只能充电，没检测到设备时先看手机有没有弹「允许 USB 调试」；宿主机若已经跑着一个 adb，用容器方式运行前要先 <code>adb kill-server</code>。想反编译深挖得装 jadx，<code>noir deep</code> 和 <code>deepscan</code> 才用得上。</p>
+<h2>对比分析</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>维度</th><th>NOIR</th><th>权限管理类应用</th><th>抓包工具</th></tr></thead>
+<tbody>
+<tr><td>看得到什么</td><td>权限、端点、数据类别关联</td><td>权限名清单</td><td>真实流量与内容</td></tr>
+<tr><td>是否要 root / 证书</td><td>免 root，走 adb</td><td>免 root，自身要权限</td><td>通常要装证书、配代理</td></tr>
+<tr><td>能否证明传输发生</td><td><strong>不能，只给静态证据</strong></td><td>不能</td><td>能</td></tr>
+<tr><td>处置方式</td><td>默认只读，改开关且可回滚</td><td>多为开关权限</td><td>本身不处置</td></tr>
+<tr><td>上手成本</td><td>一根数据线加便携包</td><td>装个应用</td><td>配代理、装证书、逐台看</td></tr>
+<tr><td>局限/风险</td><td><strong>静态分析有误报，只扫主安装包</strong></td><td>看不出去向</td><td>门槛高，HTTPS 需证书</td></tr>
+</tbody></table></div>
+<p>三者不是替代关系。想确认某个地址此刻真的在传数据，只能靠抓包；只想关掉几个权限，系统设置就够。NOIR 补的是中间那段：一份把权限、数据类别和上报地址放在一起、能存档复查的清单，代价是结论都停在具备能力这一层。</p>
+<h2>局限</h2>
+<p>静态抽端点会带误报。Ivo Setyadi 的个人博客评测指出，从 dex 字符串里挑网址会把已经失效的域名、以及只是常量没被用到的地址一起标出来，需要人工分诊；它既不是自动防火墙，也替代不了流量检查。评分只覆盖能静态看到的部分，代码里混淆过的字符串、运行时拼接出来的地址都看不到。</p>
+<p>扫描范围有下界。当前版本只解析主安装包，装在分包里的代码是已知缺口，所以没扫到不等于没有。系统应用也因为免 root 只能限制、不能物理移除。</p>
+<p>个别机型会翻车。issue 区有 OnePlus ColorOS 16 上扫描解析出 0 个包的报告，说明系统输出格式的厂商差异仍是持续要跟的事。第三方独立复现的完整扫描结果目前没有见到，官网那块仪表盘又是模拟演示，这台工具在真实设备上的准确率还缺少可引用的公开数字。</p>
+<p>还有一层边界：它只该用在自己的设备或获得明确授权的设备上，报告里会带包名和端点，分享前要自己先过一遍。</p>
+<h2>写在最后</h2>
+<p>NOIR 真正动的是自查的成本。把过去要 root、配证书、盯流量才能拼出来的东西，压成一根数据线加一份能存档、能比对、能回滚的报告。它没有证明任何一次传输，只是把这台设备具备什么摆到了台面上，而这份清单过去几乎没人能低成本拿到。</p>
+<p>给个具体建议：先下便携包跑一次只读扫描，别急着加 <code>--apply</code>；用 <code>noir explain</code> 打开几个被标红的应用，看它们到底因为哪条权限、哪个地址得分，再决定要不要动。导出域名清单时，推送登录那一档直接跳过，别整份导进拦截工具。真要确认某个地址此刻在不在传数据，还得回到抓包。</p>
+<h2>参考来源</h2>
+<p class="fetch-date">数据抓取：2026-12-07</p>
+<ul class="sources">
+  <li>Ivo Setyadi 个人博客 — <a href="https://setyadi.com/2026/11/02/noir-local-android-permission-and-privacy-auditing-cli" target="_blank" rel="noopener">链接</a> — 独立评测，指出静态抽端点会误报失效域名、需人工分诊、替代不了流量检查</li>
+  <li>友兔 AI 工具 — <a href="https://youtol.cn/article/1646" target="_blank" rel="noopener">链接</a> — 中文深度稿，提醒官网仪表盘为模拟演示、给出建仓时间线与星标快照</li>
+  <li>GitCode 博客 — <a href="https://blog.gitcode.com/6a5e100dc3526d722c0becf5f1a289b1.html" target="_blank" rel="noopener">链接</a> — 拆出评分规则、端点分类与域名分档的代码级细节</li>
+</ul>
+<footer>👤 fly的AI学习 | 每日更新 AI 大模型最新动态</footer>
+</div>
+</body>
+</html>
