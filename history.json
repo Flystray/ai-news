@@ -86,7 +86,8 @@
     "microsoft/FreeHand",
     "Tencent/WePocketModel",
     "whitecircle/halo",
-    "Verlintas/NOIR"
+    "Verlintas/NOIR",
+    "logitcai/tinybrain"
   ],
   "meta": [
     {
@@ -284,6 +285,13 @@
       "org": "Verlintas",
       "topic": "android-privacy-audit",
       "title": "权限清单看不出数据去向，NOIR 从安装包里翻出端点"
+    },
+    {
+      "repo": "logitcai/tinybrain",
+      "date": "2026-12-08",
+      "org": "logitcai",
+      "topic": "pretraining-from-scratch",
+      "title": "60B 中文语料自己洗，TinyBrain 一张卡练对话"
     }
   ]
 }

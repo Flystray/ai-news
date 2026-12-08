@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>60B 中文语料自己洗，TinyBrain 一张卡练对话</title>
+<style>
+  :root{
+    --grad-a:#667eea; --grad-b:#764ba2;
+    --text:#e0e0e0; --muted:#a8a8b8; --dim:#8a8a9a;
+    --card:rgba(255,255,255,0.03); --border:rgba(255,255,255,0.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(135deg,#0f0f1a,#1a1a2e,#16213e);
+    background-attachment:fixed;
+    color:#e0e0e0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.8;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    padding:0 16px 96px;
+  }
+  .wrap{max-width:820px;margin:0 auto;}
+  header{padding:56px 0 8px;}
+  .article-title{
+    font-size:34px;line-height:1.35;font-weight:800;letter-spacing:.5px;margin:0 0 18px;
+    background:linear-gradient(120deg,#667eea,#764ba2 70%,#9f7aea);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:#8b9cf0;
+  }
+  .subtitle{
+    font-size:14px;color:#a8a8b8;letter-spacing:.6px;margin:0 0 32px;padding-bottom:22px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .subtitle span{color:#667eea;}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;
+    padding:24px 26px;margin:0 0 34px;
+  }
+  .card h3{margin:0 0 14px;font-size:15px;letter-spacing:1.5px;color:#b9b9ff;}
+  .card ul{margin:0;padding-left:20px;}
+  .card li{margin:7px 0;}
+  h2{
+    font-size:21px;color:#ffffff;margin:46px 0 20px;padding-left:14px;
+    border-left:4px solid;border-image:linear-gradient(180deg,#667eea,#764ba2) 1;line-height:1.5;
+  }
+  h3{font-size:17px;color:#b8bcf5;margin:28px 0 12px;font-weight:600;}
+  p{margin:0 0 18px;}
+  a{color:#8b93f8;text-decoration:none;border-bottom:1px dotted rgba(139,147,248,0.5);}
+  a:hover{color:#aeb6ff;border-bottom-color:#aeb6ff;}
+  strong{color:#f0f0f5;}
+  code{
+    background:rgba(102,126,234,0.12);border:1px solid rgba(102,126,234,0.25);
+    border-radius:6px;padding:1px 7px;font-size:14px;
+    font-family:Consolas,Menlo,monospace;color:#c3c9ff;
+  }
+  pre{
+    background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:14px;
+    padding:18px 20px;overflow-x:auto;margin:0 0 20px;
+  }
+  pre code{background:none;border:none;padding:0;color:#d6daff;font-size:13.5px;line-height:1.7;}
+  blockquote{
+    margin:0 0 20px;padding:14px 20px;border-left:3px solid;
+    border-image:linear-gradient(180deg,#667eea,#764ba2) 1;
+    background:rgba(255,255,255,0.04);border-radius:0 12px 12px 0;
+    color:#c9c9de;font-style:italic;
+  }
+  blockquote p{margin:0 0 8px;}
+  blockquote p:last-child{margin:0;}
+  .table-wrap{overflow-x:auto;margin:0 0 20px;border-radius:14px;border:1px solid var(--border);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px;}
+  th{background:rgba(102,126,234,0.16);color:#dfe3ff;text-align:left;padding:11px 14px;font-weight:600;}
+  td{padding:11px 14px;border-top:1px solid rgba(255,255,255,0.06);vertical-align:top;}
+  tbody tr:nth-child(odd){background:rgba(255,255,255,0.03);}
+  tbody tr:nth-child(even){background:rgba(255,255,255,0.015);}
+  td strong{color:#ffd98a;}
+  ul{margin:0 0 18px;padding-left:22px;}
+  ol{margin:0 0 18px;padding-left:24px;}
+  li{margin:8px 0;}
+  .sources{font-size:14px;color:var(--muted);}
+  .sources li{margin:6px 0;}
+  .fetch-date{font-size:12.5px;color:#8a8a9a;margin:-4px 0 14px;}
+  footer{
+    margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);
+    text-align:center;color:#9a9ab8;font-size:14px;letter-spacing:.5px;
+  }
+  @media (max-width:600px){
+    .article-title{font-size:26px;}
+    h2{font-size:19px;}
+    body{padding:0 14px 72px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 class="article-title">60B 中文语料自己洗，TinyBrain 一张卡练对话</h1>
+  <p class="subtitle"><span>GitHub AI 项目日报</span> · 2026-12-08 · 公众号「fly的AI学习」</p>
+</header>
+<div class="card">
+  <h3>项目速览</h3>
+<ul>
+  <li><strong>项目地址</strong>：<a href="https://github.com/logitcai/tinybrain" target="_blank" rel="noopener">logitcai/tinybrain</a></li>
+  <li><strong>Star/Fork</strong>：⭐ 620 · 🍴 31</li>
+  <li><strong>主要语言</strong>：Python（约 98%）</li>
+  <li><strong>开源协议</strong>：MIT（权重所用数据另有许可约束）</li>
+  <li><strong>形态</strong>：训练与推理 CLI、四档预训练语料、两个对话模型权重</li>
+  <li><strong>文档</strong>：仓库内 docs/post-training.md（后训练链路的设计与取舍）</li>
+</ul>
+</div>
+<p>这套仓库没有一处靠调外部接口撑起来。分词器自己训，语料从 26 个来源自己洗，模型从 1.67 亿参数到 11.8 亿三档自己定，连诗词的平仄判分器都是自己写的。最小的一档在一张 16GB 显卡上四个小时跑完。作者把不好看的结果也贴在首页：5 亿参数那个模型，180 道题里评审认为答得可用的只有 29 道。</p>
+<h2>项目背景：想自己训中文模型，先卡在语料上</h2>
+<p>想自己训一个会说中文的模型，第一道坎通常不在结构上，而在语料。现成的中文预训练集不少，可来源混、许可杂、重复多，真做一次能讲清来龙去脉的实验，光清洗就要两周。</p>
+<p>这个仓库把这一步也写成了代码。26 个来源登记在同一张表里，每条注明出处、许可证、下载方式和取正文的办法：中文维基、百度百科、arXiv、古腾堡、殆知阁古籍、中国法律法规，一直到鲁迅全集。洗完分四档，最小的 10 亿 token，最大 60.26B、117 GB。</p>
+<p>去重规则很具体。每篇取最长的三句话当指纹，一篇里有两句在优先级更高的文档中出现过才算重复，只撞一句不算，法律条文本来就到处出现。这一轮删掉大约四分之一的量。</p>
+<p>分档不是均分。每个来源内部按质量分从高到低取，最好的进最小档，往下依次填大档。校验会核对三件事：每个来源的 token 数和计划一致、小档完整包含在大档里、文件内部没有重复。</p>
+<p>也有放弃的部分。法院裁判文书因为带当事人姓名、出生日期和住址，整类没有收进来；百度百科和另一个中文书库的上游许可没写清楚，标成待确认。</p>
+<p>仓库主人在 GitHub 上的简介只有一句话：来自 CWA 的一名中学生。算力是自己出钱租的。仓库 11 月 13 日建仓，44 次提交里有 42 次带着 AI 编程助手的共同作者标记。</p>
+<h2>核心功能</h2>
+<h3>1. 数据管线：每一步一个脚本，能单独重跑</h3>
+<p><code>dataset/</code> 按阶段拆开，下载、清洗、去重配比、SFT 语料、RL 题目各有入口，<code>sources.py</code> 是所有来源的总表。清洗规则很细：繁转简、去乱码与广告、手机号身份证号换占位符、书籍按章切篇。</p>
+<p>配比按真实 token 算，中文文章 37%、百科 15.5%、代码 12%、数学 10%，剩下是论文、古文与公版书、英文网页和合成数据。古文那 6% 单独给了维基文库、殆知阁、诗词和鲁迅全集，这是通用中文语料里最缺的一块。<code>tinybrain data --check</code> 先打印每一步要什么、有没有，再跑 <code>tinybrain data</code>。</p>
+<h3>2. 模型：四条残差流、一张查表记忆、3:1 的窗口</h3>
+<p>普通 Transformer 的残差只有一条流，写法是这一层的输出加回原样。tinybrain 把残差拓成四条，每个子层配三组可学系数：读的系数决定四条流怎么加权成子层输入，写的系数决定输出按多大比例加回每条流，另有一张四乘四的混合矩阵，用二十次 Sinkhorn 迭代压成双随机矩阵，也就是每行每列的和都是 1，信号在流之间搬运但总量不放大不缩小。初始化的取值让这个结构一开始等价于普通残差。</p>
+<p>第二处叫 Engram，可以理解成一本按词组查的词典。模型看到当前词，把前两个词、前三个词分别拿去查表，八个哈希头各查一行，每个头的表行数取互不相同的质数，两个头同时撞车的概率极低。取回的向量拼起来用在两处：入口当第三份来源，和词向量并列，由每条流自己挑；第 1 层之前再做一次门控注入，每条流拿自己的状态比一比，决定收多少。</p>
+<p>查表不花矩阵乘的算力，只占显存，所以这张表可以做得很大。small 档主干 6400 万参数，记忆表占 5300 万，两者加起来 45% 是表。整个 small 是 768 宽 10 层，连词向量和输出层共 1.67 亿参数。</p>
+<p>第三处是注意力。12 个查询头共用 3 组键值头，键值缓存压到四分之一。窗口按 3:1 分配：每四层里前三层只看最近 1024 个词，第四层和最后一层看全文，上下文上限 8192。CUDA 上借 FlexAttention 把窗口与因果写成一条掩码规则，只算覆盖的那条带子，计算量从序列长度的平方降到窗口乘长度。</p>
+<h3>3. 后训练：一条从退火走到 GRPO 的链</h3>
+<p>预训练完不是直接开聊。先退火：最后 10% 的步数换数据接着训，九成预训练语料加一成对话数据，整段都算损失，学习率从十分之一降到 0。</p>
+<p>接着 SFT。每个位置带一个 0/1 遮罩，只有助手的回答和它后面的结束符算损失，用户提问全部屏蔽。要教的是给定问题怎么答，不是模仿用户怎么问。</p>
+<p>之后 medium 和 large 分出三个领域专家，数学、代码、文学各一份，前两个还要跑一遍可验证奖励的强化学习。再是 MOPD，多老师在线蒸馏：学生自己生成回答，按题目领域路由到对应专家，逐个位置比较两者在整个词表上的概率分布，最小化反向 KL。所谓 KL，就是衡量两个概率分布差多远的一个数。用在线方式，是因为学生一旦自己写偏，只见过老师范文的训练就接不上；用反向，是因为小模型没必要覆盖老师的所有可能。</p>
+<p>最后是强化学习。这里采用了 Dr. GRPO 的两处修正：优势不除以组内标准差，避免几乎全对和几乎全错的题权重被放大；长度不按实际长度平均，改用常数，避免模型把答案越写越长。在这之上每批回答只更新一次，新旧策略的概率比恒等于 1，裁剪项失效，PPO 的损失退化成带组内基线的策略梯度，价值模型和参考模型的惩罚都不需要。</p>
+<h2>技术亮点</h2>
+<h3>1. 判分器被当成基础设施的一部分</h3>
+<p>强化学习里最容易被糊弄的是奖励。这个仓库给了十种题型，各配一个判分器：数学比最终数值，代码放进沙箱跑测试，逻辑题用 reasoning-gym 现场生成的 33 种题型，指令跟随按满足的约束条数算比例，填空题要求去掉标点后完全一致，工具调用答对给 1、格式坏一次扣 0.1。</p>
+<p>诗词那条最费事。格律分里 0.3 是底分，0.35 看押韵，0.35 看平仄，平仄按「一三五不论，二四六分明」在仄起、平起两种格式里取更合的那个。音韵用 pypinyin 按普通话近似，仓库自己标了这个简化：入声字会判错。</p>
+<h3>2. 把不好看的数字放在第一屏</h3>
+<p>首页写着 small 的对话权重 180 道题对 13 道，medium 对 29 道。评测是 90 道有参考答案的开发题，每题采样两次，温度 1.0，比平时聊天随机得多，再由一个 270 亿参数的模型对照答案逐条判。仓库跟着列了几条原话，包括把「为什么天空是蓝色的」答成氧气含量高、把张荫麟的《中国史纲》记到张光直名下，结论直接写：语言通顺、格式像样，事实和算术靠不住。</p>
+<p>演示模型那张八阶段表更能说明态度。2300 万参数、9000 万 token，在 M4 Max 上 198 分钟跑完全部阶段：退火后留出集损失从 4.073 降到 4.057，两个领域专家反而升到 4.445 和 4.526，说明往自己领域偏了；MOPD 把学生拉回 4.207，同时吸收了专家。</p>
+<h2>适用人群</h2>
+<ul>
+  <li>学生和自学者：四小时跑通一档，每一步代码都能一行行读。</li>
+  <li>讲 AI 课程的老师：清洗、去重、判分器、GRPO 都有可运行的实现。</li>
+  <li>需要中文基座的小团队：古文和诗词单独配了数据与判分器。</li>
+  <li>做 agent 的人：多轮采样的工具调用、工具返回不算模型输出的遮罩，可以直接改。</li>
+  <li>想直接聊天的普通用户不合适：事实和算术都不可靠。</li>
+</ul>
+<h2>快速上手</h2>
+<pre><code>git clone https://github.com/logitcai/tinybrain &amp;&amp; cd tinybrain
+pip install -e ".[data]"          # 要 Python 3.11+、PyTorch 2.5+
+pip install modelscope
+modelscope download --dataset caiwangzsnm/tinybrain-dataset pretrain_nano.parquet --local_dir data
+tinybrain pretrain                # 预训练，输出到 out/small/pretrain
+tinybrain sft                     # SFT，自动从上一阶段存档出发
+tinybrain chat --demo             # 把内置的 8 个问题挨个问一遍
+tinybrain serve                   # 聊天网页加 OpenAI 兼容接口
+</code></pre>
+<p>在 RTX 5070 Ti 16GB 上跑 nano 档约 4 小时，实测约 7 万 token/秒，显存峰值 12.5 GiB。显存不够就把批大小和梯度累积对调，<code>--batch-size 8 --grad-accum 2</code> 的等效批大小不变；中断了加 <code>--resume</code>。</p>
+<p>两个踩过的坑。issue 区有报告：torch 2.9 到 2.11 配 PyPI 版 liger-kernel 0.8.5，预训练第 0 步损失就变成 NaN，本应是 10.3981，正好等于 ln(32768) 的瞎猜基线，加 <code>--no-compile</code> 才能训。另一个是评审模型：270 亿参数装不进 16GB 显卡，要放到另一台机器，Mac 上起服务得加 <code>--judge-workers 1</code>。</p>
+<h2>对比分析</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>维度</th><th>TinyBrain</th><th>MiniMind</th><th>nanochat</th></tr></thead>
+<tbody>
+<tr><td>数据</td><td>自建 26 个来源、四档 1B 到 60B，每篇带许可证列</td><td>以公开中文语料为主</td><td>以公开英文语料为主</td></tr>
+<tr><td>结构</td><td>四条残差流、Engram 查表、3:1 滑动窗口，large 可选 MoE</td><td>更小的标准结构</td><td>标准结构，按预算跑分</td></tr>
+<tr><td>后训练</td><td>退火、SFT、领域专家、MOPD、GRPO 全链</td><td>SFT 与偏好优化</td><td>SFT 加强化学习</td></tr>
+<tr><td>中文侧重</td><td>分词器、配比、古文与诗词判分都按中文做</td><td>中文为主</td><td>英文为主</td></tr>
+<tr><td>单卡成本</td><td>16GB 显卡，最小档约 4 小时</td><td>单卡可跑</td><td>多卡按小时租</td></tr>
+<tr><td>局限/风险</td><td><strong>5 亿参数只对 29/180，无独立复现，社区极小</strong></td><td>规模更小，能力上限低</td><td>中文能力弱</td></tr>
+</tbody></table></div>
+<p>后两列的细节以各自仓库为准，这里只比路线。三者盯的是同一件事的不同段落：nanochat 讲怎么用一笔预算把流程跑出结果，MiniMind 讲怎么把代码压到能读完，TinyBrain 把重心放在数据和判分上，代价是能力停在演示水平。想要能用的中文助手，这三条都不合适。</p>
+<h2>局限</h2>
+<p>分数是真的低。29/180 是作者用 270 亿参数的评审模型自评的，换个评审模型分数会浮动，独立终评还没做。这个量级在常识和算术上不可靠。</p>
+<p>社区极小。3 个人关注，1 个待处理 issue，31 个 fork。第三方追踪显示数据的下载次数在两百多次，两个权重各几十次，和六百多星标不成比例，围观的人多、真跑的人少。</p>
+<p>数据许可要自己过一遍。混合数据集没有统一协议，每篇文档带许可证列，维基系是 CC BY-SA，百度百科和另一个中文书库标着待确认。训练用了 OpenCSG 的 Fineweb-Edu-Chinese 和 smoltalk-chinese，按对方数据卡要求，商用前要先申请许可。</p>
+<p>large 档还没训。1.18B 的 MoE 配置和编译路径都在，但没有权重，也没有评测。另有一处技术债写在已知里：诗词平仄用普通话拼音近似，入声字判错，会影响 RL 的奖励信号。</p>
+<h2>写在最后</h2>
+<p>这个仓库真正给出来的是一套可以照着抄的流程，不是一个能用的模型。数据怎么从 26 个来源洗成四档、残差怎么从一条拓成四条、蒸馏为什么要在线、GRPO 从哪里退化成了策略梯度，每一步都有代码和一句为什么这么写。对写不出大模型的人来说，这种透明度比多几千星更有价值。</p>
+<p>建议：先跑一遍 nano 档的四小时，重点看 <code>dataset/mix.py</code> 的去重和 <code>training/train_rl.py</code> 的遮罩，这两处是通用教程里最少讲清楚的。想拿它做产品就算了，能力和许可都不站在这边；想改造成自己的实验底座，把 <code>dataset/sources.py</code> 换成本行业语料最省力。</p>
+<h2>参考来源</h2>
+<p class="fetch-date">数据抓取：2026-12-08</p>
+<ul class="sources">
+  <li>logitcai/tinybrain — <a href="https://github.com/logitcai/tinybrain" target="_blank" rel="noopener">链接</a> — 代码、数据管线、训练脚本与评测结果的原始出处</li>
+  <li>科技爱好者周刊第 420 期 — <a href="https://www.ruanyifeng.com/blog/2026/11/weekly-issue-420.html" target="_blank" rel="noopener">链接</a> — 该期「资源」栏收录了这个项目，一句介绍概括了它的范围</li>
+  <li>stringers.io 的独立分析 — <a href="https://stringers.io/github/gh_logitcai__tinybrain.html" target="_blank" rel="noopener">链接</a> — 提供了建仓以来的星标曲线、数据与权重的下载量、提交的作者构成</li>
+  <li>ModelScope 数据集页 — <a href="https://www.modelscope.cn/datasets/caiwangzsnm/tinybrain-dataset" target="_blank" rel="noopener">链接</a> — 四档语料的下载入口与实际 token 数</li>
+</ul>
+<footer>👤 fly的AI学习 | 每日更新 AI 大模型最新动态</footer>
+</div>
+</body>
+</html>
