@@ -68,7 +68,8 @@
       "slug": "flowrec",
       "file": "digests/2026-12-05-flowrec.md",
       "html": "reports/2026-12-05-flowrec.html",
-      "pushed": false
+      "pushed": true,
+      "url": "https://flystray.github.io/ai-news/papers/2026-12-05-flowrec.html"
     }
   ]
 }
