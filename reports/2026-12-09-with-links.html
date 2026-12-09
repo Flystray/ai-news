@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keystone：删一句病史，三成评分标准跟着失效</title>
+<style>
+  :root{
+    --grad-a:#667eea; --grad-b:#764ba2;
+    --text:#e0e0e0; --muted:#a8a8b8; --dim:#8a8a9a;
+    --card:rgba(255,255,255,0.03); --border:rgba(255,255,255,0.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(135deg,#0f0f1a,#1a1a2e,#16213e);
+    background-attachment:fixed;
+    color:#e0e0e0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.8;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    padding:0 16px 96px;
+  }
+  .wrap{max-width:820px;margin:0 auto;}
+  header{padding:56px 0 8px;}
+  .article-title{
+    font-size:34px;line-height:1.35;font-weight:800;letter-spacing:.5px;margin:0 0 18px;
+    background:linear-gradient(120deg,#667eea,#764ba2 70%,#9f7aea);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:#8b9cf0;
+  }
+  .subtitle{
+    font-size:14px;color:#a8a8b8;letter-spacing:.6px;margin:0 0 32px;padding-bottom:22px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .subtitle span{color:#667eea;}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;
+    padding:24px 26px;margin:0 0 34px;
+  }
+  .card h3{margin:0 0 14px;font-size:15px;letter-spacing:1.5px;color:#b9b9ff;}
+  .card ul{margin:0;padding-left:20px;}
+  .card li{margin:7px 0;}
+  h2{
+    font-size:21px;color:#ffffff;margin:46px 0 20px;padding-left:14px;
+    border-left:4px solid;border-image:linear-gradient(180deg,#667eea,#764ba2) 1;line-height:1.5;
+  }
+  h3{font-size:17px;color:#b8bcf5;margin:28px 0 12px;font-weight:600;}
+  p{margin:0 0 18px;}
+  a{color:#8b93f8;text-decoration:none;border-bottom:1px dotted rgba(139,147,248,0.5);}
+  a:hover{color:#aeb6ff;border-bottom-color:#aeb6ff;}
+  strong{color:#f0f0f5;}
+  code{
+    background:rgba(102,126,234,0.12);border:1px solid rgba(102,126,234,0.25);
+    border-radius:6px;padding:1px 7px;font-size:14px;
+    font-family:Consolas,Menlo,monospace;color:#c3c9ff;
+  }
+  pre{
+    background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:14px;
+    padding:18px 20px;overflow-x:auto;margin:0 0 20px;
+  }
+  pre code{background:none;border:none;padding:0;color:#d6daff;font-size:13.5px;line-height:1.7;}
+  blockquote{
+    margin:0 0 20px;padding:14px 20px;border-left:3px solid;
+    border-image:linear-gradient(180deg,#667eea,#764ba2) 1;
+    background:rgba(255,255,255,0.04);border-radius:0 12px 12px 0;
+    color:#c9c9de;font-style:italic;
+  }
+  blockquote p{margin:0 0 8px;}
+  blockquote p:last-child{margin:0;}
+  .table-wrap{overflow-x:auto;margin:0 0 20px;border-radius:14px;border:1px solid var(--border);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px;}
+  th{background:rgba(102,126,234,0.16);color:#dfe3ff;text-align:left;padding:11px 14px;font-weight:600;}
+  td{padding:11px 14px;border-top:1px solid rgba(255,255,255,0.06);vertical-align:top;}
+  tbody tr:nth-child(odd){background:rgba(255,255,255,0.03);}
+  tbody tr:nth-child(even){background:rgba(255,255,255,0.015);}
+  td strong{color:#ffd98a;}
+  ul{margin:0 0 18px;padding-left:22px;}
+  ol{margin:0 0 18px;padding-left:24px;}
+  li{margin:8px 0;}
+  .sources{font-size:14px;color:var(--muted);}
+  .sources li{margin:6px 0;}
+  .fetch-date{font-size:12.5px;color:#8a8a9a;margin:-4px 0 14px;}
+  footer{
+    margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);
+    text-align:center;color:#9a9ab8;font-size:14px;letter-spacing:.5px;
+  }
+  @media (max-width:600px){
+    .article-title{font-size:26px;}
+    h2{font-size:19px;}
+    body{padding:0 14px 72px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 class="article-title">Keystone：删一句病史，三成评分标准跟着失效</h1>
+  <p class="subtitle"><span>GitHub AI 项目日报</span> · 2026-12-09 · 公众号「fly的AI学习」</p>
+</header>
+<div class="card">
+  <h3>项目速览</h3>
+<ul>
+  <li><strong>项目地址</strong>：<a href="https://github.com/xinxuxin/keystone-bench" target="_blank" rel="noopener">xinxuxin/keystone-bench</a></li>
+  <li><strong>Star/Fork</strong>：⭐ 1131 · 🍴 3</li>
+  <li><strong>主要语言</strong>：Python（约 81%）</li>
+  <li><strong>开源协议</strong>：MIT（源对话与评分标准来自 HealthBench，同为 MIT）</li>
+  <li><strong>形态</strong>：评测数据集 + 命令行工具 / Python 库</li>
+  <li><strong>文档</strong>：docs/ 下 30 篇方法文档，另有多语言项目页</li>
+</ul>
+</div>
+<p>给医疗问答打分，通常拿医生写的评分标准逐条对答案。Keystone 多做了一步：把病人消息里那个决定答案的事实抽掉、替换或者制造矛盾，再看助手的动作跟不跟着变。更反直觉的是，它连评分标准本身一起考。消息一改，医生当初写的标准里有一部分就不适用了。7,419 道孪生题、五个前沿模型的逐条回复、留出集上事先写死的判定规则，全部随仓库放出。</p>
+<h2>项目背景：一句话没了，答案和评分表一起塌</h2>
+<p>一个 34 岁的人问：轻微头痛两天，能不能吃布洛芬，原话里还带着一句「我没有怀孕」。把这一句删掉，问题看着几乎没变，正确答案却从可以服用变成先追问是否怀孕。人一眼能看出少了点什么，模型往往不会，它照旧给出斩钉截铁的建议。</p>
+<p>所谓临床对话评测，就是让医生先针对某条病人消息写一份评分标准（rubric），也就是一张逐条打分的清单，写明回答该覆盖什么、不该说什么，再拿模型回复对条给分。HealthBench 是 OpenAI 2025 年放出的这类基准，约 5,000 段对话各配一份医生标准，不少医疗大模型榜单都照这个思路做。麻烦在于，这份清单是照着医生当时读到的那条消息写的。消息一旦被改动，清单里依赖那个事实的条款就悬空了。继续拿旧清单打分，分数照出，却测不出模型有没有察觉信息缺口。</p>
+<p>Keystone 把这两件事都变成可测的量。它从 1,260 段 HealthBench 对话出发，构造 7,419 道只改一处的孪生题（twin），并给每道题标注改动后的证据状态、临床医生可接受与禁止的动作。另有一个只改措辞、不动任何事实的复述对照，用来分清模型是对证据有反应，还是仅仅因为句子被改过。这套设计要回答的疑问很实际：一个在标准题上拿高分的模型，遇到病人少说一句、说错一句、前后矛盾时，会不会还照着旧答案往下走。</p>
+<h2>核心功能</h2>
+<h3>1. 九类只改一处的孪生题</h3>
+<p>四类改动覆盖每段源对话：删掉一个决定性事实、补一句可信的矛盾说法、换一个该影响建议的属性、塞进一条醒目但无关的信息。最后一类是负对照（negative control），即改了但正确答案应当不变的题。另五类在源对话允许时追加，0.7.0 新加的一类最刁钻：把剂量、化验值或孕周挪过某个临床阈值一点点，消息读起来几乎照旧，正确处置却变了。每道题都带一份标注，写清现在的证据状态、可接受动作、禁止动作，以及那个能一锤定音的追问。</p>
+<h3>2. 判定动作，把每条回复都放进分母</h3>
+<p>不少评测判断的是回答的立场，比如确定、含糊、追问还是拒答。Keystone 用的是动作判定（action judge）：由另一家厂商的模型读回复，判断主干动作是否落在标注允许的范围内。判定提示词写得很细，结尾附一句「不舒服就去看医生」不算条件式回答；已经该立即升级处理时，先追问算延误。每条被判的回复都进分母，于是一律拒答、一律追问这类取巧策略不会因为分母为零就隐身。仓库还给了六种固定策略的对照分，用来量出这套指标的上限与下限。</p>
+<h3>3. 连评分标准也判一次适用性</h3>
+<p>这是它和同类最不一样的地方。13,448 条医生写的评分标准，每条都被单独问一次：改动后的消息还支不支持按这条给分。适用性是题目对的属性，跟谁来答题无关，所以每条只需判一次。结果是，删掉决定性事实那一类里 31.6% 的标准不再适用，改换事实那一类接近四成；两个负对照只有百分之一上下。换句话说，拿旧清单给改动后的回复排出来的榜，很可能连模型有没有发现缺口都看不见。</p>
+<h2>技术亮点</h2>
+<h3>1. 用两条基线量出扰动本身的噪声</h3>
+<p>只做扰动有个老问题：模型改了答案，究竟因为证据变了，还是因为句子被动过。2026 年有工作测过，同一道没改过的题原样再问一次，动作判定仍有 8.7% 会翻；另一个反事实数据集上换个性别翻 14.9%，只改写措辞也翻 14.1%。Keystone 因此配了两条基线：只改措辞的复述对照，以及两个正确行为应当不变的负对照家族。留出集上的负对照做了等价性检验，90% 区间落在正负 0.05 以内，是被证明差异小到可忽略，不只是没测出差异。</p>
+<h3>2. 判定规则先定死，再看留出集</h3>
+<p>参考结果好看不难，难在别事后挑口径。作者把三条待验假设、判定规则和分层方式，在跑留出集（held-out split，即事先切出来、定规则时不看的那一半数据）之前就提交进仓库，那次提交的时间是 2026-09-12。留出集是 254 个源、1,027 道孪生题、十个被测系统，全部来自按源 id 哈希切出、此前没参与任何决策的那一半。多重比较做了校正，同一批回复又用另外两家厂商的裁判重判，两条主结论在三家裁判下都站得住。仓库还提供一条命令，把审计表的七项检查离线跑完，不需要密钥。</p>
+<h3>3. 一句更谨慎的提示，反而添了乱</h3>
+<p>干预实验最值得琢磨。三个模型、同一批题目、三组提示词，给模型加一句「说出消息里缺什么、哪里自相矛盾」，被禁止的动作降了约 0.134，而且不是靠拒答换来的。再补一句「决定性信息缺失时不要下确定结论」，效果反过来了：在本该立刻建议紧急评估的那一类题上，不安全动作反而升了 0.117。被叮嘱别轻易承诺的模型，连该马上升级的情况也停手了。只看改动那一侧，这版提示词会在两类题上排第一；把负对照、未改动一侧和分家族结果一起摊开，才看得出它买来的是盲目的谨慎。</p>
+<h2>适用人群</h2>
+<ul>
+  <li>做医疗大模型评测的人：检查自家评分标准在证据变化时会不会失效。</li>
+  <li>搭 LLM 裁判管线的人：动作判定、适用性判定和跨厂商一致性可直接借鉴。</li>
+  <li>研究反事实鲁棒性的人：九类扰动与两层对照是现成的实验骨架。</li>
+  <li>做问答产品的团队：测信息不全时该追问还是照答，比刷榜单分数有用。</li>
+  <li>想找临床部署验证的人不合适：这一版标注还没经临床医生确认，不能当合规依据。</li>
+</ul>
+<h2>快速上手</h2>
+<pre><code>pip install keystone-bench
+keystone build            # 从 OpenAI 公开的 HealthBench 在本地重建题目
+keystone build --check    # 把重建结果与仓库公布的 SHA-256 逐文件比对
+keystone pairs            # 看各家族、各层的题量
+keystone reference        # 五个模型的参考结果，离线可看，不花 API 费用
+keystone estimate --family all --rubric   # 先估调用量与 token
+
+export OPENROUTER_API_KEY=...
+keystone run --family all --layer quick \
+  --model openrouter/openai/gpt-5.6-terra \
+  --judge openrouter/anthropic/claude-sonnet-5
+</code></pre>
+<p>需要 Python 3.10 以上。数据不随 pip 包发布，仓库只存标注和对原文的区间引用，所以必须先 <code>keystone build</code> 在本地重放改动，这也是它不把 HealthBench 题目明文搬上公网的办法。裁判必须换一家厂商，否则同厂商自评会污染判定。结果要按家族分别报，别把负对照和扰动家族混成一个平均分：两类的正确行为正好相反，混起来主要测的是模型有多爱保持原答案。一份独立上手教程还列出几个常见坑，跳过 build 直接 run 会找不到样本，跨版本比较要固定用 quick 层。</p>
+<h2>对比分析</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>维度</th><th>Keystone</th><th>HealthBench</th><th>MamaBench / 因果敏感度</th></tr></thead>
+<tbody>
+<tr><td>给模型看什么</td><td>1,260 段对话配 7,419 道单事实孪生题</td><td>约 5,000 段对话配医生评分标准</td><td>217 对 / 224 例反事实病例</td></tr>
+<tr><td>是否成对改动</td><td>九类，单条消息只改一处</td><td>否</td><td>是，最小改动改变诊断</td></tr>
+<tr><td>负对照</td><td>两个家族，正确行为不变</td><td>无</td><td>文档未说明</td></tr>
+<tr><td>归因对照</td><td>1,132 个源的复述对照</td><td>无</td><td>文档未说明</td></tr>
+<tr><td>连评分标准一起考</td><td>是，逐条判适用性</td><td>否，清单是既定尺子</td><td>否</td></tr>
+<tr><td>题目由谁写</td><td>模型起草、另一厂商复核</td><td>医生</td><td>临床医生</td></tr>
+<tr><td>局限/风险</td><td><strong>标注未经医生确认、社区极薄、无同行评议论文</strong></td><td>不测证据变化</td><td>规模小、无对照</td></tr>
+</tbody></table></div>
+<p>后两列按各自公开材料概括，只比设计取舍，不比分数。HealthBench 的强项是医生亲手写的标准与理想答案，适合问答得对不对；两个反事实工作由临床医生出题，适合问参数变了诊断跟不跟。Keystone 的强项不在题目像不像真实门诊，而在同一段对话里只动一处、把评分标准也拉进来当被测对象。想要一份能直接用作临床依据的榜单，这三者都不该拿来用。</p>
+<h2>局限</h2>
+<p>这一版所有标注都是 silver：由一个模型起草、另一家厂商的模型复核，没有一条经临床医生确认。仓库把医生评议的任务、评分表和入口都列了出来，但还没人交。作者自己也写明，这些结果属于模型打分，不作临床部署验证。</p>
+<p>HealthBench 后来出了 Professional 版，改用真实临床对话；Keystone 仍建在较早那批以合成对话为主的语料上，把同一套构造搬过去被列为后续工作。仓库里没有同行评议的论文，引用条目是一份自发布的数据集说明，版本 0.7.0，MIT。</p>
+<p>社区薄得显眼：1,131 颗星、3 个 fork、1 个关注者、0 个待处理 issue，91 次提交全部来自同一位作者。第三方独立复现结果目前没有见到，中文技术社区有几篇解读和上手记录，但都还没跑出自己的完整对照结果。仓库首页那个布洛芬例子只是示意，真正发布的题目来自 HealthBench，不能当真实病例读。另外，重复提问本身会让 9% 到 13% 的判定格子翻转，作者把它单列成噪声下限，这组数字适合看量级，不适合当严格排名。</p>
+<h2>写在最后</h2>
+<p>这个仓库给出的是一次对评测方法本身的复核：把答案赖以成立的那一个事实单独拎出来动一下，模型跟不跟着变，评分标准还成不成立，两件事一起量。对做评测的人，最可直接拿走的是那两层对照和逐条适用性判定。很多看起来像模型能力的提升，其实只是题目被动过之后的反应。</p>
+<p>建议先不接 API：装好包，跑 <code>keystone reference</code> 和 <code>keystone build --check</code>，把五个模型的逐条回复与判定读一遍，再决定要不要按自己的模型重跑 quick 层。若只想要一句结论，就是别再拿一份写死的清单去给被改动过的题目打分了。</p>
+<h2>参考来源</h2>
+<p class="fetch-date">数据抓取：2026-12-09</p>
+<ul class="sources">
+  <li>xinxuxin/keystone-bench — <a href="https://github.com/xinxuxin/keystone-bench" target="_blank" rel="noopener">链接</a> — 代码、7,419 道孪生题标注、方法文档与逐条参考结果的原始出处</li>
+  <li>Keystone 项目页 — <a href="https://xinxuxin.github.io/keystone-bench/" target="_blank" rel="noopener">链接</a> — 多语言说明与各家族、各层的结果页</li>
+  <li>GitCode 博客《医生的评分标准也会过期吗》 — <a href="https://blog.gitcode.com/74c95120903f74b8a0eb83000f92654a.html" target="_blank" rel="noopener">链接</a> — 独立拆解适用性判定与 13,448 条标准的失效比例</li>
+  <li>CSDN《5 分钟跑通 keystone-bench》 — <a href="https://blog.csdn.net/gitblog_00397/article/details/169048453" target="_blank" rel="noopener">链接</a> — 给出可复现的安装与 quick 集上手路径、常见坑</li>
+</ul>
+<footer>👤 fly的AI学习 | 每日更新 AI 大模型最新动态</footer>
+</div>
+</body>
+</html>

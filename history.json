@@ -87,7 +87,8 @@
     "Tencent/WePocketModel",
     "whitecircle/halo",
     "Verlintas/NOIR",
-    "logitcai/tinybrain"
+    "logitcai/tinybrain",
+    "xinxuxin/keystone-bench"
   ],
   "meta": [
     {
@@ -292,6 +293,13 @@
       "org": "logitcai",
       "topic": "pretraining-from-scratch",
       "title": "60B 中文语料自己洗，TinyBrain 一张卡练对话"
+    },
+    {
+      "repo": "xinxuxin/keystone-bench",
+      "date": "2026-12-09",
+      "org": "xinxuxin",
+      "topic": "clinical-eval-rubric",
+      "title": "Keystone：删一句病史，三成评分标准跟着失效"
     }
   ]
 }
