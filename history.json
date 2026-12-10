@@ -88,7 +88,8 @@
     "whitecircle/halo",
     "Verlintas/NOIR",
     "logitcai/tinybrain",
-    "xinxuxin/keystone-bench"
+    "xinxuxin/keystone-bench",
+    "NVlabs/nanolize"
   ],
   "meta": [
     {
@@ -300,6 +301,13 @@
       "org": "xinxuxin",
       "topic": "clinical-eval-rubric",
       "title": "Keystone：删一句病史，三成评分标准跟着失效"
+    },
+    {
+      "repo": "NVlabs/nanolize",
+      "date": "2026-12-10",
+      "org": "NVlabs",
+      "topic": "repo-rewriting",
+      "title": "nanolize 让写码的看不见测试，代码砍掉四成五"
     }
   ]
 }
