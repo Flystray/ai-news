@@ -89,7 +89,8 @@
     "Verlintas/NOIR",
     "logitcai/tinybrain",
     "xinxuxin/keystone-bench",
-    "NVlabs/nanolize"
+    "NVlabs/nanolize",
+    "weavon/weavon"
   ],
   "meta": [
     {
@@ -308,6 +309,13 @@
       "org": "NVlabs",
       "topic": "repo-rewriting",
       "title": "nanolize 让写码的看不见测试，代码砍掉四成五"
+    },
+    {
+      "repo": "weavon/weavon",
+      "date": "2026-12-11",
+      "org": "weavon",
+      "topic": "pandoc-reimplementation",
+      "title": "Weavon 9MB 单文件，出 PDF 免装 TeX"
     }
   ]
 }
