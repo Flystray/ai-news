@@ -70,6 +70,48 @@
       "html": "reports/2026-12-05-flowrec.html",
       "pushed": true,
       "url": "https://flystray.github.io/ai-news/papers/2026-12-05-flowrec.html"
+    },
+    {
+      "date": "2026-12-08",
+      "arxiv_id": "2510.17245",
+      "title": "On Efficiency-Effectiveness Trade-off of Diffusion-based Recommenders",
+      "short": "TA-Rec",
+      "venue": "NeurIPS 2025 (CCF A)",
+      "score": 88,
+      "family": "one-step-consistency-seqrec",
+      "authors": [
+        "Mao",
+        "Wu",
+        "Hu",
+        "Yang",
+        "Ji",
+        "Wang"
+      ],
+      "slug": "tarec",
+      "file": "digests/2026-12-08-tarec.md",
+      "html": "reports/2026-12-08-tarec.html",
+      "pushed": true,
+      "url": "https://flystray.github.io/ai-news/papers/2026-12-08-tarec.html"
+    },
+    {
+      "date": "2026-12-11",
+      "arxiv_id": "2609.36671",
+      "title": "FairDiff: Mitigating the Self-Reinforcing Matthew Effect in Diffusion Recommender Models",
+      "short": "FairDiff",
+      "venue": "arXiv (AAAI 2027 template, acceptance unverified)",
+      "score": 86,
+      "family": "diffusion-popularity-fairness",
+      "authors": [
+        "Wu",
+        "Wang",
+        "Du",
+        "Gan",
+        "Wang"
+      ],
+      "slug": "fairdiff",
+      "file": "digests/2026-12-11-fairdiff.md",
+      "html": "reports/2026-12-11-fairdiff.html",
+      "pushed": false
     }
   ]
 }
