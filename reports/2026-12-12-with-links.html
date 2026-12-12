@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>没显卡跑 27B，openset-llm 塞进 8GB</title>
+<style>
+  :root{
+    --grad-a:#667eea; --grad-b:#764ba2;
+    --text:#e0e0e0; --muted:#a8a8b8; --dim:#8a8a9a;
+    --card:rgba(255,255,255,0.03); --border:rgba(255,255,255,0.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(135deg,#0f0f1a,#1a1a2e,#16213e);
+    background-attachment:fixed;
+    color:#e0e0e0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.8;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    padding:0 16px 96px;
+  }
+  .wrap{max-width:820px;margin:0 auto;}
+  header{padding:56px 0 8px;}
+  .article-title{
+    font-size:34px;line-height:1.35;font-weight:800;letter-spacing:.5px;margin:0 0 18px;
+    background:linear-gradient(120deg,#667eea,#764ba2 70%,#9f7aea);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:#8b9cf0;
+  }
+  .subtitle{
+    font-size:14px;color:#a8a8b8;letter-spacing:.6px;margin:0 0 32px;padding-bottom:22px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .subtitle span{color:#667eea;}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;
+    padding:24px 26px;margin:0 0 34px;
+  }
+  .card h3{margin:0 0 14px;font-size:15px;letter-spacing:1.5px;color:#b9b9ff;}
+  .card ul{margin:0;padding-left:20px;}
+  .card li{margin:7px 0;}
+  h2{
+    font-size:21px;color:#ffffff;margin:46px 0 20px;padding-left:14px;
+    border-left:4px solid;border-image:linear-gradient(180deg,#667eea,#764ba2) 1;line-height:1.5;
+  }
+  h3{font-size:17px;color:#b8bcf5;margin:28px 0 12px;font-weight:600;}
+  p{margin:0 0 18px;}
+  a{color:#8b93f8;text-decoration:none;border-bottom:1px dotted rgba(139,147,248,0.5);}
+  a:hover{color:#aeb6ff;border-bottom-color:#aeb6ff;}
+  strong{color:#f0f0f5;}
+  code{
+    background:rgba(102,126,234,0.12);border:1px solid rgba(102,126,234,0.25);
+    border-radius:6px;padding:1px 7px;font-size:14px;
+    font-family:Consolas,Menlo,monospace;color:#c3c9ff;
+  }
+  pre{
+    background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:14px;
+    padding:18px 20px;overflow-x:auto;margin:0 0 20px;
+  }
+  pre code{background:none;border:none;padding:0;color:#d6daff;font-size:13.5px;line-height:1.7;}
+  blockquote{
+    margin:0 0 20px;padding:14px 20px;border-left:3px solid;
+    border-image:linear-gradient(180deg,#667eea,#764ba2) 1;
+    background:rgba(255,255,255,0.04);border-radius:0 12px 12px 0;
+    color:#c9c9de;font-style:italic;
+  }
+  blockquote p{margin:0 0 8px;}
+  blockquote p:last-child{margin:0;}
+  .table-wrap{overflow-x:auto;margin:0 0 20px;border-radius:14px;border:1px solid var(--border);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px;}
+  th{background:rgba(102,126,234,0.16);color:#dfe3ff;text-align:left;padding:11px 14px;font-weight:600;}
+  td{padding:11px 14px;border-top:1px solid rgba(255,255,255,0.06);vertical-align:top;}
+  tbody tr:nth-child(odd){background:rgba(255,255,255,0.03);}
+  tbody tr:nth-child(even){background:rgba(255,255,255,0.015);}
+  td strong{color:#ffd98a;}
+  ul{margin:0 0 18px;padding-left:22px;}
+  ol{margin:0 0 18px;padding-left:24px;}
+  li{margin:8px 0;}
+  .sources{font-size:14px;color:var(--muted);}
+  .sources li{margin:6px 0;}
+  .fetch-date{font-size:12.5px;color:#8a8a9a;margin:-4px 0 14px;}
+  footer{
+    margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);
+    text-align:center;color:#9a9ab8;font-size:14px;letter-spacing:.5px;
+  }
+  @media (max-width:600px){
+    .article-title{font-size:26px;}
+    h2{font-size:19px;}
+    body{padding:0 14px 72px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 class="article-title">没显卡跑 27B，openset-llm 塞进 8GB</h1>
+  <p class="subtitle"><span>GitHub AI 项目日报</span> · 2026-12-12 · 公众号「fly的AI学习」</p>
+</header>
+<div class="card">
+  <h3>项目速览</h3>
+<ul>
+  <li><strong>项目地址</strong>：<a href="https://github.com/opensetlabs/openset-llm" target="_blank" rel="noopener">opensetlabs/openset-llm</a></li>
+  <li><strong>Star/Fork</strong>：⭐ 3678 · 🍴 426</li>
+  <li><strong>主要语言</strong>：Python（约 52%），另有 C++、Shell</li>
+  <li><strong>开源协议</strong>：MIT，模型权重 Apache 2.0</li>
+  <li><strong>形态</strong>：命令行安装的推理引擎，对外提供 OpenAI 兼容接口</li>
+  <li><strong>文档</strong>：模型、基准、CPU 路径、调优与复现脚本都在仓库内</li>
+</ul>
+</div>
+<p>一台 8 GB 内存、没有独立显卡的普通机器，通常连一个 270 亿参数模型的权重都装不下。openset-llm 把它装进去了，还给了一个能直接被现有客户端调用的接口。更值得看的是速度从哪来：内核重写贡献约两倍，投机解码再翻近一倍，两层叠起来才是宣传里那个四倍。独立实测把这个倍数打了折，折扣的原因写在硬件里。</p>
+<h2>项目背景：给一台没有显卡的机器找个能用的大模型</h2>
+<p>办公室有台闲置的云主机，8 核 CPU、8 GB 内存，想接一个能写点代码、总结点文档的助手。打开模型下载页会发现门槛很实在：同一个 270 亿参数的模型，常见 4 位量化后的文件是 16 到 19 GB，装进 8 GB 内存只能靠硬盘换页，跑起来慢到没法对话。买显卡要钱，调云端接口按 token 计费，数据还得往外送。三条路各有各的不方便。</p>
+<p>openset-llm 换了个思路，从权重本身省地方。所谓三值量化，就是把模型里每个数字只允许取负一、零、正一三种值，一个权重两个比特就够，27 亿个参数压成约 5.95 GB 的文件。它并不是自己训了一个新模型，而是拿 PrismML 发布的三值版本 Qwen3.8-27B，配上为这种格式手写的 CPU 计算内核，再套在一个固定版本的 llama.cpp 分支上对外服务。所谓 llama.cpp，就是社区里最常用来在本地跑模型的那套 C++ 推理程序。</p>
+<p>速度是另一半问题。权重读得少不代表算得快，CPU 每生成一个字仍要把几 GB 权重过一遍。项目在这里用了两层办法：一层是让 AVX-512 指令用掩码比较直接解出三值权重，省掉逐个判断的分支；另一层是投机解码，先让一个小头连猜几个字，再由完整模型一次性核对，猜中就算白赚。所谓投机解码，就是拿便宜的猜测换昂贵的计算，猜错了才退回原路。</p>
+<p>仓库 2026 年 11 月 13 日建仓，到 12 月 9 日的 v0.3.8 已经发了 11 个版本，从单模型扩到五个可选模型。</p>
+<h2>核心功能</h2>
+<h3>1. 用掩码指令解三值权重，把内核单独提速两倍</h3>
+<p>三值权重在文件里是打包存放的，使用前得还原成负一、零、正一。通用做法是取出来、判断落在哪个区间、再写回，每一步都有分支。<code>ptq1f_decode</code> 这个内核改用 AVX-512 的比较指令一次处理 64 个字节：两次比较得到两个掩码，掩码加法直接得出三值结果，同时把原数据乘三留给后续步骤，全程没有条件跳转。配套的融合注意力内核把分块 softmax 合进一次遍历，行级并行减少线程间缓存争用。</p>
+<p>这一层的效果可以单独量出来。关掉投机解码、只留新内核，8 核 8 GB 的 Ice Lake 机器上解码约 9 到 10 字每秒，同机同文件的 ik_llama.cpp 是 4 到 4.6 字每秒，约两倍；读取提示的速度也接近两倍。没有 AVX-512 的 CPU 走 256 位内核，在这类机器上约 6 到 7.7 字每秒，仍是原分支内核的三倍半，但只有 AVX-512 路径的七成。</p>
+<h3>2. 把 MTP 头嫁接到模型上，投机解码再翻近一倍</h3>
+<p>三值模型发布时丢掉了原模型训练好的多头预测层，而投机解码正需要它来起草。<code>scripts/graft_mtp.py</code> 从 unsloth 发布的旁挂文件里只挑出 <code>blk.64.*</code> 这些张量写回主文件，同时改掉层数与预测层数配置。旁挂文件原本 1.37 GB，嫁接后只多约 266 MB，因为嵌入层和输出头直接复用三值模型自己的。这个头是在全精度隐状态上训练的，从三值模型上起草仍能用。</p>
+<p>运行时它一次起草两个候选字，完整模型逐个核对，接受率在 75% 到 83% 之间。配对测算下，27B 模型因此再快 1.82 到 1.89 倍，9B 快 1.49 到 1.73 倍。把两层叠起来看更清楚：内核给约两倍，投机解码再给约 1.9 倍，合起来才是那个 4.2 到 4.3 倍。关掉投机后的回复与开启时在 24 道基准题里有 17 道逐字相同，任务得分也测不出差别，说明加速没有拿质量去换。</p>
+<h3>3. 记住提示前缀，让 agent 循环不必每轮重读</h3>
+<p>编码 agent 每一轮都会把系统提示、工具定义和文件内容重发一遍，只改结尾几个字。服务端因此把已读过的提示状态存成检查点，下次请求从上一次分叉处接着算，不必从头再读。补丁里的做法是在分叉点记住几个 token 的签名，后续读提示时在签名处切批并打点；检查点池还按「省下的提示 token 数 × 观察到的续跑率」估价，池满就淘汰最不值钱的那个。</p>
+<p>一段录下来的 11 步编码 agent 会话、16k 上下文里，这套机制把每步耗时压到 55 秒，ik_llama.cpp 在同机是 314 秒；整场会话重读的提示从 96,386 token 降到 19,101，11 次回复完全一致。代价写在明处：状态落在 <code>~/.openset-llm/state</code>，默认最多 8 份，27B 模型每份约 0.3 GB，这些内容来自你的提示。</p>
+<h2>技术亮点</h2>
+<h3>1. 8 GB 的账要算到小数点后</h3>
+<p>三值文件让模型装得下，但装得下不等于有余量。默认 4k 上下文、开着投机解码时，服务端常驻约 7.17 GiB，8 GB 机器上最少只剩 0.24 GiB；关掉投机解码能省约 0.8 GiB。所以默认上下文被定在 4096，机器内存低于 12 GB 且上下文超过 4k 时，服务会自动关掉投机解码，另有 <code>--kv8</code>、<code>--kv6</code>、<code>--kv5</code> 几档实验性压缩缓存往上顶。</p>
+<p>技术媒体 ComputingForGeeks 的独立实测把这条边界量得很具体：2026 年 12 月 4 日，两台 8 GB 的 Ubuntu 24.04 虚拟机，安装各花 2 分 36 秒和 2 分 22 秒；在默认配置下读一条 2858 token 的提示时，内核的 OOM 机制直接杀掉了服务进程，重跑时可用内存掉到 27 MB、解码只剩 0.91 字每秒，换成 <code>--no-spec</code> 后同一条提示 133.9 秒跑完、6.97 字每秒。他们的建议是在严格的 8 GB 机器上关掉投机解码。</p>
+<h3>2. 把复现脚本和补丁一起放进仓库</h3>
+<p>仓库里没有重写一整套推理引擎，主体是 10 个补丁、8 个内核文件和一组安装与服务脚本，编译时由 <code>install.sh</code> 打到固定提交 <code>e3de715</code> 的 PrismML 分支上。这种做法让改动边界很干净，也让别人能照着核对。<code>bench/</code> 下放着基准提示、对手引擎的固定提交与参数、同一台机器上交错运行的脚本，<code>./bench/quick.sh --plain</code> 约五分钟能打出可粘贴的自测结果块；文档里给出 48 道配对提示、95% 自助法置信区间和逐项表格，而不是只有一个总分。</p>
+<h2>适用人群</h2>
+<ul>
+  <li><strong>手上只有无显卡云主机或旧服务器的人</strong>：8 GB 内存、AVX-512 的 x86 机器上能起一个 27B 级模型，<code>/v1/chat/completions</code> 接口让现有 OpenAI SDK、aider、Open WebUI 换个地址就能用。</li>
+  <li><strong>要给 agent 或抽取任务配本地模型的人</strong>：0.3.8 新增的 9B 模型在 4 GB 内存里跑到 41 到 44 字每秒，32k 上下文仍保留投机解码，适合高频短任务。</li>
+  <li><strong>在意数据不出机器、又不想按 token 付费的人</strong>：权重下载自 Hugging Face，之后推理全在本地；服务默认只绑 127.0.0.1。</li>
+  <li><strong>想研究 CPU 推理优化的人</strong>：内核源码、补丁拆分、可复现基准和逐条局限都公开，适合照着改自己的机器。</li>
+</ul>
+<h2>快速上手</h2>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/opensetlabs/openset-llm/main/get.sh | bash
+openset-llm check
+openset-llm
+</code></pre>
+<p>需要 x86-64 的 Linux 或 WSL2、glibc 2.35 以上、curl、tar 与 python3，安装脚本会下载预编译引擎和模型、校验 SHA-256 后把命令放进 <code>~/.local/bin</code>。启动后聊天页开在本机 8080 端口，接口在 <code>/v1</code>。先看 <code>check</code> 的输出再决定要不要装，它会告诉你这颗 CPU 走哪条内核路径、内存够不够。</p>
+<p>几个先知道的坑：第一次下载约 7.3 GB，服务每次启动要重新打包权重，27B 约 20 到 45 秒才接受请求；<code>openset-llm check</code> 在 <code>PATH</code> 里可能还找不到，先 <code>export PATH=$HOME/.local/bin:$PATH</code>。服务没有认证和限流，别把 <code>--host 0.0.0.0</code> 直接暴露出去。切换模型用 <code>openset-llm install --model 9b</code>，五个模型各有自己的目录。</p>
+<h2>对比分析</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>维度</th><th>openset-llm v0.3.8</th><th>ik_llama.cpp</th><th>云端 API</th></tr></thead>
+<tbody>
+<tr><td>27B 模型文件</td><td>三值约 5.95 GB</td><td>同文件可用</td><td>不落地</td></tr>
+<tr><td>8 GB 无显卡</td><td>能起，余量约 0.24 GiB</td><td>能起，慢约 4 倍</td><td>不需要本地硬件</td></tr>
+<tr><td>官方自测解码</td><td>17 到 20 字每秒</td><td>4 到 4.6 字每秒</td><td>取决于服务商</td></tr>
+<tr><td>独立实测解码</td><td>8.9 字每秒（最友好提示）</td><td>未同机复测</td><td>不适用</td></tr>
+<tr><td>接现有客户端</td><td>OpenAI 兼容接口</td><td>同为 llama-server</td><td>原生</td></tr>
+<tr><td>局限/风险</td><td>只跑三值 Bonsai 系列；快路径要 AVX-512 VNNI 与 VBMI；默认无认证；macOS 与原生 Windows 未支持</td><td>通用引擎，但在此格式上慢</td><td>按量计费，数据出机器</td></tr>
+</tbody></table></div>
+<p>表里第三行和第四行的差距要单独说明。官方数字来自 8 核 8 GB 的云主机、48 道配对提示、逐提示配对取中位数，文档自己也提醒测试机的 8 个 vCPU 表现接近 8 个物理核，而常见云主机的 8 vCPU 往往只有 4 核。独立实测在共享超线程的云虚拟机上只拿到 8.9 字每秒（最友好的提示）和 5.11 字每秒（混合集），AVX2 的 EPYC 机器上约 2.8 字每秒。把 17 到 20 当作该 CPU 类别的上限，比当作承诺更合适。AVX2 那组官方数字来自关掉 AVX-512 的 Ice Lake 服务器，不是真实 AVX2 笔记本，文档明确列为未测。三值模型相对全精度原模型掉了多少质量，属于 PrismML 的说法，这里没有测。</p>
+<h2>写在最后</h2>
+<p>这个项目真正动的是「本地跑大模型」的硬件下限。它没造新模型，也没造新引擎，而是把三值权重、手写 CPU 内核、投机解码和前缀续跑拼成一条能塞进 8 GB 的链路，并把每一步的测法和代价都摊开。这种拆法让判断变得可操作：你能算出自己那台机器缺的是指令集、内存带宽，还是仅仅缺余量。</p>
+<p>给读者的建议分两种。如果手上是 8 GB 的 AVX-512 机器，想给内部工具或 agent 配一个不按量计费的端点，值得装一次，先跑 <code>check</code> 再用 <code>./bench/quick.sh --plain</code> 量自己的机器，严格的 8 GB 上建议加 <code>--no-spec</code>；如果只有 AVX2 老笔记本、Apple Silicon，或者要处理长文档摘要，先别寄望于它，读提示的速度在 CPU 上只有解码的几分之一，一段 3 千 token 的文档可能要等两分钟才出第一个字。项目建仓才一个月，59 个关注者、30 个开放 issue、14 位贡献者，主要提交集中在少数人，长期维护能否跟上现在没有答案。</p>
+<h2>参考来源</h2>
+<p class="fetch-date">数据抓取：2026-12-12</p>
+<ul class="sources">
+  <li>ComputingForGeeks 独立实测 — <a href="https://computingforgeeks.com/openset-llm-linux" target="_blank" rel="noopener">链接</a> — 提供 v0.3.6 在两台 8 GB 虚拟机上的速度、内存与 OOM 细节</li>
+  <li>腾讯云开发者社区源码分析 — <a href="https://developer.cloud.tencent.com/article/2795220" target="_blank" rel="noopener">链接</a> — 拆开 ptq1f_decode 与融合注意力内核的实现，并列出已知局限</li>
+  <li>ReviewRamble 独立评测 — <a href="https://www.reviewramble.com/github-repos/openset-llm" target="_blank" rel="noopener">链接</a> — 核对基准方法、真实笔记本速度与无认证风险</li>
+  <li>仓库基准文档 — <a href="https://github.com/opensetlabs/openset-llm/blob/main/docs/benchmarks.md" target="_blank" rel="noopener">链接</a> — 提供 48 道配对提示、置信区间与逐引擎原始表</li>
+</ul>
+<footer>👤 fly的AI学习 | 每日更新 AI 大模型最新动态</footer>
+</div>
+</body>
+</html>

@@ -90,7 +90,8 @@
     "logitcai/tinybrain",
     "xinxuxin/keystone-bench",
     "NVlabs/nanolize",
-    "weavon/weavon"
+    "weavon/weavon",
+    "opensetlabs/openset-llm"
   ],
   "meta": [
     {
@@ -316,6 +317,13 @@
       "org": "weavon",
       "topic": "pandoc-reimplementation",
       "title": "Weavon 9MB 单文件，出 PDF 免装 TeX"
+    },
+    {
+      "repo": "opensetlabs/openset-llm",
+      "date": "2026-12-12",
+      "org": "opensetlabs",
+      "topic": "cpu-inference",
+      "title": "没显卡跑 27B，openset-llm 塞进 8GB"
     }
   ]
 }
