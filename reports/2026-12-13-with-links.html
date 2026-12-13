@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 建模总在顶点编号上翻车，Sculta 换成语义标签</title>
+<style>
+  :root{
+    --grad-a:#667eea; --grad-b:#764ba2;
+    --text:#e0e0e0; --muted:#a8a8b8; --dim:#8a8a9a;
+    --card:rgba(255,255,255,0.03); --border:rgba(255,255,255,0.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(135deg,#0f0f1a,#1a1a2e,#16213e);
+    background-attachment:fixed;
+    color:#e0e0e0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.8;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    padding:0 16px 96px;
+  }
+  .wrap{max-width:820px;margin:0 auto;}
+  header{padding:56px 0 8px;}
+  .article-title{
+    font-size:34px;line-height:1.35;font-weight:800;letter-spacing:.5px;margin:0 0 18px;
+    background:linear-gradient(120deg,#667eea,#764ba2 70%,#9f7aea);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:#8b9cf0;
+  }
+  .subtitle{
+    font-size:14px;color:#a8a8b8;letter-spacing:.6px;margin:0 0 32px;padding-bottom:22px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .subtitle span{color:#667eea;}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;
+    padding:24px 26px;margin:0 0 34px;
+  }
+  .card h3{margin:0 0 14px;font-size:15px;letter-spacing:1.5px;color:#b9b9ff;}
+  .card ul{margin:0;padding-left:20px;}
+  .card li{margin:7px 0;}
+  h2{
+    font-size:21px;color:#ffffff;margin:46px 0 20px;padding-left:14px;
+    border-left:4px solid;border-image:linear-gradient(180deg,#667eea,#764ba2) 1;line-height:1.5;
+  }
+  h3{font-size:17px;color:#b8bcf5;margin:28px 0 12px;font-weight:600;}
+  p{margin:0 0 18px;}
+  a{color:#8b93f8;text-decoration:none;border-bottom:1px dotted rgba(139,147,248,0.5);}
+  a:hover{color:#aeb6ff;border-bottom-color:#aeb6ff;}
+  strong{color:#f0f0f5;}
+  code{
+    background:rgba(102,126,234,0.12);border:1px solid rgba(102,126,234,0.25);
+    border-radius:6px;padding:1px 7px;font-size:14px;
+    font-family:Consolas,Menlo,monospace;color:#c3c9ff;
+  }
+  pre{
+    background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:14px;
+    padding:18px 20px;overflow-x:auto;margin:0 0 20px;
+  }
+  pre code{background:none;border:none;padding:0;color:#d6daff;font-size:13.5px;line-height:1.7;}
+  blockquote{
+    margin:0 0 20px;padding:14px 20px;border-left:3px solid;
+    border-image:linear-gradient(180deg,#667eea,#764ba2) 1;
+    background:rgba(255,255,255,0.04);border-radius:0 12px 12px 0;
+    color:#c9c9de;font-style:italic;
+  }
+  blockquote p{margin:0 0 8px;}
+  blockquote p:last-child{margin:0;}
+  .table-wrap{overflow-x:auto;margin:0 0 20px;border-radius:14px;border:1px solid var(--border);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px;}
+  th{background:rgba(102,126,234,0.16);color:#dfe3ff;text-align:left;padding:11px 14px;font-weight:600;}
+  td{padding:11px 14px;border-top:1px solid rgba(255,255,255,0.06);vertical-align:top;}
+  tbody tr:nth-child(odd){background:rgba(255,255,255,0.03);}
+  tbody tr:nth-child(even){background:rgba(255,255,255,0.015);}
+  td strong{color:#ffd98a;}
+  ul{margin:0 0 18px;padding-left:22px;}
+  ol{margin:0 0 18px;padding-left:24px;}
+  li{margin:8px 0;}
+  .sources{font-size:14px;color:var(--muted);}
+  .sources li{margin:6px 0;}
+  .fetch-date{font-size:12.5px;color:#8a8a9a;margin:-4px 0 14px;}
+  footer{
+    margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);
+    text-align:center;color:#9a9ab8;font-size:14px;letter-spacing:.5px;
+  }
+  @media (max-width:600px){
+    .article-title{font-size:26px;}
+    h2{font-size:19px;}
+    body{padding:0 14px 72px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 class="article-title">AI 建模总在顶点编号上翻车，Sculta 换成语义标签</h1>
+  <p class="subtitle"><span>GitHub AI 项目日报</span> · 2026-12-13 · 公众号「fly的AI学习」</p>
+</header>
+<h2>项目速览</h2>
+<div class="card">
+  <h3>项目速览</h3>
+<ul>
+  <li><strong>项目地址</strong>：<a href="https://github.com/wrong-nebula/sculta" target="_blank" rel="noopener">wrong-nebula/sculta</a></li>
+  <li><strong>Star/Fork</strong>：⭐ 22112 · 🍴 1721</li>
+  <li><strong>主要语言</strong>：Rust（约 70%）</li>
+  <li><strong>开源协议</strong>：GPL-3.0-or-later</li>
+  <li><strong>形态</strong>：CLI / MCP Server / WASM 模块 / 可选 HTTP 服务</li>
+  <li><strong>文档</strong>：仓库内 docs/ 文档中心</li>
+</ul>
+</div>
+<p>给 AI agent 用的 3D 建模工具，通常是让模型写一段 Blender 的 Python 脚本。Sculta 换了一条路：用纯 Rust 重写一个无界面建模内核，配一门很短的管道语言，原生二进制只有几兆，还自带 MCP 服务。最反直觉的一点是，它不追求更聪明的模型，而是把几何正确性的判断从模型手里收回到工具里。</p>
+<h2>项目背景：一个编号，让整段脚本改错东西</h2>
+<p>让 AI 设计一个带孔的法兰盘，它四秒钟就能写出一段 Blender 脚本，接下来却是十几分钟：启动软件、报错、改脚本、再启动一轮。麻烦常常不在几何算错，而在脚本是怎么描述"这块面"的。</p>
+<p>Blender 的 <code>bpy</code> 是给人设计的 Python 接口，默认有人盯着 GPU 视窗、用鼠标点选面，也忍受得起几百兆的安装。传统建模脚本选面靠数编号，写 <code>faces[14]</code> 就是第 14 号面。前面只要做一次布尔运算或细分，所有编号都会重排，脚本后半段就在改另一处几何，而且不会报错。这在 CAD 里有个老名字，叫拓扑命名问题。所谓拓扑命名问题，就是形状一变，之前给某个面记下的编号或名字就对不上了，人靠眼睛能发现，脚本发现不了。</p>
+<p>一份独立源码解读核对了项目最早的基线报告：30 次失败轮次里，17 次栽在运行时和导出环节，比如上下文模式不对、活动对象丢了、忘了导出，真正几何算错的只有 3 次。另一类更隐蔽的失败是布尔运算留下开边界、翻面或非流形边，脚本照样跑完，等切片软件打开才暴露。agent 没有视觉反馈，它既看不出编号已经错位，也看不出网格已经破了。</p>
+<p>代价是可量化的。基准报告里的对比是：无头 Blender 5.3 冷启动加导出 GLB 要 1,306.8 毫秒，峰值内存 223 MB，安装体积 953 MB；12 个模型跑下来，完成任务的 token 总量 294,661。对 agent 来说，每一轮都要重新拉起整套 Python 解释器和 Blender 运行时，上下文窗口还被大量仪式代码占着。</p>
+<p>Sculta 的做法是承认这件事没法靠提示词解决，干脆换掉被驱动的那个程序。</p>
+<h2>核心功能</h2>
+<h3>1. 语义选择器：按当前几何现算，不记编号</h3>
+<p><code>crates/sculta-core/src/selector.rs</code> 里，<code>FaceSelector::Top</code> 每次都按当前几何重新判断，条件是法线的 z 分量大于 0.7；<code>Sides</code> 是 z 分量绝对值小于 0.3；<code>sharp</code> 默认取二面角不小于 35 度。它没给每个面存名字，而是保留语义标签与拓扑血缘，让 <code>vertical</code>、<code>top_rim</code>、<code>outer_rim</code> 这类选择器对着此刻的网格求解。</p>
+<p>于是连切五个孔之后再写 <code>bevel(top_rim, 0.1)</code>，选到的仍是此刻真实的顶面外沿，不用知道布尔运算新造了多少顶点。这个取舍有另一面：条件是几何性的，倾斜不到 45 度的斜面同样会被 <code>top</code> 选中，底板顶面和凸台顶面也在同一个集合里。想只挑其中一处，还得叠 <code>tag:</code> 或坐标条件收窄。比记编号稳，但不是万能钥匙。</p>
+<h3>2. 严格模式默认开，坏结果直接回滚</h3>
+<p><code>Scene</code> 把每个命名零件放在 <code>BTreeMap&lt;String, Arc&lt;PolyMesh&gt;&gt;</code> 里，每次求值前先往撤销栈压一个快照。网格挂在不可变的 <code>Arc</code> 后面，快照只拷智能指针，是 O(1) 的。求值结束跑一遍 <code>MeshInvariants::compute</code>，查水密性、非流形边、绕向一致、NaN 顶点、体积是否退化；任何一项不过，弹出快照，几何和单位一起还原。</p>
+<p>MCP 的 <code>eval</code> 里 <code>strict</code> 默认是 <code>true</code>，布尔结果依赖刀具位移时会带 <code>SCULTA_BOOLEAN_APPROXIMATE</code> 回滚，CLI 退出码 3 且不写输出文件，想看近似结果得显式加 <code>--no-strict</code>。项目自己的模糊测试给出 11,000 次随机操作下 94.4% 的无约束水密率，严格模式只是拒绝把坏结果交出去，并不修补几何。做 agent 工具的人可以抄这一手：工具自己知道结果坏了，就别把它塞进模型的上下文。</p>
+<h3>3. 回执约 100 token，不用渲染成图再让模型看</h3>
+<p>那块法兰盘求值完，回给模型的是几行文本：<code>OK [6.92ms] parts=1</code>，接着 <code>V=265 F=546 WT=ok NM=0 B=0 g=5 vol=2.576</code>，外加包围盒与标签分布。<code>WT=ok</code> 是水密，<code>NM=0</code> 是非流形边为零，<code>g=5</code> 的欧拉亏格刚好对应五个通孔。目标是把每次回执压到 100 个 token 左右，需要空间验证时再调 PNG 或 SVG 渲染。</p>
+<p>同一份脚本从哪进来都一样：原生 CLI、stdio MCP server、WASM 的 npm 包、可选的 HTTP 服务，是四种运行时入口。解析、执行、校验、渲染、导出都委托给 <code>sculta-lang</code> 与 <code>sculta-core</code> 两个 crate。MCP 只暴露 <code>eval</code>、<code>inspect</code>、<code>tx</code>、<code>export</code> 四个工具，进阶话题按需通过 <code>inspect(topic)</code> 取，避免每轮对话都付一遍工具描述的钱。</p>
+<h2>技术亮点</h2>
+<h3>1. 局部化布尔，让切割代价跟着编辑走</h3>
+<p>agent 写的零件多是一条长链上的小编辑，20 到 100 个钻孔、铣槽、凸台。每次切割都重算整件是 O(part)，n 次切割就成了 O(n²)。<code>boolean.rs</code> 里的 <code>LocalPatch</code> 只取与刀具连通分量相交的一圈面及其边邻居构成补丁，其余面逐字保留，补丁边界冻结不许清理阶段移动或拆分；缝边逐条证明闭合、每个缝顶点的面扇是单连通之后，才把补丁拼回去。另有 <code>split_tri_arrangement</code> 用约束 Delaunay 对切割三角形做精确分割，交点为相邻面提供逐位一致的点。整个布尔文件 6,680 行，注释里写明灵感来自 Zhou 等人 2016 年的 Mesh Arrangements for Solid Geometry。</p>
+<h3>2. 零依赖内核，四种运行时共用一份几何</h3>
+<p><code>Cargo.lock</code> 里第三方 crate 一共 14 个，基本是 serde 一家加 <code>smallvec</code>、<code>thiserror</code>。BVH、布尔、PNG 编码、Deflate、STEP 导出、WASM 的 C-ABI 绑定全部手写；<code>sculta-wasm</code> 没用 wasm-bindgen，导出的是一组 <code>sculta_session_*</code> 手写 C 函数；<code>render.rs</code> 里的 Deflate 只用 RFC 1951 的固定哈夫曼表，省掉统计码表那一遍。八个 crate 分两层，WASM 与 HTTP 服务被排除在 <code>default-members</code> 之外，只要 CLI 或 MCP 的人不必付它们的编译成本。</p>
+<p>好处直接体现在部署上：WASM 是零导入模块，能塞进 Cloudflare Worker；静态 musl 二进制进 Lambda、CI 容器或无网沙箱；可选的 <code>sculta-server</code> 则把每个请求收紧到禁止文件导入、1,024 条语句上限、16 MiB 请求体和 15 秒超时。</p>
+<h3>3. 把 token 预算写进架构，闸门却没进 CI</h3>
+<p><code>CONTRIBUTING.md</code> 把 MCP 描述写成低于 800 token、当前 723；首页表格写 900；<code>AGENTS.md</code> 和源码头注释约 1,000；issue #191 用 tiktoken 实测 1,006。体积数字同样对不齐：仓库简介 1.2 MB，首页写原生约 1.7 至 1.8 MB、WASM 约 0.8 MB，独立复测 release 的 x86_64 静态二进制是 3,162,984 字节（约 3.2 MB），npm 包里的 <code>sculta.wasm</code> 是 1,303,392 字节（约 1.3 MB）。</p>
+<p><code>tests/e2e/test_tier2_boundaries.py</code> 里有 WASM 小于 800 KB 的断言，CI 配置却没有跑 <code>tests/e2e</code> 的步骤。九天 289 次提交、三十多个贡献者账号的节奏下，只活在文档里的预算一定会漂。这一点值得单独记下来：给自己的工具定 token 预算，定下那天就该配一条会红的测试。</p>
+<h2>适用人群</h2>
+<ul>
+  <li>给 coding agent 配建模工具的人：四工具 MCP、约 100 token 回执、<code>strict</code> 默认开，几何坏了自动回滚而不是污染上下文。</li>
+  <li>做 3D 打印与参数化出件的人：<code>units("mm")</code> 声明单位，导出 STEP AP214、3MF、GLB、STL，<code>sculta draw</code> 还能给带尺寸标注的 SVG 工程蓝图。</li>
+  <li>要把几何塞进边缘或无网环境的人：零 GPU、约 6–14 MB 峰值内存，Workers、Lambda、ChatGPT VM 的离线包都给了现成路径。</li>
+  <li>维护网格流水线的人：<code>sculta inspect</code> 给壁厚、孔位、对称性与截面查询，<code>sculta lint</code> 输出装配接触图，清洁构建不额外产生 token。</li>
+  <li>明确不适合的：要材质、骨骼、艺术渲染的资产，仍该用 Blender；要公差级装配和原生曲面，CadQuery 这类真 B-rep 内核更对路。</li>
+</ul>
+<h2>快速上手</h2>
+<p>零安装路径用 npm 的 WASM 包，前置只需 Node.js：</p>
+<pre><code>npx -y sculta-3d eval --strict --out flange.glb --render flange.png --draw flange.svg &lt;&lt;'EOF'
+flange = box(4, 2, 0.4)
+  | mat("brushed_steel", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)
+  | cut(cyl(0.5, 1))
+  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])
+section(flange, 0.0)
+EOF</code></pre>
+<p>原生二进制则用 <code>git clone</code> 后 <code>cargo build --release</code>。接进 MCP 客户端的配置是：</p>
+<pre><code>{"mcpServers":{"sculta":{"command":"npx","args":["-y","-p","sculta-3d","sculta-mcp"]}}}</code></pre>
+<p>三个坑要提前知道。npm 上正式版只有 0.4.6，落后主分支不少，有 issue 报告文档里的网格列表语法在 npm 版里会被拒绝；<code>--root</code> 目录限制是 12 月 8 日合并的，npm 0.4.6 里没有，而 MCP server 默认接受任意路径，一次提示注入就够覆盖用户可写的 <code>.glb</code>、<code>.stl</code>、<code>.png</code>，要限制目录得自己编译原生 <code>sculta-mcp</code> 再传 <code>--root</code>。另外 strict 模式下布尔近似会回滚并以退出码 3 结束，需要先 <code>--no-strict</code> 或 <code>strict: false</code> 查看结果。</p>
+<h2>对比分析</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>维度</th><th>Sculta</th><th>Blender <code>bpy</code></th><th>CadQuery / OpenSCAD</th></tr></thead>
+<tbody>
+<tr><td>几何内核</td><td>双精度多边形网格 + 解析面标签</td><td>多边形网格 + 修改器栈</td><td>OpenCASCADE 真 B-rep / CSG</td></tr>
+<tr><td>Agent 接入</td><td>CLI、MCP、WASM、HTTP</td><td>Python 脚本，需完整安装</td><td>Python 库 / 脚本与命令行</td></tr>
+<tr><td>冷启动 + 导出 GLB</td><td>&lt;strong&gt;15.3 ms&lt;/strong&gt;（自测）</td><td>1,306.8 ms</td><td>无同口径数据</td></tr>
+<tr><td>代码 token（12 任务中位数）</td><td>&lt;strong&gt;115&lt;/strong&gt;（自测）</td><td>644</td><td>无同口径数据</td></tr>
+<tr><td>几何坏了</td><td>默认严格校验 + 自动回滚</td><td>可能静默非流形，切片时才发现</td><td>由内核抛错</td></tr>
+<tr><td>局限/风险</td><td>建仓 &lt;strong&gt;11 &lt;/strong&gt;天、接口会变、布尔鲁棒性待验、GPL-3.0</td><td>953 MB、编号脆弱、上下文开销大</td><td>无 MCP 与事务回执，接入要自己包</td></tr>
+</tbody></table></div>
+<p>表里 Sculta 的位置其实很窄：比 Blender 轻，比 OpenSCAD 多了 MCP 和事务回滚，内核比 CadQuery 弱得多。它替换的是"让 agent 写 bpy 脚本"这一条窄路，不是 Blender 本体。</p>
+<p>还有几处必须说清的局限。性能与通过率数字全部来自项目方的基准报告，第三方独立复现结果目前没有见到；首页那个 95.5% 用的是 Pass@3，三次机会里成一次就算过，同一张表的 Pass@1 是 55.2% 对 67.2%。六道题里六角螺母上模型失败最多，改了 <code>bevel</code> 实现后通过率就上去了，考题和练习题是同一套，这组数字适合看量级，不适合当严格排名。</p>
+<p>布尔鲁棒性也还差一口气。12 月 5 日有人在 issue #190 里跑了 800 组由 2 到 6 个轴对齐长方体组成的随机序列，只做 <code>add</code>、<code>cut</code>、<code>intersect</code>，结果是 736 个正确、21 个在合法输入上被拒、42 个水密但体积有 2e-5 到 6e-5 的相对偏差，还有 1 个本该空集却返回了实体；同一组用例换成 manifold-rust 是 0 失败。那组测试对着 v0.4.5，12 月 9 日主分支又合了一轮布尔重写，64 个失败还在不在，没法下结论。</p>
+<p>另外，仓库简介写的 B-rep 需要降一点预期：内部圆柱是有限段数的多边形棱柱，图元只带一个指向解析曲面的标签，导出 STEP 时才还原成 <code>MANIFOLD_SOLID_BREP</code>，段数少于 16 的回转体按平面导出。许可证也在动，12 月 3 日首个提交是 MIT，七小时后换成 GPL-3.0-or-later，12 月 8 日又开 issue #362 想改成 MIT OR Apache-2.0，需要 31 位贡献者逐个同意。在此之前，闭源产品要么按 GPL 对待，要么把它放在隔离进程后面。项目 12 月 2 日才建仓，v0.4.x 快速迭代，接口会变。</p>
+<h2>写在最后</h2>
+<p>这个项目真正改的不是 3D 建模，而是 agent 工具的责任边界。它把两样东西从注意事项提到架构约束：模型每轮都要付的 token，以及结果正确性由谁兜底。语义选择器、约 100 token 的回执、默认开启的严格校验和自动回滚，都是同一条判断的不同侧面。这套判断跟 3D 无关，写任何给 agent 用的工具都能复用。</p>
+<p>具体建议是分开试和用。想让 agent 几十毫秒出一个能打印的支架、外壳或法兰，顺手拿到截面面积和壁厚，值得试；但请自己编译带 <code>--root</code> 的 <code>sculta-mcp</code>，导出的 STEP 拿真 CAD 软件复核一遍，闭源产品先别急着链进去。要公差、要复杂装配，还是留给 CadQuery 这类方案。</p>
+<h2>参考来源</h2>
+<p class="fetch-date">数据抓取：2026-12-13</p>
+<ul class="sources">
+  <li>王若峰技术博客 — <a href="https://wangruofeng007.com/blog/2026-12/sculta-agent-3d-modeling-engine" target="_blank" rel="noopener">链接</a> — 源码级拆解、体积与 token 预算复测、issue #190 布尔失败用例</li>
+  <li>Gradland 技术博客 — <a href="https://gradland.au/blog/2026-12-08-sculta-headless-3d-ai-agents" target="_blank" rel="noopener">链接</a> — 英文独立梳理 bpy 冷启动与 token 痛点，给出对比表</li>
+  <li>Sculta 独立自动验证报告 — <a href="https://github.com/wrong-nebula/sculta/blob/main/docs/VERIFICATION_REPORT.md" target="_blank" rel="noopener">链接</a> — trimesh 与 scipy 独立校验、11,000 次模糊测试与确定性证明</li>
+  <li>ai.godsun.pro 项目分析 — <a href="https://ai.godsun.pro/sculta-freehand.html" target="_blank" rel="noopener">链接</a> — 核实建仓日期与 star 增量，指出基准为作者自测</li>
+</ul>
+<footer>👤 fly的AI学习 | 每日更新 AI 大模型最新动态</footer>
+</div>
+</body>
+</html>

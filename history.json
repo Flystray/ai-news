@@ -91,7 +91,8 @@
     "xinxuxin/keystone-bench",
     "NVlabs/nanolize",
     "weavon/weavon",
-    "opensetlabs/openset-llm"
+    "opensetlabs/openset-llm",
+    "wrong-nebula/sculta"
   ],
   "meta": [
     {
@@ -324,6 +325,13 @@
       "org": "opensetlabs",
       "topic": "cpu-inference",
       "title": "没显卡跑 27B，openset-llm 塞进 8GB"
+    },
+    {
+      "repo": "wrong-nebula/sculta",
+      "date": "2026-12-13",
+      "org": "wrong-nebula",
+      "topic": "agent-3d-modeling",
+      "title": "AI 建模总在顶点编号上翻车，Sculta 换成语义标签"
     }
   ]
 }
