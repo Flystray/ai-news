@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game-Anything 让知识定胜负，删掉规则就露馅</title>
+<style>
+  :root{
+    --grad-a:#667eea; --grad-b:#764ba2;
+    --text:#e0e0e0; --muted:#a8a8b8; --dim:#8a8a9a;
+    --card:rgba(255,255,255,0.03); --border:rgba(255,255,255,0.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(135deg,#0f0f1a,#1a1a2e,#16213e);
+    background-attachment:fixed;
+    color:#e0e0e0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.8;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    padding:0 16px 96px;
+  }
+  .wrap{max-width:820px;margin:0 auto;}
+  header{padding:56px 0 8px;}
+  .article-title{
+    font-size:34px;line-height:1.35;font-weight:800;letter-spacing:.5px;margin:0 0 18px;
+    background:linear-gradient(120deg,#667eea,#764ba2 70%,#9f7aea);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:#8b9cf0;
+  }
+  .subtitle{
+    font-size:14px;color:#a8a8b8;letter-spacing:.6px;margin:0 0 32px;padding-bottom:22px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .subtitle span{color:#667eea;}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;
+    padding:24px 26px;margin:0 0 34px;
+  }
+  .card h3{margin:0 0 14px;font-size:15px;letter-spacing:1.5px;color:#b9b9ff;}
+  .card ul{margin:0;padding-left:20px;}
+  .card li{margin:7px 0;}
+  h2{
+    font-size:21px;color:#ffffff;margin:46px 0 20px;padding-left:14px;
+    border-left:4px solid;border-image:linear-gradient(180deg,#667eea,#764ba2) 1;line-height:1.5;
+  }
+  h3{font-size:17px;color:#b8bcf5;margin:28px 0 12px;font-weight:600;}
+  p{margin:0 0 18px;}
+  a{color:#8b93f8;text-decoration:none;border-bottom:1px dotted rgba(139,147,248,0.5);}
+  a:hover{color:#aeb6ff;border-bottom-color:#aeb6ff;}
+  strong{color:#f0f0f5;}
+  code{
+    background:rgba(102,126,234,0.12);border:1px solid rgba(102,126,234,0.25);
+    border-radius:6px;padding:1px 7px;font-size:14px;
+    font-family:Consolas,Menlo,monospace;color:#c3c9ff;
+  }
+  pre{
+    background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:14px;
+    padding:18px 20px;overflow-x:auto;margin:0 0 20px;
+  }
+  pre code{background:none;border:none;padding:0;color:#d6daff;font-size:13.5px;line-height:1.7;}
+  blockquote{
+    margin:0 0 20px;padding:14px 20px;border-left:3px solid;
+    border-image:linear-gradient(180deg,#667eea,#764ba2) 1;
+    background:rgba(255,255,255,0.04);border-radius:0 12px 12px 0;
+    color:#c9c9de;font-style:italic;
+  }
+  blockquote p{margin:0 0 8px;}
+  blockquote p:last-child{margin:0;}
+  .table-wrap{overflow-x:auto;margin:0 0 20px;border-radius:14px;border:1px solid var(--border);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px;}
+  th{background:rgba(102,126,234,0.16);color:#dfe3ff;text-align:left;padding:11px 14px;font-weight:600;}
+  td{padding:11px 14px;border-top:1px solid rgba(255,255,255,0.06);vertical-align:top;}
+  tbody tr:nth-child(odd){background:rgba(255,255,255,0.03);}
+  tbody tr:nth-child(even){background:rgba(255,255,255,0.015);}
+  td strong{color:#ffd98a;}
+  ul{margin:0 0 18px;padding-left:22px;}
+  ol{margin:0 0 18px;padding-left:24px;}
+  li{margin:8px 0;}
+  .sources{font-size:14px;color:var(--muted);}
+  .sources li{margin:6px 0;}
+  .fetch-date{font-size:12.5px;color:#8a8a9a;margin:-4px 0 14px;}
+  footer{
+    margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);
+    text-align:center;color:#9a9ab8;font-size:14px;letter-spacing:.5px;
+  }
+  @media (max-width:600px){
+    .article-title{font-size:26px;}
+    h2{font-size:19px;}
+    body{padding:0 14px 72px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 class="article-title">Game-Anything 让知识定胜负，删掉规则就露馅</h1>
+  <p class="subtitle"><span>GitHub AI 项目日报</span> · 2026-12-14 · 公众号「fly的AI学习」</p>
+</header>
+<h2>项目速览</h2>
+<div class="card">
+  <h3>项目速览</h3>
+<ul>
+  <li><strong>项目地址</strong>：<a href="https://github.com/HKUDS/Game-Anything" target="_blank" rel="noopener">HKUDS/Game-Anything</a></li>
+  <li><strong>Star/Fork</strong>：⭐ 7118 · 🍴 674</li>
+  <li><strong>主要语言</strong>：JavaScript（约 88%）</li>
+  <li><strong>开源协议</strong>：MIT</li>
+  <li><strong>形态</strong>：CLI / Agent 技能包 / 浏览器游戏 / 强化学习环境</li>
+  <li><strong>官网</strong>：<a href="https://agx.cool/" target="_blank" rel="noopener">AGX 平台</a></li>
+</ul>
+</div>
+<p>想学排序算法，让 AI 编码助手写一段讲解，它多半交给你一个带选择题的网页。港大 HKUDS 实验室换了个做法：把知识点塞进游戏规则，让人靠做决定来赢。更较真的是它还配了一套验收流程，专门查这些规则到底有没有在决定胜负。同一套规则又同时给人和 agent 用。</p>
+<h2>项目背景：游戏做完了，怎么知道它真教了东西</h2>
+<p>一位老师想让学生明白为什么有序的货箱用插入排序更快，做成选择题，学生背下答案照样满分，换个场景还是不会。游戏化学习喊了很多年，多数产品最后落成选择题加积分榜，知识点还在，玩的部分没了。</p>
+<p>所谓把知识写进规则，就是让判定胜负的数值直接来自那条知识，选错做法会当场付出代价，而不是答错一道题扣一分。Big-O Warehouse 是首发里最好懂的例子：仓库机器人分拣货箱，每比较一次就耗电，你要替每辆车挑排序方法。若选了总拿最后一个元素当枢轴的快排，遇到 12 个已经排好序、逆序或全相等的货箱，一次就要花 66 次比较，也就是 12 乘 11 除以 2，电池先空。这个 66 不是随手设的惩罚，是《算法导论》里快排最坏情况的比较次数。</p>
+<p>项目 2026 年 12 月 6 日开源，八天涨到七千多星，首发 16 款游戏覆盖十个领域。热度之外真正少见的是它把工程量花在验收上：让 AI 生成一款能跑的网页游戏不难，难在判断这个生成物到底是教了知识，还是只把知识画在了表面。</p>
+<h2>核心功能</h2>
+<h3>1. 知识先写成可查的条目，再变成代码</h3>
+<p>每款游戏的 <code>design/knowledge.json</code> 是一份规则清单，每条规则有编号、陈述、来源、精度边界和验证用例。Big-O Warehouse 写了 7 条：K1 说插入排序在近乎有序的输入上约需 n 加 d 次比较，d 是逆序对数，来源标到《算法导论》第 3 版第 2 章与习题 2-4，边界写着「简化」；K6 是比较排序的 ⌈lg n!⌉ 下界，边界写「精确」。所谓精度边界，就是明说这条规则在游戏里是照搬还是做了教学近似，免得把简化当定理。清单还规定了 <code>rules.js</code> 何时给某张卡牌打 <code>K1:violate</code> 标签，比如一张 n log n 卡比最便宜的卡贵 1.5 倍再加 4 时。规则不再是提示词里的一句话，而是可被引用的数据。</p>
+<h3>2. 删掉一条规则，看结局会不会变</h3>
+<p>六项检查里最较真的是第 5 条，代号 <code>groundTruth</code>。做法分三层：先验证仿真是否实现了所引的关系；再在隔离副本里只改或删掉目标规则，用同样的种子和合法动作重跑，记下改动前后的状态与结果；最后看玩家按这条关系行动能不能获益。变体只留在测试数据里，浏览器游玩和 agent 观察始终用没改过的规则。</p>
+<p>电子学示例很直观：同样是 6 V、60 Ω 加 60 Ω 的工单，把并联电阻公式换成串联公式，结果从 200 mA、赢，变成 50 mA、输。规则一改胜负就翻，说明它真的在起作用。反面同样查得出来。Big-O Warehouse 带一个消融策略，把游戏事实替换成记录下来的错误观念：只按 n 的课本增长给卡牌排序，忽略预排序和末位枢轴陷阱，认为计数排序和归并排序总能用。懂规则的策略、被灌了错误观念的策略和随机策略一起跑对照，若三者胜率差不多，知识点就只是贴在表面的皮。</p>
+<h3>3. 同一套规则，人点鼠标，agent 走接口</h3>
+<p><code>ga.json</code> 声明观察空间、合法动作、难度和种子划分，浏览器里点按钮与 <code>ga env</code> 起的无头环境跑的是同一份确定性规则。<code>reset</code> 起一个带种子的任务，<code>step</code> 提交一个合法动作，返回观察、奖励和是否结束。所谓留出任务，就是训练时没见过的关卡，用来测策略是真学会了还是只背了开局。</p>
+<p>项目在示例里给过一条学习曲线：市场示例游戏中，最简单的表格 Q-learning 策略练 3 局后对 64 个未见关卡胜率 0%，练到 1536 局升到 89%，随机玩法一直停在 3%，每个点训练 5 次，阴影是这 5 次的最低到最高。这是仓库里的技术演示，不属于那 16 款首发游戏的成绩。</p>
+<p>配套平台把这条分工摆得更清楚：人在 GameHub 打开成品试玩，开发者把用 JavaScript 或 Python 写的策略提交到 AGX 竞技场，系统自动配对，比赛结束生成回放。竞技场里跑的仍是同一份规则，只是换成了 agent 来下决定。</p>
+<h2>技术亮点</h2>
+<h3>1. 一套 harness，不是游戏生成器</h3>
+<p><code>ga</code> 命令行不负责生成游戏，它管创建、检查、打包和登记。36 个技能目录覆盖设计、领域规则、美术、音频、无障碍、本地化、盲测与发布，读起来更像一份工作室手册。独立拆解把这套结构概括为「一套 harness，不是游戏生成器」：模型生成的东西常常止于看起来能跑，这里要求游戏先声明规则来源、平台、语言和输入方式，再由 <code>ga verify</code> 逐项跑检查，结果写进 <code>qa/verification.json</code>，不过关就登记不进 GameHub。所谓 harness，就是包在模型外面的那条流水线与检查工具。</p>
+<h3>2. 验收状态不是布尔值</h3>
+<p><code>ga verify</code> 一次跑六类：能否打开并玩、新人是否知道做什么、画风是否对、是否有趣且公平、领域规则是否决定结果、能否稳定重放并给 agent 训练。缺证据的检查留 PENDING，需要新玩家、模型宿主或 <code>ga trust</code> 审阅的留 NOT_RUN，声明豁免的报 NOT_APPLICABLE 并给理由。清单里 <code>claims.knowledge: false</code> 会让规则检查不适用，<code>claims.agents: false</code> 会让重放与训练检查不适用。有独立教程专门提醒，PENDING 不等于通过，别为了让报告变绿把声明删光。代价也实在：Node.js 20.10 以上、Python 3.10 以上，安装脚本还会拉一个 Chromium 给 agent 截图，Windows 要走 WSL。</p>
+<h3>3. 双端共用的代价</h3>
+<p>人和 agent 共用一套规则与种子，好处是给学习者做的游戏顺手成了可复现的训练环境，代价是每款游戏都要维护观察空间、动作掩码、难度档和留出集。仓库里 3757 个文件、670 个 CLI 文件、949 个游戏目录，多数是为这条流水线服务的。12 月 10 日有人报告 <code>ga verify games/bridge --only life</code> 在每个种子上都崩，13 个种子全中，报错停在 <code>slotPoint</code> 读一个 undefined；手动玩正常，只有在一个任务里连续同步调用 <code>step</code> 才触发。这个 issue 已在两天后由社区修复，也算这套双端契约的真实维护成本。</p>
+<h2>适用人群</h2>
+<ul>
+  <li><strong>教师与课程设计者</strong>：先玩 16 款成品，<code>ga export</code> 能出离线单文件发给学生，断网也能打开。</li>
+  <li><strong>给编码助手装流程的开发者</strong>：一次安装适配十种工具，从 <code>ga-start</code> 技能开始描述学习目标。</li>
+  <li><strong>搭轻量博弈环境的研究者</strong>：留出任务、冻结策略对照和 <code>ga arena</code> 联赛现成可用。</li>
+  <li><strong>只想试玩的人</strong>：GameHub 网页直接打开，无需安装。</li>
+</ul>
+<h2>快速上手</h2>
+<pre><code>git clone https://github.com/HKUDS/Game-Anything.git game-anything
+cd game-anything
+npm install
+node harness/cli/ga.mjs --help</code></pre>
+<p>想直接玩首发游戏，在仓库根目录执行：</p>
+<pre><code>node harness/cli/ga.mjs serve games/sorter</code></pre>
+<p>需要 Node.js 20.10 或更高版本；agent 训练另需 Python 3.10 以上。装进编码工作区用 <code>bash scripts/install.sh &lt;workspace&gt;</code>，脚本会顺带下载 Chromium 供截图检查，下载失败可手动补 <code>npx --no-install playwright install chromium</code>。Windows 从 Git Bash 或 WSL 运行，原生 Windows 安装未经验证。</p>
+<h2>对比分析</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>维度</th><th>本项目</th><th>让 AI 直接写网页游戏</th><th>传统教育游戏与题库</th></tr></thead>
+<tbody>
+<tr><td>知识落点</td><td>规则数值来自领域来源，附精度边界</td><td>靠提示词描述，容易只做成皮肤</td><td>题库与积分榜，规则和知识分离</td></tr>
+<tr><td>验收方式</td><td>六项检查，含规则变更重放</td><td>无系统验收</td><td>人工审校</td></tr>
+<tr><td>训练环境</td><td>双端 API 与留出任务，开箱可用</td><td>需另写环境</td><td>通常没有</td></tr>
+<tr><td>上手成本</td><td>Node &lt;strong&gt;20.10&lt;/strong&gt;+、Chromium、Windows 走 WSL</td><td>一行提示词</td><td>打开即用</td></tr>
+<tr><td>局限/风险</td><td>验收口径自定，通过不等于学习成效被证实</td><td>教错没人查</td><td>背下答案即可通关</td></tr>
+</tbody></table></div>
+<p>这套验收是项目自定的口径，不是第三方评测。<code>ga verify</code> 通过只说明游戏能跑、新人看得懂、规则改了结局会变，不说明学生真的学会了。issue 区有人直接质疑：想学的人玩游戏可能效率更低，想玩的人又嫌不够好玩，新鲜感过去谁还用。另一个开放 issue 指出，首发游戏大多在合法动作里做选择，agent 和学习者不理解也能得分。这些边界目前没有独立复现结果可以回答。</p>
+<h2>写在最后</h2>
+<p>真正被改变的是把「教没教到」从一句主观评价变成可执行的检查：删掉一条规则看胜负变不变，把规则换成错误观念看策略还能不能赢。这条思路不局限于游戏，任何用 AI 批量生成教学内容的场景都能借用一层规则变更重放。</p>
+<p>对读者的建议分两种。只想让 AI 做游戏，先去 GameHub 玩两款再决定要不要承担这套流水线的成本；想做 agent 训练环境，值得拆开它的 <code>groundTruth</code> 与 <code>coverage</code> 实现。别急着把它当成一键生成学习游戏的产品，路线图里机器学习和数据科学类游戏仍在计划中，16 款首发有 12 款偏理工医。</p>
+<h2>参考来源</h2>
+<p class="fetch-date">数据抓取：2026-12-14</p>
+<ul class="sources">
+  <li>aikit.vip — <a href="https://aikit.vip/game-anything-ga-harness" target="_blank" rel="noopener">链接</a> — 提供六项检查的逐项拆解与上手命令</li>
+  <li>博客园 itech — <a href="https://www.cnblogs.com/itech/p/23898809" target="_blank" rel="noopener">链接</a> — 给出「一套 harness 而非游戏生成器」的定位与成本分析</li>
+  <li>token2x — <a href="https://token2x.com/game-anything-20261208" target="_blank" rel="noopener">链接</a> — 提供星标实测口径与验收口径的诚实边界</li>
+  <li>ChatAllAis 博客 — <a href="https://blog.chatallais.com/article/game-anything-learn-by-playing" target="_blank" rel="noopener">链接</a> — 区分同名项目并给出命令行上手路径</li>
+</ul>
+<footer>👤 fly的AI学习 | 每日更新 AI 大模型最新动态</footer>
+</div>
+</body>
+</html>

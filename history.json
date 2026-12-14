@@ -92,7 +92,8 @@
     "NVlabs/nanolize",
     "weavon/weavon",
     "opensetlabs/openset-llm",
-    "wrong-nebula/sculta"
+    "wrong-nebula/sculta",
+    "HKUDS/Game-Anything"
   ],
   "meta": [
     {
@@ -332,6 +333,13 @@
       "org": "wrong-nebula",
       "topic": "agent-3d-modeling",
       "title": "AI 建模总在顶点编号上翻车，Sculta 换成语义标签"
+    },
+    {
+      "repo": "HKUDS/Game-Anything",
+      "date": "2026-12-14",
+      "org": "HKUDS",
+      "topic": "game-based-learning",
+      "title": "Game-Anything 让知识定胜负，删掉规则就露馅"
     }
   ]
 }
