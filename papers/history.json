@@ -111,6 +111,30 @@
       "slug": "fairdiff",
       "file": "digests/2026-12-11-fairdiff.md",
       "html": "reports/2026-12-11-fairdiff.html",
+      "pushed": true,
+      "url": "https://flystray.github.io/ai-news/papers/2026-12-11-fairdiff.html"
+    },
+    {
+      "date": "2026-12-14",
+      "arxiv_id": "2612.10336",
+      "title": "Learning Path Recommendation via Self-Corrective Discrete Diffusion with Pedagogically Aware Guidance",
+      "short": "LPR-Diff",
+      "venue": "AAAI 2027 (CCF A, accepted per arXiv comments)",
+      "score": 84,
+      "family": "discrete-diffusion-infilling",
+      "authors": [
+        "Jeong",
+        "Sim",
+        "Kang",
+        "Han",
+        "Lee",
+        "Yun",
+        "Yi",
+        "Park"
+      ],
+      "slug": "lprdiff",
+      "file": "digests/2026-12-14-lprdiff.md",
+      "html": "reports/2026-12-14-lprdiff.html",
       "pushed": false
     }
   ]
