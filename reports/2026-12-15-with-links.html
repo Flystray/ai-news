@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100x-engineer-skill：代码一改结论作废</title>
+<style>
+  :root{
+    --grad-a:#667eea; --grad-b:#764ba2;
+    --text:#e0e0e0; --muted:#a8a8b8; --dim:#8a8a9a;
+    --card:rgba(255,255,255,0.03); --border:rgba(255,255,255,0.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(135deg,#0f0f1a,#1a1a2e,#16213e);
+    background-attachment:fixed;
+    color:#e0e0e0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.8;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    padding:0 16px 96px;
+  }
+  .wrap{max-width:820px;margin:0 auto;}
+  header{padding:56px 0 8px;}
+  .article-title{
+    font-size:34px;line-height:1.35;font-weight:800;letter-spacing:.5px;margin:0 0 18px;
+    background:linear-gradient(120deg,#667eea,#764ba2 70%,#9f7aea);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:#8b9cf0;
+  }
+  .subtitle{
+    font-size:14px;color:#a8a8b8;letter-spacing:.6px;margin:0 0 32px;padding-bottom:22px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .subtitle span{color:#667eea;}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;
+    padding:24px 26px;margin:0 0 34px;
+  }
+  .card h3{margin:0 0 14px;font-size:15px;letter-spacing:1.5px;color:#b9b9ff;}
+  .card ul{margin:0;padding-left:20px;}
+  .card li{margin:7px 0;}
+  h2{
+    font-size:21px;color:#ffffff;margin:46px 0 20px;padding-left:14px;
+    border-left:4px solid;border-image:linear-gradient(180deg,#667eea,#764ba2) 1;line-height:1.5;
+  }
+  h3{font-size:17px;color:#b8bcf5;margin:28px 0 12px;font-weight:600;}
+  p{margin:0 0 18px;}
+  a{color:#8b93f8;text-decoration:none;border-bottom:1px dotted rgba(139,147,248,0.5);}
+  a:hover{color:#aeb6ff;border-bottom-color:#aeb6ff;}
+  strong{color:#f0f0f5;}
+  code{
+    background:rgba(102,126,234,0.12);border:1px solid rgba(102,126,234,0.25);
+    border-radius:6px;padding:1px 7px;font-size:14px;
+    font-family:Consolas,Menlo,monospace;color:#c3c9ff;
+  }
+  pre{
+    background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:14px;
+    padding:18px 20px;overflow-x:auto;margin:0 0 20px;
+  }
+  pre code{background:none;border:none;padding:0;color:#d6daff;font-size:13.5px;line-height:1.7;}
+  blockquote{
+    margin:0 0 20px;padding:14px 20px;border-left:3px solid;
+    border-image:linear-gradient(180deg,#667eea,#764ba2) 1;
+    background:rgba(255,255,255,0.04);border-radius:0 12px 12px 0;
+    color:#c9c9de;font-style:italic;
+  }
+  blockquote p{margin:0 0 8px;}
+  blockquote p:last-child{margin:0;}
+  .table-wrap{overflow-x:auto;margin:0 0 20px;border-radius:14px;border:1px solid var(--border);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px;}
+  th{background:rgba(102,126,234,0.16);color:#dfe3ff;text-align:left;padding:11px 14px;font-weight:600;}
+  td{padding:11px 14px;border-top:1px solid rgba(255,255,255,0.06);vertical-align:top;}
+  tbody tr:nth-child(odd){background:rgba(255,255,255,0.03);}
+  tbody tr:nth-child(even){background:rgba(255,255,255,0.015);}
+  td strong{color:#ffd98a;}
+  ul{margin:0 0 18px;padding-left:22px;}
+  ol{margin:0 0 18px;padding-left:24px;}
+  li{margin:8px 0;}
+  .sources{font-size:14px;color:var(--muted);}
+  .sources li{margin:6px 0;}
+  .fetch-date{font-size:12.5px;color:#8a8a9a;margin:-4px 0 14px;}
+  footer{
+    margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);
+    text-align:center;color:#9a9ab8;font-size:14px;letter-spacing:.5px;
+  }
+  @media (max-width:600px){
+    .article-title{font-size:26px;}
+    h2{font-size:19px;}
+    body{padding:0 14px 72px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 class="article-title">100x-engineer-skill：代码一改结论作废</h1>
+  <p class="subtitle"><span>GitHub AI 项目日报</span> · 2026-12-15 · 公众号「fly的AI学习」</p>
+</header>
+<h2>项目速览</h2>
+<div class="card">
+  <h3>项目速览</h3>
+<ul>
+  <li><strong>项目地址</strong>：<a href="https://github.com/DeadInternetStudios/100x-engineer-skill" target="_blank" rel="noopener">DeadInternetStudios/100x-engineer-skill</a></li>
+  <li><strong>Star/Fork</strong>：⭐ 7071 · 🍴 531</li>
+  <li><strong>主要语言</strong>：JavaScript（约 99.9%）</li>
+  <li><strong>开源协议</strong>：MIT</li>
+  <li><strong>形态</strong>：Agent Skill + 命令行工具</li>
+  <li><strong>文档</strong>：docs 下 14 篇，含 verification、pipeline、install</li>
+</ul>
+</div>
+<p>让 AI 加一个功能，它回一句"搞定了"，点开却总差一口气，这是很多人用编码智能体时的共同经验。100x 想补的就是这段收尾：把任务拆成小块，逐块写下能判真假的规则并让程序去查，再让第二个模型分轮复审，最后从保存下来的证据里生成报告。最反直觉的一点是它给验证结果记了一本会过期的账，代码一改，之前的结论立刻作废，得重新查过才算数。</p>
+<h2>项目背景：AI 说完成，和真的能上线之间差着一截</h2>
+<p>给一个记账小应用加分账功能，AI 回一句"搞定了"，点开却发现两个人各付一半时偶尔少算一分钱，多试几次又正常。这类毛病的麻烦不在难修，而在于你不知道还剩多少处。项目把自己的定位写成"开发最后 10%"，针对的正是这种看起来没问题、却不敢直接交付的状态。</p>
+<p>原因大致有三层。需求往往只有一句话，没人先把"什么算对"写清楚；写代码的模型顺手检查自己的作品，容易漏掉自己的盲点；收尾那句"完成"来自模型对过程的记忆，而不是留在磁盘上的证据。100x 对这三层各给了一个动作：先把一句话扩成一份详细提示，列出目标、规则、风险最高处以及每项要求怎么检查；再请另一个模型分轮看代码和界面，构建方要么改，要么写下不同意的理由；最后把截图、测试输出和复审意见边跑边存，收尾报告由代码从这些文件生成，缺一份证据就不让写总结。</p>
+<p>它跑在 Claude Code、Cursor、Codex 这类能加载 SKILL.md 的编码智能体里，本质是一组技能加一个命令行工具。仓库在 11 月 23 日建立，三周出头涨到七千星，九个小版本从 v0.1.0 排到 v0.1.8。作者自称前 Cursor 工程师，这套东西脱胎于 Lauren Tan 的 pstack 工作原则，重做成面向原型和一次对话的形态：每次运行留一页报告，收尾命令拒写查不动的声明，第二个模型分轮复审。</p>
+<h2>核心功能</h2>
+<h3>1. 六性质：先把"对"写成能判真假的句子</h3>
+<p>形式化验证（formal verification）听着重，这里的做法其实朴素：不证明整个程序，只从定义清楚的小块里抽出能被检查的陈述。每个小块要用大白话回答六个问题，什么状态能存在（state）、状态怎么变（transitions）、哪一步在什么条件下才允许（preconditions）、一步之后什么必须为真（postconditions）、什么始终成立（invariants，也就是不变式）、什么最终必须发生以及前提是什么（liveness，活性）。</p>
+<p>关键约束是每条都得可能为假。"钱算对了"不算性质，"每份份额加起来等于账单加小费、精确到分"才算。仓库给的分账例子里，不变式是"没有份额为负，且任意两份相差不超过一分"，活性是"只要调用方一直问，最终会算出结果"。写完六条，一个无依赖的小型状态检查器会拿这些陈述建模型，调用项目自己的函数，遍历模型可达的每一个状态；出错时打印出最短的触发步骤序列。</p>
+<h3>2. 账本与变异：改了代码，旧结论立刻作废</h3>
+<p>验证结果记在仓库里的 verify/ledger.tsv，每行保存它所覆盖代码的哈希。有人把分账里的 Math.floor 换成 Math.round，100x verify status 就直接报 stale，100x verify run 打出"一分钱丢了或多出来了"，并给出 set-bill(1)、set-people(2)、compute 这条最短触发路径。想让一条性质算数，还得先故意埋 bug 让它失败过一次：100x verify mutate 负责植入缺陷并统计检查器抓住了多少，100x verify cover 在代码没有规则覆盖时回 NO RULE，100x finish 遇到过期、失败或从未失败过的性质就拒绝生成报告。布局和文案没有可陈述的性质，走一条带理由的豁免，收尾时会点名豁免了哪些代码。</p>
+<h3>3. 第二个模型与证据链：不让写的人自己判卷</h3>
+<p>一次运行按八步走：计划、核心、构建、打磨、测试、复审、收尾、报告。打磨阶段默认三轮，复审最多五轮，每轮换一个视角看项目，改了有帮助就留下，没帮助就回滚，每轮末尾由一个新起的第二模型检查。构建方对每条意见要么修，要么写下为什么不同意或为什么可以等。最后 100x finish 从保存的截图、测试输出、复审意见里写报告，给出 Ready to ship、Fine 或 Needs work 三种结论之一。</p>
+<h3>4. 十三种模式：把长任务切成能负担的档</h3>
+<p>/100x 是完整运行，/100x-mockup 约 15 分钟给个第一眼（跳过复审并明说 UNREVIEWED），/100x-overnight 适合睡前挂着跑一整夜，/100x-judge 只审已建好的东西，/100x-grind 复审、修、再复审直到判可交付，/100x-bakeoff 拿同一个智能体在有无 100x 两种条件下做盲测对比。额度见底时进度存在 .100x/STATE.md，重置后 /100x-continue 接着跑。切成这些档的理由很直白：证明要用时间和模型用量换，不同的活值得换的量不一样。</p>
+<h2>技术亮点</h2>
+<h3>1. 小块验证加接缝检查，避开整体不可证</h3>
+<p>不试图证明整个应用，是因为任意程序整体形式化验证不现实；但设计良好的软件总由小块组成，小块的状态空间小到可以穷举。100x 逐块检查之后还要查接缝：上一块交出来的东西得满足下一块的规则，再把真实块放进同一个模型整体遍历。仓库明说"已检查的块不会自动证明接缝"，所以两边都查。代价是这套检查只覆盖模型与边界，"通过"分三档：穷举、有界与抽样。有界只表示搜到上限没找到反例，这并非证明，活性性质在这种结果下不下结论。</p>
+<h3>2. 命令行工具补模型做不稳的事</h3>
+<p>技能是给智能体读的 SKILL.md 文件夹，100x 命令行工具负责计时、截图、调复审模型、跑检查、写报告这些模型自己做不稳的活。代码树里 298 个 .mjs 文件、13 个技能目录、lib/commands 下四十来个命令文件，安装器认得 73 款应用（v0.1.8 发布说明写 75 款，按仓库文档表格取 73），其中 23 款共读 ~/.agents/skills。截图走 Playwright，缺了用 100x browsers 装。下载只取锁定版本的包并逐一校验哈希，安装器只建软链接和几个小文件，不覆盖已有文件，100x install --uninstall 能清干净。</p>
+<h3>3. 证据收口取代口头声明</h3>
+<p>把"完成"从一句模型自述变成一组磁盘文件：报告页 .100x/REPORT.html、多屏尺寸截图、验证账本、决策日志、最终消息。缺证据就拒写总结，这一条把前面所有机制串成了闭环。对照让模型自己写测试的做法：它既写测试又判结果，盲点还是同一个；100x 把性质写在构建之前，要求先被埋的 bug 证伪过，再换一个模型复审，最后让代码从文件里生成结论。</p>
+<h2>适用人群</h2>
+<ul>
+  <li>已在用 Claude Code、Cursor 或 Codex 的开发者：给已有应用加带计算、权限、状态机的功能时，省掉反复回来答问和挑错的来回。</li>
+  <li>一人公司或小团队：一个人要同时当需求方、构建方和验收方，第二模型相当于多一双眼睛。</li>
+  <li>想给智能体产出加可核查证据链的团队：账本随分支走，改了哪块代码、哪条性质过期都能查。</li>
+  <li>不适合：一行修复、随口问一句，或者模型额度紧张、无法承受数小时长任务的人。</li>
+</ul>
+<h2>快速上手</h2>
+<p>前置是一个能加载 SKILL.md 的智能体和 Node.js 22 或更新版本。技能可以经 skills.sh 装，命令行工具仍从锁定版本取：</p>
+<pre><code>npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
+100x install</code></pre>
+<p>进到智能体里先 /100x-setup，它会问订阅档位并挑出哪个模型构建、哪个复审，小档位自动开 lite 预设；然后给一件事就行：</p>
+<pre><code>/100x Let me compare any stock with the S&amp;P 500 in my stock market research app</code></pre>
+<p>常见坑有三个：正常一次运行要数小时并吃掉订阅额度的相当一部分，先看 /100x-mockup 更省；命令行工具会跑 git、npm、Chromium 和项目自己的命令，用的是你的权限，它并非沙箱，在别人发来的项目里最好先读一遍 verify/ledger.tsv；只装技能不够，计时、截图、复审、写报告都得靠 100x 这个命令。</p>
+<h2>对比分析</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>维度</th><th>100x-engineer-skill</th><th>让 agent 自己写测试</th><th>传统形式化验证工具</th></tr></thead>
+<tbody>
+<tr><td>检查对象</td><td>小块六性质 + 接缝</td><td>模型自拟的测试用例</td><td>人工写的完整规格</td></tr>
+<tr><td>谁来判定</td><td>状态检查器 + 第二模型</td><td>同一个模型</td><td>证明器与写规格的人</td></tr>
+<tr><td>证据留存</td><td>账本哈希 + 报告页</td><td>一次性的测试输出</td><td>规格与证明脚本</td></tr>
+<tr><td>上手成本</td><td>Node &lt;strong&gt;22 &lt;/strong&gt;+ 两次命令</td><td>几乎为零</td><td>要学规格语言</td></tr>
+<tr><td>时间与额度</td><td>数小时，占订阅额度一大块</td><td>几分钟</td><td>数天到数周</td></tr>
+<tr><td>适用边界</td><td>值得写计划与测试的功能</td><td>小改动、试方向</td><td>高保障核心逻辑</td></tr>
+<tr><td>局限/风险</td><td>有界结果非证明，规格写错仍可能通过</td><td>自判盲点</td><td>门槛高、难普及</td></tr>
+</tbody></table></div>
+<p>它既不是替代测试，也不是把 TLA+ 那类工具搬给智能体用，补的是两者之间那段从写完到能交付的工程流程。真要挑毛病，最该盯的是账本之外：性质由人或模型写下，规格漏写或写错时验证照样通过；有界与抽样两档只适合看量级，不适合当严格保证。</p>
+<h3>局限与边界</h3>
+<p>先说最实在的代价。仓库写明正常一次运行要数小时、会吃掉付费套餐相当比例额度，二十美元月套餐跑一次完整流程就可能耗尽整个用量窗口，这是 WentuoAI 的博客按八个阶段拆 token 账单时的提醒。硬依赖也不轻：Node 22、Playwright，以及 Claude Code、Cursor、Codex 之一，没有可被代码直接调用的库或独立 API；单一供应商套餐下只能用同公司较小模型复审，效果打折扣，没有复审模型时运行照常结束但报告标 UNREVIEWED。</p>
+<p>再看可信度边界。繁中技术媒体 AI 邮报的拆解指出，规格漏写或写错时验证仍可能通过，有界搜索与抽样都不算完整证明；FollowAgents 的源码审查给 54/100，把"依赖安全审查源码未见"列进缺口，并提醒本地文件读写最好放在独立分支或 worktree 里；这份评测基于 11 月 28 日的源码，此后多个版本尚未复审，分数只代表当时的快照。股票对比那次运行是仓库里的示意，研究应用是虚构的，报告里的九项标记、四十个拆股用例、十五种屏宽适合看机制，不适合当实测成绩。包内没有可核验的基准结果，效果声明应视为待验证主张。第三方独立复现结果目前没有见到，Hacker News 上也查不到讨论帖；社区还薄，十五个关注者、零个公开 issue，九个版本几乎由单人推进。这些都决定了它眼下更像一套认真设计的工作流，而非经过广泛检验的质量保证。</p>
+<h2>写在最后</h2>
+<p>这个项目真正动的地方，是把"AI 写完代码"之后的验收从一句自述拆成了可查的物件：写在构建之前的性质、会过期的账本、必须被埋的 bug 证伪过的规则、换一个模型的复审、由文件生成的报告。它没有让模型更会写代码，而是让"完成"这个词有了可核对的凭据，这一点比多几个基准点更值得留意。</p>
+<p>想试的话，先挑一个真有计算或状态机的小功能，用 /100x-mockup 看十五分钟的第一眼，确认环境跑得通；再决定要不要把数小时和额度投给完整流程。别拿它改一行代码，也别把报告里的 Ready to ship 当成上线许可，它只说明这次检查范围内的证据齐了。</p>
+<h2>参考来源</h2>
+<p class="fetch-date">数据抓取：2026-12-15</p>
+<ul class="sources">
+  <li>AI 邮报 — <a href="https://www.aiposthub.com/100x-engineer-skill-formal-verification-coding-agent-20261210" target="_blank" rel="noopener">链接</a> — 独立拆解十三种模式与费用门槛，并点出通过不等于规格写对</li>
+  <li>FollowAgents — <a href="https://followagents.com/zh/agents/100x-engineer-skill" target="_blank" rel="noopener">链接</a> — 源码审查评分与逐条局限清单</li>
+  <li>WentuoAI API 博客 — <a href="https://blog.wentuo.ai/100x-engineer-skill-token-cost-optimization.html" target="_blank" rel="noopener">链接</a> — 按八个阶段拆 token 成本并比较三种预设</li>
+  <li>AI Dosa — <a href="https://ai.dosa.dev/tools/100x-engineer-skill" target="_blank" rel="noopener">链接</a> — 英文独立工具页，记录版本演进与长耗时提醒</li>
+</ul>
+<footer>👤 fly的AI学习 | 每日更新 AI 大模型最新动态</footer>
+</div>
+</body>
+</html>

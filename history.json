@@ -93,7 +93,8 @@
     "weavon/weavon",
     "opensetlabs/openset-llm",
     "wrong-nebula/sculta",
-    "HKUDS/Game-Anything"
+    "HKUDS/Game-Anything",
+    "DeadInternetStudios/100x-engineer-skill"
   ],
   "meta": [
     {
@@ -340,6 +341,13 @@
       "org": "HKUDS",
       "topic": "game-based-learning",
       "title": "Game-Anything 让知识定胜负，删掉规则就露馅"
+    },
+    {
+      "repo": "DeadInternetStudios/100x-engineer-skill",
+      "date": "2026-12-15",
+      "org": "DeadInternetStudios",
+      "topic": "agent-code-verification",
+      "title": "100x-engineer-skill：代码一改结论作废"
     }
   ]
 }
