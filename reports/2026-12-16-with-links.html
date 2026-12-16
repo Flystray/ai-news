@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freefall 让语音操控电脑不挑模型，也不抢鼠标</title>
+<style>
+  :root{
+    --grad-a:#667eea; --grad-b:#764ba2;
+    --text:#e0e0e0; --muted:#a8a8b8; --dim:#8a8a9a;
+    --card:rgba(255,255,255,0.03); --border:rgba(255,255,255,0.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(135deg,#0f0f1a,#1a1a2e,#16213e);
+    background-attachment:fixed;
+    color:#e0e0e0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.8;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    padding:0 16px 96px;
+  }
+  .wrap{max-width:820px;margin:0 auto;}
+  header{padding:56px 0 8px;}
+  .article-title{
+    font-size:34px;line-height:1.35;font-weight:800;letter-spacing:.5px;margin:0 0 18px;
+    background:linear-gradient(120deg,#667eea,#764ba2 70%,#9f7aea);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:#8b9cf0;
+  }
+  .subtitle{
+    font-size:14px;color:#a8a8b8;letter-spacing:.6px;margin:0 0 32px;padding-bottom:22px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .subtitle span{color:#667eea;}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;
+    padding:24px 26px;margin:0 0 34px;
+  }
+  .card h3{margin:0 0 14px;font-size:15px;letter-spacing:1.5px;color:#b9b9ff;}
+  .card ul{margin:0;padding-left:20px;}
+  .card li{margin:7px 0;}
+  h2{
+    font-size:21px;color:#ffffff;margin:46px 0 20px;padding-left:14px;
+    border-left:4px solid;border-image:linear-gradient(180deg,#667eea,#764ba2) 1;line-height:1.5;
+  }
+  h3{font-size:17px;color:#b8bcf5;margin:28px 0 12px;font-weight:600;}
+  p{margin:0 0 18px;}
+  a{color:#8b93f8;text-decoration:none;border-bottom:1px dotted rgba(139,147,248,0.5);}
+  a:hover{color:#aeb6ff;border-bottom-color:#aeb6ff;}
+  strong{color:#f0f0f5;}
+  code{
+    background:rgba(102,126,234,0.12);border:1px solid rgba(102,126,234,0.25);
+    border-radius:6px;padding:1px 7px;font-size:14px;
+    font-family:Consolas,Menlo,monospace;color:#c3c9ff;
+  }
+  pre{
+    background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:14px;
+    padding:18px 20px;overflow-x:auto;margin:0 0 20px;
+  }
+  pre code{background:none;border:none;padding:0;color:#d6daff;font-size:13.5px;line-height:1.7;}
+  blockquote{
+    margin:0 0 20px;padding:14px 20px;border-left:3px solid;
+    border-image:linear-gradient(180deg,#667eea,#764ba2) 1;
+    background:rgba(255,255,255,0.04);border-radius:0 12px 12px 0;
+    color:#c9c9de;font-style:italic;
+  }
+  blockquote p{margin:0 0 8px;}
+  blockquote p:last-child{margin:0;}
+  .table-wrap{overflow-x:auto;margin:0 0 20px;border-radius:14px;border:1px solid var(--border);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px;}
+  th{background:rgba(102,126,234,0.16);color:#dfe3ff;text-align:left;padding:11px 14px;font-weight:600;}
+  td{padding:11px 14px;border-top:1px solid rgba(255,255,255,0.06);vertical-align:top;}
+  tbody tr:nth-child(odd){background:rgba(255,255,255,0.03);}
+  tbody tr:nth-child(even){background:rgba(255,255,255,0.015);}
+  td strong{color:#ffd98a;}
+  ul{margin:0 0 18px;padding-left:22px;}
+  ol{margin:0 0 18px;padding-left:24px;}
+  li{margin:8px 0;}
+  .sources{font-size:14px;color:var(--muted);}
+  .sources li{margin:6px 0;}
+  .fetch-date{font-size:12.5px;color:#8a8a9a;margin:-4px 0 14px;}
+  footer{
+    margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);
+    text-align:center;color:#9a9ab8;font-size:14px;letter-spacing:.5px;
+  }
+  @media (max-width:600px){
+    .article-title{font-size:26px;}
+    h2{font-size:19px;}
+    body{padding:0 14px 72px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 class="article-title">Freefall 让语音操控电脑不挑模型，也不抢鼠标</h1>
+  <p class="subtitle"><span>GitHub AI 项目日报</span> · 2026-12-16 · 公众号「fly的AI学习」</p>
+</header>
+<h2>项目速览</h2>
+<div class="card">
+  <h3>项目速览</h3>
+<ul>
+  <li><strong>项目地址</strong>：<a href="https://github.com/walidboulanouar/freefall" target="_blank" rel="noopener">walidboulanouar/freefall</a></li>
+  <li><strong>官网</strong>：<a href="https://freefall.run" target="_blank" rel="noopener">freefall.run</a></li>
+  <li><strong>Star/Fork</strong>：⭐ 8595 · 🍴 1502</li>
+  <li><strong>主要语言</strong>：Python 约 51%、Swift 约 33%、Rust 约 15%</li>
+  <li><strong>开源协议</strong>：MIT</li>
+  <li><strong>形态</strong>：macOS 菜单栏应用 + Python 命令行与 MCP 服务</li>
+</ul>
+</div>
+<p>OpenAI 新出的 Skydive 让 ChatGPT 看着屏幕替你点鼠标，代价是每月至少 100 美元的订阅和每周几小时额度。不到一天，一个叫 Freefall 的开源项目把类似体验搬到了任意模型上，一天出头涨到八千多星。它最反直觉的地方在执行时机：模型还在写第二行指令，第一行点击已经落到屏幕上了。这篇讲清它凭什么做得到，以及公开实时接口给它留下的那半秒差距。</p>
+<h2>项目背景：官方每月 100 美元，开源平替一天就到</h2>
+<p>12 月 15 日，一位开发者贴出演示：他开着 OpenAI 刚发布的 Skydive，让这个能看屏幕的助手去驱动两个模型，一边看它怎么跑，一边用抓包工具拦下客户端请求，半小时后交出一个叫 Freefall 的开源平替。所谓电脑操控智能体（computer-use agent），就是让模型看着你的屏幕，替你点击、输入、切换应用。</p>
+<p>这类工具过去慢在一个循环上：截一张图发给模型，等它想出完整计划，执行一步，再截图确认。Skydive 把这改成把整个桌面的画面持续推给模型，语音也随说随传，用户话没讲完，第一步就已经动手。OpenAI 给出的口径是速度比原有电脑操控能力高十倍以上，在 OSWorld 2.1 基准上单个任务从约 11 分钟降到约 2 分钟；代价是只向欧洲经济区、英国和瑞士以外的 Pro 用户与全球 Business Premium 用户开放，Pro 100 档每周只有 5 小时额度，最高档开最快速度时每周约 2.7 小时，且目前只支持 macOS。</p>
+<p>于是平替来得很快。Freefall 用 MIT 协议开源，把模型选择权交回用户，一个 <code>vendor:model</code> 字符串就能换成 OpenAI、Anthropic、Gemini、OpenRouter，或者本机 Ollama、LM Studio 上跑的模型；不想付 API 费，也可以借已登录的 Codex CLI 走现有 ChatGPT 套餐。量子位那篇报道里提到，它能用 Ollama 在本地接 DeepSeek 这类免费模型，这是国内读者最容易上手的一条路。项目建仓一天出头，六百多个公开 issue 一起涌进来。</p>
+<h2>核心功能</h2>
+<h3>1. 一行命令写完就执行，屏幕只发变化的部分</h3>
+<p>Freefall 把模型输出约定成一套逐行的命令文法：<code>click</code>、<code>type</code>、<code>press</code>、<code>drag</code>、<code>scroll</code> 各占一行，解析器见到换行就把这一行送出去，不必等整段回复。代码里那句注释写得很直白，一行命令在它的换行符到达时就执行。所以第一条点击常常发生在模型还在写第二、三行的时候，屏幕上那个小光标跟着飞过去，动作是接着想法往下走的。</p>
+<p>画面供给也配合这个节奏。macOS 上的 Swift 应用用 ScreenCaptureKit 抓屏，只发变化的帧，降尺度并盖上时间戳，Retina 与多显示器都能识别。屏幕流和语音的局部转写一起喂给规划模型，新帧再回流，构成连续闭环。</p>
+<h3>2. 快判断交给小模型，固定动作连模型都不叫</h3>
+<p>一次操作里反复出现四类小问题：这句话是不是对我说的、这一步做完了吗、这个动作有没有风险、计划是否已经过时。它们有固定答案格式，被拨给一个独立的决策后端，可以是 OpenAI Decisions、任意厂商的结构化输出，也可以是完全离线的启发式规则，慢而贵的模型只负责规划。仓库文档里给过一组对照：同一张截图上五个带类型约束的判断，走专用决策接口约 736 毫秒，而走通用 Responses 接口到第一个字要约 2619 毫秒，并注明这是单次运行、不是基准。</p>
+<p>更省的是即时命令。说一句往下滚、下一个标签页、按 cmd+t 或点一下，大脑先匹配一张固定语法表，约一毫秒直接发出对应命令行，不调模型、不要密钥；滑动之后补一句再来一点，会在 15 秒内重复上次的一半幅度。关键在于这些快捷路径仍要过同一道安全门和同一套模式，没有绕开检查的第二条通道。</p>
+<h3>3. 四种模式，默认在后台干活而不动你的指针</h3>
+<p>弹出菜单里可以切四档。Dry-run 只规划、把小光标停在目标位置、什么都不发送，命令行默认就是这一档。Background 是应用默认，通过 macOS 的辅助功能接口在目标应用里按键、聚焦输入框、插入文字，指针始终不动，另一个应用可以照常待在最前面；替换文本前它还会确认 Cmd+A 是否真的选中了整段。Drive 才用真实鼠标键盘，需要单独在设置里允许，你一动鼠标或敲键就立刻接管。Guide 只回答「怎么做」、飞到位置圈画标注，在这个模式下应用会拒绝每一条动作命令。</p>
+<p>安全设计顺着这套模式铺开：只在发送消息、删除、支付和输入凭据这类不可撤销的动作前弹确认；一秒内连按两次 Esc 全停并松开按住的键；密码与安全输入框的值从不读取也不外发；没有远程遥测，计时日志留在本机 <code>runs/</code>。依赖版本在 <code>pyproject.toml</code> 里精确锁死，注释给的理由是这东西要往你的电脑里注入输入，所以依赖集要固定并经过审阅。</p>
+<h3>4. 换模型只是一个字符串，六段时钟留在本机</h3>
+<p>所有厂商适配都是薄的 HTTP 客户端，不装各家 SDK，一个 <code>vendor:model</code> 字符串就切规划模型，OpenRouter、DeepSeek、本地服务与 ChatGPT 套餐共用同一条链路。每次动作会把观察、传输、推理、派发、应用响应、反馈六段耗时写进本地 JSONL，<code>freefall replay</code> 打出表格，<code>freefall bench</code> 量抓屏与厂商延迟。仓库里那份 BENCHMARKS.md 明确说明全部离线运行、没有模型也没有网络，用替身跑 30 次并把原始结果提交在 <code>benchmarks/</code> 下，任何人都能重跑；这是可复现的工程测量，不是真实模型上的成绩单。</p>
+<h2>技术亮点</h2>
+<h3>1. 先流式执行的代价，交给安全门兜住</h3>
+<p>让作用在计划尚未写完时发生，换来了速度，也带来一个真实的成本：系统在一个不完整的计划上动手。Freefall 的应对是把风险检查也做成逐行的，每一行到达就评估，安全不必等整段回复；确认提示带倒计时，破坏性动作暂停等人按一下。Esc 双击、真实输入优先、密码字段隔离、MCP 只绑 <code>127.0.0.1</code> 且要 bearer token，都是给这条快路径配的刹车。</p>
+<h3>2. 找按钮先看控件树，不靠猜像素坐标</h3>
+<p>坐标幻觉是屏幕智能体的老毛病。Live 预览模式里 <code>find</code> 工具先读目标应用的可访问性控件树，找不到才退回一个定位模型；裸坐标只有在 <code>find</code> 返回过的目标附近才被接受。命令文法也支持 <code>press #N</code>、<code>click #N</code> 这种按控件编号动作的写法，执行前会再核对一次元素有没有变。</p>
+<h3>3. 语音与画面可以完全不出这台机器</h3>
+<p><code>--stt whisper-local</code> 把语音转文字交给本机的 Whisper 服务，只连字面回环地址，拒绝重定向与代理、不发密钥，开着它就不允许启用 Live 模式。本地语音模型有 670 MB 的 Parakeet、580 MB 的 Canary 与几档 Whisper 可选，来自 Hugging Face 固定版本并逐一校验 SHA-256，下完转写就离线。隐私模式只捕获选定应用的窗口，其余涂黑；密钥存在登录钥匙串，只作为那一个大脑进程的环境变量，不落文件、不进日志。</p>
+<h2>适用人群</h2>
+<ul>
+  <li>已装 macOS 14 或更新系统、又不想为电脑操控单开一份 Pro 订阅的人：可以借现有 ChatGPT 套餐或本地模型把整条链路跑起来。</li>
+  <li>在做智能体工作流的开发者：<code>freefall mcp</code> 把看屏、起任务、发命令八个工具交给 Claude Code、Codex、Cursor，且同样过安全门。</li>
+  <li>对屏幕外发敏感的人：本地模型加本地语音转写，或隐私模式只共享一个应用的窗口。</li>
+  <li>手部操作不便、更适合说话指挥桌面的用户：按住快捷键说话，松开就执行。</li>
+  <li>不适合：Windows 或 Linux 主力机、期待开箱即用稳定版，以及不愿授予录屏与辅助功能权限的人。</li>
+</ul>
+<h2>快速上手</h2>
+<p>主路径是 macOS 14 或更新版本，装 Xcode 命令行工具即可，不需要完整 Xcode，Python 3.11+ 或 uv 二选一。一行安装器会先校验发布的 SHA-256 再装、不用 sudo：</p>
+<pre><code>curl -fsSL https://walidboulanouar.github.io/freefall/install.sh | sh</code></pre>
+<p>源码路径同样简单：</p>
+<pre><code>git clone https://github.com/walidboulanouar/freefall &amp;&amp; cd freefall
+make app
+open app/build/Freefall.app</code></pre>
+<p>引导流程会依次要录屏、辅助功能、麦克风三项权限，让你挑模型并把密钥存进钥匙串，先在真实屏幕上跑一次不点击的 Dry-run。没密钥就选 Demo，脚本化模型离线可用；命令行等价写法是 <code>freefall run --provider fake:demo --decider local --text hi</code>。确认没问题再进 <code>--live</code>，或按住 ⌃Space 说话，<code>freefall doctor</code> 会用大白话指出缺什么、该去哪个设置页开。</p>
+<p>常见坑有三个。第一次打开 DMG 会被 macOS 拦下，因为还没用 Apple Developer ID 签名，要去隐私与安全性里点一次「仍要打开」，一行安装器会替你跳过这步。经常重新构建的人要用 <code>make app-stable</code>，否则每次 ad-hoc 签名变化会让已授予的权限悄悄失效。另外 Windows 的 MSI 和 Linux 的 AppImage 在 v0.2.0 里只是预览，前者尚未签名，两者都还缺真机测试；把这两端的预期放低一些更稳妥。</p>
+<h2>对比分析</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>维度</th><th>Freefall</th><th>OpenAI Skydive</th><th>让模型自己写测试再执行</th></tr></thead>
+<tbody>
+<tr><td>开源与模型</td><td>MIT，任意厂商或本地模型</td><td>闭源，仅 OpenAI</td><td>取决于所用框架</td></tr>
+<tr><td>执行节奏</td><td>逐行流式，首行先动手</td><td>实时视频流，话未说完即开始</td><td>等整段计划生成再跑</td></tr>
+<tr><td>指针占用</td><td>默认后台走辅助功能，不动指针</td><td>可用屏幕叠加层引导</td><td>通常接管真实键鼠</td></tr>
+<tr><td>上手成本</td><td>一行安装 + 三项权限</td><td>Pro 订阅，macOS 客户端</td><td>几乎为零</td></tr>
+<tr><td>可核查性</td><td>六段时钟与离线可复跑基准</td><td>官方基准与额度表</td><td>一次性测试输出</td></tr>
+<tr><td>局限/风险</td><td>预览功能未测、平台以 macOS 为主</td><td>每月 100 美元起、每周 5 小时</td><td>自判盲点，无独立证据</td></tr>
+</tbody></table></div>
+<p>它把电脑操控从闭源订阅拆成可换模型、可查耗时的本地基础设施。真要挑边界，最该看的是实时多模态这一层：客户端拆得快，云端那套低延迟视频流目前还翻不过去。</p>
+<h3>局限与边界</h3>
+<p>先看版本状态。README 开头已写明 Windows MSI 与 Linux AppImage 处于预览，部分第三方报道仍按「仅 macOS 14+」的早期版本描述，读时以仓库当前文档为准。Live 模式自己也标着预览，用真实模型的结果还在测，OpenAI Realtime 后端尚未对着线上接口跑过；把某个没测过的后端当成可用能力，是最容易踩的坑。</p>
+<p>再看性能差距。量子位那篇报道里，前 Cloudflare 工程师搭的盲测台只测了 Skydive 的 Fast 档：一秒内闪过五个数字，官方靠连续推流有效感知 3–5 帧每秒能稳记住四个，而公开实时接口把视频流锁在每秒一帧；灰点变绿到鼠标首击官方约 502 毫秒，开源版本地最快的小模型约 1.14 秒、云端实时接口 1.16 到 1.31 秒。同批对照里，一小时的屏幕共享账单约 3.08 美元，连续变色测试中模型还把红屏认成黄色。这组数字适合看量级，不适合当严格排名，两次测试的机型与场景并不对齐。</p>
+<p>还有几处需要如实说。仓库里那句「第一开源平替」是营销话术，没有基准支撑；BENCHMARKS.md 跑的是替身模型与模拟应用，六段时钟出自离线工程测量；第三方独立复现结果目前没有见到。社区也很新：六百多个 issue 里 Windows 与 Linux 支持被顶到最前，关注者只有十几位，Hacker News 上发布帖八分、零评论。默认把整个屏幕推给你选的模型厂商，本地模型与隐私模式是官方给的两条收敛路径，选之前值得先读一遍「哪些数据离开这台电脑」那一节。</p>
+<h2>写在最后</h2>
+<p>Freefall 真正动的地方，是把电脑操控从一个绑死厂商与订阅的客户端，拆成了可换模型、可查耗时、可接给别的智能体的本地组件；逐行流式执行与快慢模型分工，是它敢在话没说完时动手的技术根据。它没有补上云端实时视频流那半秒的代差，只是把客户端这一层拉到了人人可改的位置。</p>
+<p>想试的话，先按一行安装器走完权限与引导，用 Demo 或本地模型在 Dry-run 里看它把小光标停在哪，再决定要不要开后台模式；别一上来就给 Drive 和真实屏幕共享，也别把预览中的 Live 与 Windows 版算进可用能力。</p>
+<h2>参考来源</h2>
+<p class="fetch-date">数据抓取：2026-12-16</p>
+<ul class="sources">
+  <li>量子位（经 36氪） — <a href="https://36kr.com/p/4114212328785665" target="_blank" rel="noopener">链接</a> — 逆向过程、官方与开源版的性能差距和盲测数据</li>
+  <li>Starlog — <a href="https://starlog.is/articles/ai-agents/walidboulanouar-freefall" target="_blank" rel="noopener">链接</a> — 双进程架构、流式执行与四种模式的独立拆解</li>
+  <li>Flavio Copes — <a href="https://flaviocopes.com/freefall" target="_blank" rel="noopener">链接</a> — 在 macOS 虚拟机里构建、跑 93 个测试并记录权限与 Demo 路径</li>
+  <li>OpenAI — <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">链接</a> — 官方 Skydive 的速度、额度与地区口径</li>
+</ul>
+<footer>👤 fly的AI学习 | 每日更新 AI 大模型最新动态</footer>
+</div>
+</body>
+</html>

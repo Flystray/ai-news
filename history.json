@@ -94,7 +94,8 @@
     "opensetlabs/openset-llm",
     "wrong-nebula/sculta",
     "HKUDS/Game-Anything",
-    "DeadInternetStudios/100x-engineer-skill"
+    "DeadInternetStudios/100x-engineer-skill",
+    "walidboulanouar/freefall"
   ],
   "meta": [
     {
@@ -348,6 +349,13 @@
       "org": "DeadInternetStudios",
       "topic": "agent-code-verification",
       "title": "100x-engineer-skill：代码一改结论作废"
+    },
+    {
+      "repo": "walidboulanouar/freefall",
+      "date": "2026-12-16",
+      "org": "walidboulanouar",
+      "topic": "desktop-computer-use",
+      "title": "Freefall 让语音操控电脑不挑模型，也不抢鼠标"
     }
   ]
 }
