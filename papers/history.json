@@ -135,6 +135,31 @@
       "slug": "lprdiff",
       "file": "digests/2026-12-14-lprdiff.md",
       "html": "reports/2026-12-14-lprdiff.html",
+      "pushed": true,
+      "url": "https://flystray.github.io/ai-news/papers/2026-12-14-lprdiff.html"
+    },
+    {
+      "date": "2026-12-17",
+      "arxiv_id": "2602.09744",
+      "title": "DiffuReason: Bridging Latent Reasoning and Generative Refinement for Sequential Recommendation",
+      "short": "DiffuReason",
+      "venue": "arXiv (cs.IR preprint, no venue listed)",
+      "score": 85,
+      "family": "diffusion-latent-reasoning-refinement",
+      "authors": [
+        "Jiang",
+        "Wu",
+        "Li",
+        "Xiong",
+        "Su",
+        "Huo",
+        "Lu",
+        "Zhang",
+        "Yu"
+      ],
+      "slug": "diffureason",
+      "file": "digests/2026-12-17-diffureason.md",
+      "html": "reports/2026-12-17-diffureason.html",
       "pushed": false
     }
   ]
