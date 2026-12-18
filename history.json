@@ -96,7 +96,8 @@
     "HKUDS/Game-Anything",
     "DeadInternetStudios/100x-engineer-skill",
     "walidboulanouar/freefall",
-    "doorlessai/explainer-video"
+    "doorlessai/explainer-video",
+    "erkamyaman/unslop-anything"
   ],
   "meta": [
     {
@@ -364,6 +365,13 @@
       "org": "doorlessai",
       "topic": "code-driven-video",
       "title": "改字不用重抽，explainer-video 用代码出片"
+    },
+    {
+      "repo": "erkamyaman/unslop-anything",
+      "date": "2026-12-18",
+      "org": "erkamyaman",
+      "topic": "ui-slop-detection",
+      "title": "unslop-anything：先查控件，再管渐变"
     }
   ]
 }
