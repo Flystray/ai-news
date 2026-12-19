@@ -97,7 +97,8 @@
     "DeadInternetStudios/100x-engineer-skill",
     "walidboulanouar/freefall",
     "doorlessai/explainer-video",
-    "erkamyaman/unslop-anything"
+    "erkamyaman/unslop-anything",
+    "future-agi/omega"
   ],
   "meta": [
     {
@@ -372,6 +373,13 @@
       "org": "erkamyaman",
       "topic": "ui-slop-detection",
       "title": "unslop-anything：先查控件，再管渐变"
+    },
+    {
+      "repo": "future-agi/omega",
+      "date": "2026-12-19",
+      "org": "future-agi",
+      "topic": "durable-agent-runtime",
+      "title": "跑到一半崩了怎么办，Omega 用日志接着跑"
     }
   ]
 }
