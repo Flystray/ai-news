@@ -98,7 +98,8 @@
     "walidboulanouar/freefall",
     "doorlessai/explainer-video",
     "erkamyaman/unslop-anything",
-    "future-agi/omega"
+    "future-agi/omega",
+    "Bndrwe/bob"
   ],
   "meta": [
     {
@@ -380,6 +381,13 @@
       "org": "future-agi",
       "topic": "durable-agent-runtime",
       "title": "跑到一半崩了怎么办，Omega 用日志接着跑"
+    },
+    {
+      "repo": "Bndrwe/bob",
+      "date": "2026-12-20",
+      "org": "Bndrwe",
+      "topic": "verified-geometry-kernel",
+      "title": "不看渲染图，Bob 也能告诉 agent 模型哪有洞"
     }
   ]
 }

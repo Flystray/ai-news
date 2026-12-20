@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>不看渲染图，Bob 也能告诉 agent 模型哪有洞</title>
+<style>
+  :root{
+    --grad-a:#667eea; --grad-b:#764ba2;
+    --text:#e0e0e0; --muted:#a8a8b8; --dim:#8a8a9a;
+    --card:rgba(255,255,255,0.03); --border:rgba(255,255,255,0.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(135deg,#0f0f1a,#1a1a2e,#16213e);
+    background-attachment:fixed;
+    color:#e0e0e0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.8;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    padding:0 16px 96px;
+  }
+  .wrap{max-width:820px;margin:0 auto;}
+  header{padding:56px 0 8px;}
+  .article-title{
+    font-size:34px;line-height:1.35;font-weight:800;letter-spacing:.5px;margin:0 0 18px;
+    background:linear-gradient(120deg,#667eea,#764ba2 70%,#9f7aea);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:#8b9cf0;
+  }
+  .subtitle{
+    font-size:14px;color:#a8a8b8;letter-spacing:.6px;margin:0 0 32px;padding-bottom:22px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .subtitle span{color:#667eea;}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;
+    padding:24px 26px;margin:0 0 34px;
+  }
+  .card h3{margin:0 0 14px;font-size:15px;letter-spacing:1.5px;color:#b9b9ff;}
+  .card ul{margin:0;padding-left:20px;}
+  .card li{margin:7px 0;}
+  h2{
+    font-size:21px;color:#ffffff;margin:46px 0 20px;padding-left:14px;
+    border-left:4px solid;border-image:linear-gradient(180deg,#667eea,#764ba2) 1;line-height:1.5;
+  }
+  h3{font-size:17px;color:#b8bcf5;margin:28px 0 12px;font-weight:600;}
+  p{margin:0 0 18px;}
+  a{color:#8b93f8;text-decoration:none;border-bottom:1px dotted rgba(139,147,248,0.5);}
+  a:hover{color:#aeb6ff;border-bottom-color:#aeb6ff;}
+  strong{color:#f0f0f5;}
+  code{
+    background:rgba(102,126,234,0.12);border:1px solid rgba(102,126,234,0.25);
+    border-radius:6px;padding:1px 7px;font-size:14px;
+    font-family:Consolas,Menlo,monospace;color:#c3c9ff;
+  }
+  pre{
+    background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:14px;
+    padding:18px 20px;overflow-x:auto;margin:0 0 20px;
+  }
+  pre code{background:none;border:none;padding:0;color:#d6daff;font-size:13.5px;line-height:1.7;}
+  blockquote{
+    margin:0 0 20px;padding:14px 20px;border-left:3px solid;
+    border-image:linear-gradient(180deg,#667eea,#764ba2) 1;
+    background:rgba(255,255,255,0.04);border-radius:0 12px 12px 0;
+    color:#c9c9de;font-style:italic;
+  }
+  blockquote p{margin:0 0 8px;}
+  blockquote p:last-child{margin:0;}
+  .table-wrap{overflow-x:auto;margin:0 0 20px;border-radius:14px;border:1px solid var(--border);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px;}
+  th{background:rgba(102,126,234,0.16);color:#dfe3ff;text-align:left;padding:11px 14px;font-weight:600;}
+  td{padding:11px 14px;border-top:1px solid rgba(255,255,255,0.06);vertical-align:top;}
+  tbody tr:nth-child(odd){background:rgba(255,255,255,0.03);}
+  tbody tr:nth-child(even){background:rgba(255,255,255,0.015);}
+  td strong{color:#ffd98a;}
+  ul{margin:0 0 18px;padding-left:22px;}
+  ol{margin:0 0 18px;padding-left:24px;}
+  li{margin:8px 0;}
+  .sources{font-size:14px;color:var(--muted);}
+  .sources li{margin:6px 0;}
+  .fetch-date{font-size:12.5px;color:#8a8a9a;margin:-4px 0 14px;}
+  footer{
+    margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);
+    text-align:center;color:#9a9ab8;font-size:14px;letter-spacing:.5px;
+  }
+  @media (max-width:600px){
+    .article-title{font-size:26px;}
+    h2{font-size:19px;}
+    body{padding:0 14px 72px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 class="article-title">不看渲染图，Bob 也能告诉 agent 模型哪有洞</h1>
+  <p class="subtitle"><span>GitHub AI 项目日报</span> · 2026-12-20 · 公众号「fly的AI学习」</p>
+</header>
+<h2>项目速览</h2>
+<div class="card">
+  <h3>项目速览</h3>
+<ul>
+  <li><strong>项目地址</strong>：<a href="https://github.com/Bndrwe/bob" target="_blank" rel="noopener">Bndrwe/bob</a></li>
+  <li><strong>Star/Fork</strong>：⭐ 1586 · 🍴 144</li>
+  <li><strong>主要语言</strong>：Rattle（引擎本体）；GitHub 按字节统计以 Python 为主（约 62%，工具与基准脚本）</li>
+  <li><strong>开源协议</strong>：MIT</li>
+  <li><strong>形态</strong>：单文件静态二进制 / CLI / MCP server</li>
+  <li><strong>文档</strong>：仓库自带 <code>bob spec</code> 语言参考与 MCP 说明</li>
+</ul>
+</div>
+<p>一个 1.11 MB 的可执行文件，装下了几何建模、灯光和 CPU 路径追踪渲染，还能当 MCP 服务挂进 Claude Code。Bob 两天涨到一千五百多星，一天里发了十个版本。反直觉的地方在于它并不打算给人点鼠标用：agent 写几行脚本，Bob 回一份逐零件的检查报告，agent 照着改到干净再出图。</p>
+<h2>项目背景：让模型画个能打印的杯子，杯把却没粘上</h2>
+<p>让 AI 画一个能 3D 打印的杯子，它给你一段看起来很像样的脚本，切片软件一读才发现杯把和杯身之间差了一点点，压根没连上。人扫一眼渲染图就能看出来的毛病，模型自己很难发现。它判断几何对不对的常规办法是先渲染成图再看，可一张 1280 乘 720 的图在 CPU 上要等几秒到几分钟；更麻烦的是图上看不出漏口，网格可能压根不是封闭实体。所谓 watertight（水密），就是每条边正好被两个面共用、没有敞开的边界，切片软件遇到不水密的模型会报错，或者直接打出一件废件。</p>
+<p>于是给 agent 用的 3D 工具一直卡在两头。Blender 什么都能做，但启动一次约 413 毫秒，脚本得写几百个 token 的 bpy 代码，导出又是一段 Python 写的 glTF 流程；Sculta 把脚本化建模做得很轻快，却不管灯光和渲染。两条路都默认由人来判断结果，agent 只能一轮轮地把图或网格状态读回来猜。</p>
+<p>Bob 换了个判卷方式。它把每个零件的检查结果写成紧凑的结构化文本，不渲染也能读：是否封闭、几块碎片、几个贯穿孔、体积和包围盒，以及两块零件几乎挨着却没接上的警告。agent 读到警告就改脚本再跑，直到报告干净，最后才让引擎出图。引擎本体用 Anthropic 的 Rattle 写成，这是一门带证明能力的系统语言，编译产物是单个 x86-64 Linux 静态二进制、没有外部依赖，1MB 量级的体积和不到一毫秒的冷启动由此而来。Bob 在 12 月 18 日建仓，两天涨到一千五百多星，一天里连发十个版本，从 v0.1.1 到 v0.1.10。</p>
+<h2>核心功能</h2>
+<h3>1. 一屏装得下的语言，和一份逐零件的检查报告</h3>
+<p>先把 <code>bob spec</code> 交给 agent，整套语法约 1300 token，一屏能读完；需要时再单独取 materials、scene、anim、cli 等分主题。脚本是 <code>.pipe</code> 文本，用管道把形状和操作串起来，比如 <code>box(4.0, 2.0, 0.4) | bevel(vertical, 0.3, segs=6) | cut(cyl(0.5, 0.6, segs=64))</code>，末尾配 <code>light</code>、<code>camera</code>、<code>render</code>。跑 <code>bob eval --json</code> 后，每个零件回一行字段：<code>V</code> 顶点数、<code>F</code> 面数、<code>WT</code> 是否水密、<code>NM</code> 非流形边数、<code>B</code> 边界边数、<code>g</code> 贯穿孔数，加体积与包围盒。</p>
+<p>这份报告真正省事的地方是它带警告。仓库给的例子里，杯身和把手差 0.0055 没接上，报告直接写出 <code>parts "mug" and "handle" almost touch</code> 并建议用 <code>add()</code> 连起来或挪开一个；agent 照做后再跑，两块合成一块，<code>g=1</code> 表示把手形成了一个贯穿孔。图上不容易察觉的接触错误，在这里变成一个可以断言的字段。0.1.7 起 agent 学语言加检查工作少读约 43% 的 token。</p>
+<h3>2. 错误给到行列，检查阶段不必等渲染</h3>
+<p>语法错和几何错会给出行号、列号和具体改法，<code>--preview</code> 只做检查不做完整渲染。真要看一眼构图时，<code>bob eval --preview --render s.png s.pipe</code> 输出 400 像素、8 采样的图，不到一秒；正式出图再跑 <code>bob eval --render s.png --out s.glb s.pipe</code>。这个分工把「改对」和「出片」拆开，改对的循环里没有渲染等待。</p>
+<h3>3. 从脚本到各种产物走同一条路</h3>
+<p>建模、材质、光照、相机、动画都在同一份脚本里。导出 GLB 时连 PBR 材质、灯光和相机一起写进去，Blender、three.js、Unity、Unreal、Godot 都能直接读；STL 给 3D 打印，OBJ 作通用交换，图片是 PNG，动画是 GIF 或 Y4M 视频。<code>render(frames=48, fps=24)</code> 会让脚本按帧重跑，用 <code>t</code> 和 <code>frame</code> 驱动旋转。默认 <code>--out</code> 只保存脚本最后一个零件，加 <code>--scene</code> 保存全部；配套 Blender 插件把程序化着色器重建成可编辑的节点材质，方便人接手精修。</p>
+<h3>4. 四个工具挂进 MCP</h3>
+<p><code>bob-mcp.py</code> 是单文件 Python 3.8+ 脚本、无第三方依赖，走 stdio 说 MCP，把同一套流程包成 <code>spec</code>、<code>eval</code>、<code>render</code>、<code>inspect</code> 四个工具。<code>eval</code> 走 stdin 送脚本，不必落盘；语法错或渲染过大作为工具错误返回给 agent 自己修；<code>render</code> 回传 PNG 时缩到约 512 像素宽以省 token，磁盘上仍保留全尺寸，<code>inspect</code> 用来检查已有的 STL 或 OBJ。接 Claude Code 是一行 <code>claude mcp add -s user bob -- python3 ~/.local/bin/bob-mcp.py</code>，Claude Desktop 与 Cursor 用同一段 mcpServers 配置。<code>eval</code> 与 <code>inspect</code> 超时 120 秒，<code>render</code> 900 秒，运行期间每 5 秒发一次进度通知，避免长渲染被客户端判成超时。</p>
+<h2>技术亮点</h2>
+<h3>1. 用带证明的语言写几何内核，代价是只出一个平台</h3>
+<p>Rattle 允许给函数写契约并由编译器证明。仓库里 <code>bazel build //:bob_proved</code> 会证明每个算子、下标、类型转换和浮点操作安全；<code>kernel/</code> 下的 <code>is_closed</code> 契约也被证明：给出肯定结果意味着每个角点都指向合法顶点、没有重复的有向边、每条边都有一条反向边配对了。报告里那句 <code>WT=ok</code> 背后就是这个被证明过的判定，而不是一次抽样估算。代价同样清楚：只有 <code>kernel/</code> 写了证明，<code>src/</code> 其余部分还没有；Rattle 编译器也只出 64 位 Linux 目标，别的平台得靠容器或虚拟机绕。</p>
+<h3>2. 基准把不利结果也记了下来</h3>
+<p>仓库给的可复跑基准是 32 个小零件、共享四核 Xeon、每件跑五次取中位数，再对 31 件取几何平均；国际象棋兵被剔除，因为 Blender 那份脚本不做布尔运算，不是同一个活。整轮含启动、建模和导出 GLB，Bob 约 3.20 毫秒，Sculta 约 6.22 毫秒，Blender 约 614 毫秒；只看纯建模步，差距从约 192 倍缩到约 26 倍，原因是 Blender 的 glTF 导出器由 Python 写成，在这些小模型上占了大半时间。32 件在三家手里都是封闭实体，但不利结果也逐项列出：棋兵的建模步 Bob 反而比 Blender 慢，一个细分体素的体积差了 17.88%，另一个杯子的零件块数是 2 对 1。</p>
+<p>这组数字适合看量级，不适合当严格排名。它全部来自作者单机自测，测试零件也是 Bob 自己选的小件，放大了冷启动与导出开销；第三方独立复现结果目前没有见到。另有一次外部测试：用 0.1.5 版跑 2919 个 Sculta 模型，在成功建模的那些里有 69% 比 Sculta 省 CPU，但少数极慢的样本把总耗时拉到约三倍，查下来是带孔轮廓上的慢速倒角，已在 0.1.6 修掉。</p>
+<h3>3. 兼容旧脚本，也把版本演进摆明了</h3>
+<p>语言沿用 Sculta-Pipe，只用到 Bob 已有算子的旧脚本能原样跑；719 个兼容用例里 652 个结果一致，缺的算子会直接报错而不是悄悄跳过。颜色按线性值读，Sculta 按 sRGB，所以旧脚本的颜色会偏淡。版本演进值得留意：不少报道引用的 220 倍、497 倍和 1.03 MB 是 0.1.5 或更早的口径，当前说明与基准是 0.1.7 的 192 倍、407 倍和 1.11 MB，发布版已到 0.1.10，一天十个版本还在继续。看数字时得认准是哪一版。</p>
+<h2>适用人群</h2>
+<ul>
+  <li>让 agent 批量生成 3D 打印零件的开发者，省掉每轮渲染等图、再肉眼查漏口的循环。</li>
+  <li>给 coding agent 接几何能力的工具作者，可直接用现成的四个 MCP 工具与 <code>bob spec</code> 语言参考，不必自己包一层。</li>
+  <li>做程序化 CAD 或教学演示的人，用几十个 token 的脚本换 GLB、STL 和带材质灯光的场景。</li>
+  <li>在 CI 或云 agent 里跑几何校验的团队，单文件、无依赖、毫秒级建模，适合塞进流水线当检查步骤。</li>
+</ul>
+<h2>快速上手</h2>
+<p>原生只支持 64 位 x86-64 Linux；macOS 走 Docker，Apple Silicon 上用 QEMU（Rosetta 模拟会给出错误倒角，问题 #34 已记录），Windows 走 WSL。一键装会同时放下 <code>bob-mcp.py</code> 和 Claude Code 技能文件：</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/bndrwe/bob/main/tools/install.sh | sh
+bob spec
+bob eval --json --out plate.glb --render plate.png plate.pipe
+claude mcp add -s user bob -- python3 ~/.local/bin/bob-mcp.py</code></pre>
+<p>想核对再执行，可手动下二进制并用 <code>sha256sum -c SHA256SUMS</code> 验签。常见坑有三个：渲染在 CPU 上，一张 1280 乘 720 的图从几秒到几分钟不等；<code>--out</code> 默认只写最后一个零件，要全部得加 <code>--scene</code>；一天十个版本，落地时钉住版本再跑基准脚本自行复测。</p>
+<h2>对比分析</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>维度</th><th>Bob 0.1.7</th><th>Blender 4.0.2</th><th>Sculta 0.4.8</th></tr></thead>
+<tbody>
+<tr><td>体积与冷启动</td><td>&lt;strong&gt;1.08 MB&lt;/strong&gt; / 0.95 ms</td><td>149 MB 加依赖 / 413 ms</td><td>4.06 MB / 1.67 ms</td></tr>
+<tr><td>整轮耗时（31 件几何平均）</td><td>&lt;strong&gt;3.20 ms&lt;/strong&gt;</td><td>614 ms</td><td>6.22 ms</td></tr>
+<tr><td>峰值内存</td><td>&lt;strong&gt;1.90 MB&lt;/strong&gt;</td><td>219 MB</td><td>6.20 MB</td></tr>
+<tr><td>灯光与渲染</td><td>CPU 路径追踪、HDRI、景深</td><td>完整，含 GPU 与降噪</td><td>不管灯光与渲染</td></tr>
+<tr><td>给 agent 的反馈</td><td>逐零件报告加四个 MCP 工具</td><td>需自行写脚本取网格状态</td><td>脚本化建模，无检查报告</td></tr>
+<tr><td>局限/风险</td><td>仅 Linux 原生、CPU 渲染慢、建仓两天、算子未齐</td><td>启动与导出慢、脚本冗长</td><td>无渲染、无灯光</td></tr>
+</tbody></table></div>
+<p>这张表只在「小件、脚本化、反复改」这个前提下成立。要出 GPU 大场景的成品图、要在界面里手工精修，或者需要 NURBS、remesh 这类还没实现的算子，Blender 和 Sculta 仍然更合适；Bob 的定位是 agent 改模型的那一环，不是替代最终出片工具。</p>
+<h2>写在最后</h2>
+<p>Bob 真正改的不是渲染速度，而是把「几何对不对」从一张图变成 agent 能读、能断言、能据此改脚本的文本。1MB 单文件和几百倍的加速是结果，检查报告加证明过的内核判定才是设计本身；对做 agent 工具的人来说，后者的迁移价值更大。</p>
+<p>给读者的具体建议：先装好跑一次 <code>bob spec</code>，把输出丢给你的 agent，再让它写一个带把手的杯子，看它能否只靠 <code>eval</code> 的报告把 near-touch 警告消掉、<code>WT</code> 全绿，最后才让它渲染。全程不用图就能验收，是这个项目最值得亲手验一遍的地方。建仓仅两天、一天十个版本，真要接进流水线，先钉版本、把 Docker 或 WSL 那条路径跑通，再决定要不要依赖它。</p>
+<h2>参考来源</h2>
+<p class="fetch-date">数据抓取：2026-12-20</p>
+<ul class="sources">
+  <li>Fervor AI 独立评测 — <a href="https://fervorai.dev/articles/bob-1mb-3d-engine-for-ai-agents-checks-its-own-work" target="_blank" rel="noopener">链接</a> — 逐条核对基准口径、MCP 上手路径与诚实局限</li>
+  <li>AI Polix 独立报道 — <a href="https://aipolix.com/en-us/news/bob-3d-engine-for-ai-agents-github" target="_blank" rel="noopener">链接</a> — 24 小时星标曲线与早期版本的基准数字</li>
+  <li>Bob 基准文档 — <a href="https://github.com/Bndrwe/bob/blob/main/bench/results/BLENDER.md" target="_blank" rel="noopener">链接</a> — 32 件逐项表、机器与测法、体积与组件数反例</li>
+  <li>Bob MCP 说明 — <a href="https://github.com/Bndrwe/bob/blob/main/tools/mcp/README.md" target="_blank" rel="noopener">链接</a> — 四个工具、超时与进度通知、各客户端接法</li>
+</ul>
+<footer>👤 fly的AI学习 | 每日更新 AI 大模型最新动态</footer>
+</div>
+</body>
+</html>
