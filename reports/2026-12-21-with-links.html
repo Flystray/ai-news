@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>不换网卡，nekodrop 让隔空投送进 Windows</title>
+<style>
+  :root{
+    --grad-a:#667eea; --grad-b:#764ba2;
+    --text:#e0e0e0; --muted:#a8a8b8; --dim:#8a8a9a;
+    --card:rgba(255,255,255,0.03); --border:rgba(255,255,255,0.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(135deg,#0f0f1a,#1a1a2e,#16213e);
+    background-attachment:fixed;
+    color:#e0e0e0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.8;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    padding:0 16px 96px;
+  }
+  .wrap{max-width:820px;margin:0 auto;}
+  header{padding:56px 0 8px;}
+  .article-title{
+    font-size:34px;line-height:1.35;font-weight:800;letter-spacing:.5px;margin:0 0 18px;
+    background:linear-gradient(120deg,#667eea,#764ba2 70%,#9f7aea);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:#8b9cf0;
+  }
+  .subtitle{
+    font-size:14px;color:#a8a8b8;letter-spacing:.6px;margin:0 0 32px;padding-bottom:22px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .subtitle span{color:#667eea;}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;
+    padding:24px 26px;margin:0 0 34px;
+  }
+  .card h3{margin:0 0 14px;font-size:15px;letter-spacing:1.5px;color:#b9b9ff;}
+  .card ul{margin:0;padding-left:20px;}
+  .card li{margin:7px 0;}
+  h2{
+    font-size:21px;color:#ffffff;margin:46px 0 20px;padding-left:14px;
+    border-left:4px solid;border-image:linear-gradient(180deg,#667eea,#764ba2) 1;line-height:1.5;
+  }
+  h3{font-size:17px;color:#b8bcf5;margin:28px 0 12px;font-weight:600;}
+  p{margin:0 0 18px;}
+  a{color:#8b93f8;text-decoration:none;border-bottom:1px dotted rgba(139,147,248,0.5);}
+  a:hover{color:#aeb6ff;border-bottom-color:#aeb6ff;}
+  strong{color:#f0f0f5;}
+  code{
+    background:rgba(102,126,234,0.12);border:1px solid rgba(102,126,234,0.25);
+    border-radius:6px;padding:1px 7px;font-size:14px;
+    font-family:Consolas,Menlo,monospace;color:#c3c9ff;
+  }
+  pre{
+    background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:14px;
+    padding:18px 20px;overflow-x:auto;margin:0 0 20px;
+  }
+  pre code{background:none;border:none;padding:0;color:#d6daff;font-size:13.5px;line-height:1.7;}
+  blockquote{
+    margin:0 0 20px;padding:14px 20px;border-left:3px solid;
+    border-image:linear-gradient(180deg,#667eea,#764ba2) 1;
+    background:rgba(255,255,255,0.04);border-radius:0 12px 12px 0;
+    color:#c9c9de;font-style:italic;
+  }
+  blockquote p{margin:0 0 8px;}
+  blockquote p:last-child{margin:0;}
+  .table-wrap{overflow-x:auto;margin:0 0 20px;border-radius:14px;border:1px solid var(--border);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px;}
+  th{background:rgba(102,126,234,0.16);color:#dfe3ff;text-align:left;padding:11px 14px;font-weight:600;}
+  td{padding:11px 14px;border-top:1px solid rgba(255,255,255,0.06);vertical-align:top;}
+  tbody tr:nth-child(odd){background:rgba(255,255,255,0.03);}
+  tbody tr:nth-child(even){background:rgba(255,255,255,0.015);}
+  td strong{color:#ffd98a;}
+  ul{margin:0 0 18px;padding-left:22px;}
+  ol{margin:0 0 18px;padding-left:24px;}
+  li{margin:8px 0;}
+  .sources{font-size:14px;color:var(--muted);}
+  .sources li{margin:6px 0;}
+  .fetch-date{font-size:12.5px;color:#8a8a9a;margin:-4px 0 14px;}
+  footer{
+    margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);
+    text-align:center;color:#9a9ab8;font-size:14px;letter-spacing:.5px;
+  }
+  @media (max-width:600px){
+    .article-title{font-size:26px;}
+    h2{font-size:19px;}
+    body{padding:0 14px 72px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 class="article-title">不换网卡，nekodrop 让隔空投送进 Windows</h1>
+  <p class="subtitle"><span>GitHub AI 项目日报</span> · 2026-12-21 · 公众号「fly的AI学习」</p>
+</header>
+<h2>项目速览</h2>
+<div class="card">
+  <h3>项目速览</h3>
+<ul>
+  <li><strong>项目地址</strong>：<a href="https://github.com/zheznanohana/nekodrop" target="_blank" rel="noopener">zheznanohana/nekodrop</a></li>
+  <li><strong>Star/Fork</strong>：⭐ 4463 · 🍴 308</li>
+  <li><strong>主要语言</strong>：Rust（约 58%，按字节；另有 C / C++ 用户态无线电后端）</li>
+  <li><strong>开源协议</strong>：GPL-2.0</li>
+  <li><strong>形态</strong>：Windows 桌面客户端 + 系统服务 + MCP server + agent skill</li>
+  <li><strong>文档</strong>：官网与仓库 docs/wiki 目录</li>
+</ul>
+</div>
+<p>用笔记本自带的那块无线网卡，在 Windows 上原生收发 AirDrop，传文件时 Wi-Fi 还能照常上网。这件事过去要么外接特定 USB 网卡，要么开 Linux 虚拟机，要么干脆再买一台 Mac。nekodrop 把它压进一个 19 MB 的安装包，手机端不用装任何 App。更值得看的是另一半：它把排查连不上的原因、以及给新网卡做适配，都写成了 coding agent 能直接跑的工具和技能。</p>
+<h2>项目背景：iPhone 拍的原图，到 Windows 上只剩九百像素</h2>
+<p>技术媒体未来信号的一篇独立评测里，作者讲过一次很具体的翻车：同事用 iPhone 拍了组产品图甩进工作群，保存到 Windows 笔记本打开，三张图全变成九百多像素宽，EXIF 里的机型信息也没了。想要原图只能让人重发一遍，或者掏数据线连电脑、等系统慢慢扫相册。这个摩擦不在微信本身，而在于 iPhone 和 Windows 之间一直没有一条顺手的直连路。</p>
+<p>隔空投送好用，是因为两台设备不过服务器，在近距离直连把原文件原样递过去，文件夹也能整包发。它跑在苹果自家的 AWDL 协议上，所谓 AWDL，就是让附近的苹果设备借无线网卡直接对话的那套点对点通信方式；Windows 的普通网卡驱动从来没提供这个能力。于是替代方案一路绕远：微信和 QQ 会把照片重新编码，数据线只能一张张选，网盘要上传一趟再下载一趟，几百兆来回十几分钟。</p>
+<p>nekodrop 选了更硬的一条路。它用一个 UMDF 寄存器代理驱动临时接管网卡，再靠五套跑在用户态的 C / C++ 无线电后端，分别对付 Intel、MediaTek、Realtek 三家芯片，在 Windows 上把 AWDL 信标发出来。装完以后，笔记本会像一台苹果设备那样出现在 iPhone 的隔空投送列表里，反过来也一样。整个过程不用关安全启动、不用开测试签名模式、不用装虚拟机，接管期间默认沿用网卡原来的 MAC 地址，路由器上配好的固定 IP 和 MAC 过滤照常生效。</p>
+<p>项目 11 月 17 日建仓，一个多月涨到四千四百多星，发版节奏很密：19 个 release 排到 v3.5.8，中间还把旧的 C# WPF 客户端整个换成了 Rust 加 GPUI 写的原生界面。夜雨聆风的评测把这套实现拆成两层：一层是接管网卡的小型寄存器代理，一层是用户态驱动加 AWDL 协议栈，并发模式则让一块网卡同时承担上网和直连两件事。</p>
+<h2>核心功能</h2>
+<h3>1. 六种互传协议共用一个引擎，AirDrop 之外全靠插件</h3>
+<p>架构分三层：Rust 加 GPUI 写的桌面客户端负责交互，一个 <code>nekodrop-engine.exe</code> 按需拉起各协议的 Rust 引擎，最底下是 C / C++ 写的用户态无线电程序。AirDrop 走 <code>awdl0</code> 虚拟接口，用 Wintun 承载 IPv6，配 mDNS、BLE 唤醒和 8771 端口的 HTTPS；其余五套协议（OPPO 互传、小米互传、Quick Share、华为分享、LocalSend）走局域网数据路径，各占一个进程、默认全关，要去设置里逐个打开。华为分享因为用的是 GPL-3.0 的实现，单独拆成 <code>nekodrop-huaweishare.exe</code>。</p>
+<p>插件不只是一张开关表。官方商店的索引用 ECDSA P-256 签名，第三方模块跑在 Windows 的 AppContainer 沙箱里，权限单独声明。还能把电脑设成本地桥接站，按设备写单向或双向转发规则，把 AirDrop 收到的文件自动转给安卓设备或转进 LocalSend，不过 Quick Share 和华为分享暂时不进中继规则。</p>
+<h3>2. 并发模式：一张网卡拆成两个用途，Wi-Fi 不断</h3>
+<p>Intel 和 MediaTek 的部分型号支持并发模式，网卡一边连着原来的路由器，一边发 AWDL 信标；架构文档里把它写成同一块网卡上的两个 MAC，一个给 AWDL，一个给 Wi-Fi 站点。Realtek 那一档只能按需接管，传文件时独占网卡、中间短暂断网，接管设了 90 秒超时，到点自动把网卡交还 Windows。开了数据面加速之后，并发状态下的 Wi-Fi 下行能到 156 到 200 Mbps。</p>
+<h3>3. 装进系统右键，退得也干净</h3>
+<p>前置条件写得很直白：Windows 10 2004 或 Windows 11 的 64 位系统、一块在兼容表里的网卡、蓝牙打开。装完在资源管理器右键能看到「用 nekodrop 发送」，也能把文件、网页链接或网页图片拖到屏幕边缘的悬浮窗，或者直接 Ctrl+V 发剪贴板里的截图和文字。出问题时从开始菜单点 <code>nekodrop - restore Windows Wi-Fi</code>，网卡立刻交还原厂驱动。v3.3 以后安装包从约 78 MB 缩到 19 MB，因为固件不再为所有厂商打包，第一次安装只拉本机网卡需要的那份并校验 SHA-256。</p>
+<h3>4. AI 助手 · MCP 与适配网卡的 skill</h3>
+<p>v3.5.0 起新装默认开只读 MCP，把静态排障文档变成可观察、可实验、可回滚的闭环。22 个本地原子工具里，<code>diagnose</code> 汇总协议、服务、无线电和传输阶段，<code>wiki_search</code> 查随版本发布的离线文档，<code>history_query</code> 与 <code>log_query</code> 按方向、结果、时间范围翻本机收发和诊断记录；<code>test_begin</code> 与 <code>test_results</code> 让助手组织两台电脑或一台手机做往返测试，再用 <code>compare_runs</code> 比中位数。</p>
+<p>写操作要单独授权，可选 30 分钟、1 小时、本次运行或永久；调优实验用 <code>trial_start</code> 改一个参数，服务在 120 秒后自动恢复，下一轮还得隔 120 秒。缓冲区以 1 KiB 为步长试调，配置能导出成 <code>.nekotune</code> 再核对网卡 ID 和 SHA-256 后导回。客户端配置是一段标准 stdio 声明：</p>
+<pre><code>[mcp_servers.nekodrop]
+command = 'C:\Program Files\nekodrop\nekodrop-mcp.exe'
+args = ["--stdio"]</code></pre>
+<p>另一条线是 <code>.agents/skills/add-wifi-card</code>。它把给一块没列进兼容表的网卡做适配拆成六个阶段，每阶段有退出检查：识别完整硬件 ID、判断复用现有后端还是要移植、按需模式把无线电跑到 ready 并验证双向收发与 Wi-Fi 归还、再攻吞吐、并发模式、最后是休眠扫描停止的生命周期。配套的 <code>wifi-card-adapter</code> agent 能端到端跑完，但技能里写死了边界：除非提出要求并确认那是测试机，否则不装驱动、不启动无线电。</p>
+<h2>技术亮点</h2>
+<h3>1. 用户态代理替代内核驱动，代价是一张分级表</h3>
+<p>不走内核驱动的好处是安装门槛低，代价是只认那些有公开开源驱动和公开协议文档可依的芯片。仓库因此把网卡分成六档：Diamond 要求并发联网加双向稳定、两个方向都测到 20 MB/s 以上；往下是 Platinum、Gold、Silver、Bronze，Bronze 只做到驱动编译或固件与 DMA 验证，还没和苹果设备跑通双向互传；高通、博通和部分 USB 网卡落在 Unsupported。升降档都要实机诊断报告加吞吐测量，出现长期无人维护的回归还可能被降回去。看到支持 Windows 不等于自己这台机器能连，得先去设备管理器抄下硬件 ID 对表。</p>
+<h3>2. 速度来自帧聚合，也来自换掉旧引擎</h3>
+<p>仓库基准里，同一个 846 MB 文件传给同一台 iPhone，v3 的 Rust 引擎跑到 74.6 MB/s，比旧引擎的 57.3 MB/s 快约三成。Intel AX201 上双向约 53 MB/s，Block Ack 确认率 99.85%、零丢包，846 MB 大约 16 秒传完。真正拉开差距的多半是 Block Ack、A-MPDU、A-MSDU 这类帧聚合，而不是换了一套更快的协议；技能里那份吞吐参考专门教人从无线电日志判断链路是空口受限还是供给受限。代价同样明显：逐卡差异极大，MT7921 的发送速率约 0.5 MB/s，某款 USB 网卡实测只有一到三 MB/s。</p>
+<p>这组数字适合看量级，不适合当严格排名。它们全部来自作者与社区在自家网卡上的自测，第三方独立复现结果目前没有见到；不少报道引的 53 MB/s、78 MB 安装包和 v2.9 版本，都是十二月初的早期口径，当前说明已经是 v3.5.x、19 MB 和 74.6 MB/s，看数字得认准是哪一版。</p>
+<h3>3. 把硬件适配做成 agent 能交差的任务</h3>
+<p>新网卡适配是这类项目最重的维护活，nekodrop 的做法是把它固化成带检查点的流程，而不是靠聊天里临场发挥。技能要求改动前后对比 <code>NekoDropService --dump-radio-launches</code>，其他网卡的启动计划必须逐字节不变；<code>CardCatalog.SelfTest()</code> 覆盖匹配、芯片特性与启动计划，离线就能跑，既不需要目标网卡也不需要管理员权限。最后交给网卡主人的是一份改动说明加测试脚本，连远程怎么和持卡者一起测都单独写了参考。对做 agent 工具的人来说，这种每步有退出检查、结果可离线验证的组织方式，比工具数量本身更值得搬走。</p>
+<h2>适用人群</h2>
+<ul>
+  <li>手里是 iPhone 或 iPad、主力电脑是 Windows 笔记本，常要互传原图、大视频和文件夹的人，省掉压图与网盘两趟。</li>
+  <li>网卡落在 Diamond 或 Platinum 档、希望传文件时继续上网的人，并发模式在这两档才稳。</li>
+  <li>同时用苹果和安卓设备、愿意按规则配置本地转发的人，跨生态中继能把一台电脑变成桥。</li>
+  <li>给 coding agent 接硬件诊断能力的工具作者，22 个 MCP 工具和那份适配技能可以直接借鉴结构。</li>
+  <li>手上有未列出网卡、愿意提交实机日志帮社区适配的人，仓库另有硬件补贴计划。</li>
+</ul>
+<h2>快速上手</h2>
+<p>先确认三件事：Windows 版本达标、蓝牙已开、网卡型号在兼容表里。动手前按仓库建议建一个系统还原点并备份重要数据，因为安装会替换或接管无线网卡驱动。下载只认仓库的 Releases 或官网，安装包目前用的是测试证书，SmartScreen 弹窗要点「更多信息 → 仍要运行」。</p>
+<pre><code>设备管理器 → 网络适配器 → 属性 → 详细信息 → 硬件 ID
+运行 nekodrop-&lt;版本&gt;-setup.exe
+托盘紫色小猫 → 打开「允许接收」
+iPhone 隔空投送 → 所有人（10 分钟）
+资源管理器右键「用 nekodrop 发送」或 Win+Shift+D
+异常时：开始菜单 → nekodrop - restore Windows Wi-Fi</code></pre>
+<p>常见坑有四个：搜索结果里的 <code>neko-drop.com</code> 是投放木马的冒牌站，那个 67 MB 的压缩包会诱导关闭 SmartScreen 并索要管理员权限；Issues 区有人反复贴伪装成修复命令的投毒脚本，仓库靠自动化检查删除但仍别照抄；从预览版 2.7.4 起全新安装只带 AirDrop，其余模块要在设置里开；企业统一管理的设备上，未签名程序可能被组策略直接挡住。</p>
+<h2>对比分析</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>维度</th><th>nekodrop</th><th>LocalSend</th><th>微信 / QQ 传文件</th></tr></thead>
+<tbody>
+<tr><td>对端要装 App</td><td>苹果设备免装</td><td>两端都要装</td><td>两端都要装</td></tr>
+<tr><td>路径</td><td>AWDL 直连或局域网</td><td>局域网 mTLS</td><td>过服务器再下载</td></tr>
+<tr><td>原图与元数据</td><td>原文件原样</td><td>原文件</td><td>重编码、元数据被改</td></tr>
+<tr><td>实测吞吐</td><td>&lt;strong&gt;74.6 MB&lt;/strong&gt;/s（自测）</td><td>取决于局域网</td><td>取决于公网与服务器</td></tr>
+<tr><td>系统改动</td><td>接管网卡驱动</td><td>无</td><td>无</td></tr>
+<tr><td>局限/风险</td><td>仅 Windows、六档网卡分级、驱动风险</td><td>两端装软件、进不了苹果原生列表</td><td>压缩、后台与文件夹限制</td></tr>
+</tbody></table></div>
+<p>这张表只在网卡合适、双方近距离、要传原文件这个前提下成立。要跨公网传大文件、台式机没有自带无线网卡、或者设备由企业统一管理不允许跑未签名程序，数据线、局域网共享和现成的大文件工具都更稳妥；nekodrop 的位置是补上 Windows 到苹果设备之间那一段直连，不是替代所有传输方式。</p>
+<h2>写在最后</h2>
+<p>它真正补上的不是又一种传文件的办法，而是把 Windows 与苹果设备之间那条没通的链路，从买硬件、装虚拟机、装 App 收敛成用户态驱动加一个二进制。对多数读者，值不值得装取决于那张分级表；对做 agent 工具的人，更值得看的是它把排障与硬件适配写成了带退出检查、可离线验证、写权限单独授权的任务，工具只是这套组织方式的外壳。</p>
+<p>具体建议：先抄下网卡硬件 ID 对六档表，不在 Diamond 或 Platinum 就别把连不上怪到软件头上；建好还原点、只从仓库 Releases 取安装包，装完双向各发一次再决定要不要开实验性模块。真要把 MCP 接进日常，先用只读的 <code>overview</code> 和 <code>diagnose</code> 跑一轮，观察给出的传输阶段和日志分类是否对得上现象，再考虑授权调优。</p>
+<h2>参考来源</h2>
+<p class="fetch-date">数据抓取：2026-12-21</p>
+<ul class="sources">
+  <li>未来信号独立评测 — <a href="https://www.mxcos.com/archives/nekodrop-windows-native-airdrop.html" target="_blank" rel="noopener">链接</a> — 早期星标快照、53 MB/s 实测口径、网卡门槛与不适用人群</li>
+  <li>夜雨聆风独立评测 — <a href="https://www.yeyulingfeng.com/a/1828016.html" target="_blank" rel="noopener">链接</a> — AWDL 与寄存器代理驱动原理、实机网卡清单、实验性功能边界</li>
+  <li>仓库 AI 助手 MCP 文档 — <a href="https://github.com/zheznanohana/nekodrop/blob/main/docs/wiki/MCP.md" target="_blank" rel="noopener">链接</a> — 22 个本地工具、只读默认与自动回滚的调优闭环</li>
+  <li>仓库网卡分级文档 — <a href="https://github.com/zheznanohana/nekodrop/blob/main/docs/CARDS.md" target="_blank" rel="noopener">链接</a> — 六档分级标准与逐卡适配状态</li>
+</ul>
+<footer>👤 fly的AI学习 | 每日更新 AI 大模型最新动态</footer>
+</div>
+</body>
+</html>

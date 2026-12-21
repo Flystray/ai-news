@@ -99,7 +99,8 @@
     "doorlessai/explainer-video",
     "erkamyaman/unslop-anything",
     "future-agi/omega",
-    "Bndrwe/bob"
+    "Bndrwe/bob",
+    "zheznanohana/nekodrop"
   ],
   "meta": [
     {
@@ -388,6 +389,13 @@
       "org": "Bndrwe",
       "topic": "verified-geometry-kernel",
       "title": "不看渲染图，Bob 也能告诉 agent 模型哪有洞"
+    },
+    {
+      "repo": "zheznanohana/nekodrop",
+      "date": "2026-12-21",
+      "org": "zheznanohana",
+      "topic": "native-airdrop",
+      "title": "不换网卡，nekodrop 让隔空投送进 Windows"
     }
   ]
 }
