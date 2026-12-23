@@ -100,7 +100,8 @@
     "erkamyaman/unslop-anything",
     "future-agi/omega",
     "Bndrwe/bob",
-    "zheznanohana/nekodrop"
+    "zheznanohana/nekodrop",
+    "lymvista/DeskDive"
   ],
   "meta": [
     {
@@ -396,6 +397,13 @@
       "org": "zheznanohana",
       "topic": "native-airdrop",
       "title": "不换网卡，nekodrop 让隔空投送进 Windows"
+    },
+    {
+      "repo": "lymvista/DeskDive",
+      "date": "2026-12-23",
+      "org": "lymvista",
+      "topic": "native-desktop-control",
+      "title": "AI 要删文件，DeskDive 先等你点本地确认"
     }
   ]
 }
