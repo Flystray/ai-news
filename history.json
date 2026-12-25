@@ -101,7 +101,8 @@
     "future-agi/omega",
     "Bndrwe/bob",
     "zheznanohana/nekodrop",
-    "lymvista/DeskDive"
+    "lymvista/DeskDive",
+    "anshpay/simbox"
   ],
   "meta": [
     {
@@ -404,6 +405,13 @@
       "org": "lymvista",
       "topic": "native-desktop-control",
       "title": "AI 要删文件，DeskDive 先等你点本地确认"
+    },
+    {
+      "repo": "anshpay/simbox",
+      "date": "2026-12-25",
+      "org": "anshpay",
+      "topic": "agent-verification-fabric",
+      "title": "Simbox 用快照和故障重放验收 agent 的修复"
     }
   ]
 }
