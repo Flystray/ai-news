@@ -160,7 +160,29 @@
       "slug": "diffureason",
       "file": "digests/2026-12-17-diffureason.md",
       "html": "reports/2026-12-17-diffureason.html",
-      "pushed": false
+      "pushed": true,
+      "url": "https://flystray.github.io/ai-news/papers/2026-12-17-diffureason.html"
+    },
+    {
+      "date": "2026-12-26",
+      "arxiv_id": "2612.01219",
+      "title": "Structure Diffusion Quantization: Learning Stable Coarse-to-Fine Semantic IDs for Generative Recommendation",
+      "short": "SDQ",
+      "venue": "KDD 2027 (CCF A, accepted per arXiv comments)",
+      "score": 86,
+      "family": "graph-diffusion-quantization",
+      "authors": [
+        "Xu",
+        "Liao",
+        "Wei",
+        "Wang",
+        "Zhang"
+      ],
+      "slug": "sdq",
+      "file": "digests/2026-12-26-sdq.md",
+      "html": "reports/2026-12-26-sdq.html",
+      "pushed": true,
+      "url": "https://flystray.github.io/ai-news/papers/2026-12-26-sdq.html"
     }
   ]
 }
