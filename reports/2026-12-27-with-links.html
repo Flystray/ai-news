@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenGame 让 agent 改模板，先验收再出包</title>
+<title>OpenGame 把编码 agent 变成游戏工作室</title>
 <style>
   :root{
     --grad-a:#667eea; --grad-b:#764ba2;
@@ -96,7 +96,7 @@
 <body>
 <div class="wrap">
 <header>
-  <h1 class="article-title">OpenGame 让 agent 改模板，先验收再出包</h1>
+  <h1 class="article-title">OpenGame 把编码 agent 变成游戏工作室</h1>
   <p class="subtitle"><span>GitHub AI 项目日报</span> · 2026-12-27 · 公众号「fly的AI学习」</p>
 </header>
 <h2>项目速览</h2>
@@ -107,45 +107,32 @@
   <li><strong>Star/Fork</strong>：⭐ 7827 · 🍴 1164</li>
   <li><strong>主要语言</strong>：TypeScript（Studio 用 React 19 + Vite 6，游戏运行时走 Node.js）</li>
   <li><strong>开源协议</strong>：Apache-2.0</li>
-  <li><strong>形态</strong>：本地 stdio MCP server + Agent Skill + Game Studio 工作台</li>
+  <li><strong>形态</strong>：本地工具服务 + Agent Skill + Game Studio 工作台</li>
   <li><strong>官网</strong>：<a href="https://open-design.ai/studio/game" target="_blank" rel="noopener">OpenDesign Game Studio</a></li>
   <li><strong>文档</strong>：docs/opengame-setup.md、docs/opengame-architecture.md 与 18 份工程手册</li>
 </ul>
 </div>
-<h2>半分钟赢下一局，然后呢</h2>
-<p>VibeGamer 在 11 月 28 日打开 OpenGame 内置的 Tidebreaker 跑了一局：暴风群岛里开快艇穿八道薄荷绿的门，Space 跳浪尖，躲暗礁。第一局不到半分钟就结束，过了七道门、船体剩 41%、计时器还剩 59 秒，按六个门即通关的规则算赢。这场试玩值得记下来，是因为仓库把它标成 <code>3D · Racing · Three.js</code>，代码却是在一张 2D 画布上叠透视门，海与岛是一张画，船是另一张，门和礁石画在上层。</p>
-<p>落差正好把问题问清楚：一个 11 月 25 日建仓、一个月涨到 7827 星、311 个未结 issue 的仓库，到底交付了什么。是三层东西：给编码 agent 读的操作手册、一个本地 stdio 的 MCP 服务（把工具按统一协议挂给 agent 的通道）、一个跑在本机的 Game Studio 界面。它不训练模型，也不自带引擎。原来用 Claude Code、Codex 还是 DeepSeek Harness，接进来之后写代码的仍然是那个 agent，模型与额度也算你的，仓库列出 22 个受支持的本地 agent。</p>
-<p>模板的结构能看出设计取向。每款游戏是一个能整个塞进上下文的小工程：<code>index.html</code>、确定性的 <code>logic.js</code>、3D 用的内置 Three.js，加上 <code>design/plan.md</code>、<code>design/style.md</code>、<code>design/assets.csv</code>、<code>design/verification.md</code>。玩法骨架与题材、美术、音乐被刻意拆开，Remix 复制一份可编辑草稿，Re-style 只换角色、画风、音轨，不碰物理和胜负规则。理由很直白：空白提示词生成一个像样的游戏对任何模型都难，把验过的工程固定下来、让便宜模型只做换皮，成功率高得多；代价是产出锁在轻量网页游戏这一档。想从零写也可以，仓库给了三条示例提示词，其中一条要求格挡时机、闪避无敌帧、体力管理和两阶段 boss，然后跑三档模拟、无头试玩、截封面、录预告片。</p>
-<h2>验收链是这里最硬的部分</h2>
-<p>真正解决工程痛点的不是模板数量，而是标记 ready 之前那条自动流水线，由 12 个 <code>openmotion_game_*</code> 工具串起来。</p>
-<p><code>openmotion_game_validate</code> 先检查 <code>index.html</code>、允许的素材与 CDN 策略、必须导出的确定性逻辑接口，再跑 50 tick 冒烟测试，每 tick 要求小于 5 毫秒。接着 <code>openmotion_game_simulate</code> 不开浏览器，跑有界三档确定性路线：技术好的 reference 路线要摸到真实通关里程碑，弱化路线要挣扎，挂机的 idle 玩家要干净地输，总上限 2500 tick。<code>openmotion_game_playtest</code> 起隔离的无头 Chrome，1 到 4 个客户端真按键、鼠标与触摸，查 3C（角色、相机、操控）响应、390×844 竖屏布局、素材 URL 加载以及控制台与网络零报错。之后 <code>openmotion_game_capture_cover</code> 从游戏画布直接截 1280×720（竖屏 720×1280）的干净封面，<code>openmotion_game_trailer</code> 录三段各 5 秒的真实游玩画面，合成约 19 秒的片头、精彩片段加「立即游玩」，用 FFmpeg 出 MP4。其余工具负责建草稿、批量写文件（单个游戏最多 100 个文本文件、8 MiB）、改元数据与状态流转，以及发布到本地目录。</p>
-<p>这套设计针对的毛病很具体：agent 常常交回一个打不开、或者根本通不了关的游戏。把「能启动、能赢、挂机会输、竖屏不错位」变成机器可判的条件，比人肉眼看一遍靠谱，模板本身也干净可读，多数只有 9 到 30 KB，起点比空白提示词稳。边界同样要写清楚：三档模拟验的是规则与数值，不是手感；通过验收只说明游戏能跑通与通关，不说明有人愿意玩。YouTube 频道 PEXT 在讲解视频里的说法更不客气，把浏览器里的 Three.js 封装叫 AI 版 Unreal，营销跑得太远。</p>
-<p>工具名还留着历史痕迹：这批工具沿用 <code>openmotion_game_*</code> 命名空间，源码检出默认走统一的 15 工具 OpenDesign Kernel v2（<code>opendesign_*</code>），服务端仍接受旧名，只有老客户端才需要设 <code>OPENDESIGN_MCP_KERNEL=legacy</code>。同一组织先做 Open Design、再做 Open Motion，OpenGame 的初始化提交带着上一作的包名与版本号，这条线索后面还要用。</p>
-<h2>装起来要跨过的几道坎</h2>
-<p>最省事的是云端，浏览器里打开 Game Studio，不用 Node、Playwright 和密钥就能挑模板改。本地跑先装主 Skill：</p>
-<pre><code>npx skills add https://github.com/nexu-io/opengame/tree/skills --skill opengame</code></pre>
-<p>或者把 <code>docs/opengame-setup.md</code> 的地址贴进你的 agent，让它自己完成连接并打开模板库。从源码启动需要 Git、Git LFS、npm 和 Node.js 22.18 以上（CI 固定 26.11.1）：</p>
-<pre><code>git -c filter.lfs.process= -c filter.lfs.smudge= -c filter.lfs.required=false clone --depth 1 --single-branch --branch main https://github.com/nexu-io/opengame.git
-cd opengame
-git lfs install --local --skip-smudge
-npm ci
-npm run build:studio
-npm start</code></pre>
-<p>克隆命令里那串 LFS 参数不是装饰：仓库约 1.85 GB，模板素材在第一次试玩或 Remix 时再按需下载，Tidebreaker 能离线跑。手工配 MCP 时用 Node 带 <code>--experimental-strip-types</code> 跑 <code>mcp.ts</code>，并把数据目录设到仓库之外，否则更新仓库会覆盖游戏草稿与密钥。素材有两条路：配自己的图像、音乐、配音密钥走 Model Gateway，密钥留在本地、不进游戏源码；一个密钥都不给，就用程序化 Canvas/SVG 精灵、Three.js 几何与 Web Audio 合成音效，零 API 成本。需要 Chrome 才能试玩、截封面和录预告片，这是硬前提；托管在云端的游戏受平台运行环境约束，需要自有服务器或长连接的玩法不适用。</p>
-<h2>目录里没有的 100+</h2>
-<p>仓库描述写 100+ 爆款游戏可 remix，发布帖写 29 种 agent，口号是「做出第一款 10 万美元游戏」；对照目录是 25 个可玩模板、22 个本地 agent。VibeGamer 逐项核过，还发现六个标 3D 的模板里五个画在 2D 画布上，只有 Harbor Skirmish 真用 Three.js 与 WebGL；微信小游戏、抖音、TikTok 的引导发布列在 Roadmap (In Progress)，眼下能拿到的产出是本地目录、云端分享链接、自包含 HTML5 工程和 9:16 单文件试玩广告。那句 10 万美元在仓库里找不到任何收入证据。另有三个叫 OpenGame 的东西容易混：CUHK 的论文项目（自带 GameCoder-27B 模型）、opengame.io 的十万美元赛事，和这里说的 nexu-io/opengame，彼此无关。</p>
-<p>争议不止于数字。AIGAMEHOT 的调查把 nexu-io 的 Open Design、Open Motion、OpenGame 视作同一条产品线换品类名：核心团队名单不对外枚举，提交里有 bot 与 cursoragent，2026 年 5 月 Open Design 上 Hacker News 时，star 曲线几乎每天整 1400 星、缺少真实抖动，被质疑刷量；同一份调查还整理了 OpenDesign Go 的付费引导争议、默认开启的遥测，以及中文说明里「深度借鉴」的 DSH Game Studio 作者 FiniYang 在 X 上回的那句「大哥别抄了」。这些是用户指控与媒体梳理，不是判决，但足以让 7827 星只当热度看，不当质量证明。11 月 27 日一份针对微信小游戏量产线的雷达裁决更务实：试用、不迁移，先验证发布路径是真打包脚本还是仅清单指引，并提醒仓库才上线一天、安装重、含付费订阅引流。</p>
-<h2>什么情况值得用</h2>
-<p>判断可以下得很窄：它真正补上的一层，是把「agent 写游戏」从一次性出码，变成有结构约定、能自动验收、能出包的流程。成立条件是手上已有一个顺手的编码 agent、目标落在轻量 Web 小游戏、9:16 试玩广告或几天内验证一个玩法，并且愿意自己承担模型额度与素材授权核对。还有一条容易被忽略：上下文长度是硬约束，工程一旦超过 agent 能完整理解的范围，它就开始猜代码，这时该缩小任务粒度而不是继续加提示词；改之前先提交一次 Git 当保险。</p>
-<p>反过来，目标是长期运营的商业游戏、依赖复杂 3D 场景与物理、必须部署在自有服务器、或需要严格审计素材来源的团队，把它当原型工具就好，当生产线很快碰壁。那 9 个平台与 9 家广告网络看着宽，包体限制、审核规则、账号资质仍要逐条自己核，工具替不了资质与审核沟通。</p>
-<p>想试就先跑最轻的一条：装 Skill、挑一个竖屏模板 Remix，让 agent 换题材后依次跑 validate、simulate、playtest，看报告里那三档模拟是否如预期分出胜负。通过之后再去想导出与上架，别从宣传里的 100+ 和 10 万美元开始。</p>
+<h2>它是干什么的</h2>
+<p>OpenGame 是给编码 agent 用的游戏开发工具包，由 OpenDesign 团队开源，采用 Apache-2.0 协议。它不训练模型，也不是新的游戏引擎，做的是把已经在用的 Claude Code、Codex、DeepSeek、Cursor 这类本地编码 agent 接成一间能出游戏的工作室：你说想要什么游戏，agent 负责写代码、做美术和音乐、调数值，最后交付一个能在浏览器里玩的成品，或者一段可以直接投放的竖屏试玩广告。</p>
+<p>仓库里自带 25 个已经能玩的游戏模板，覆盖竞速、射击、平台跳跃、视觉小说，以及竖屏的算术门跑酷、拔插销解谜这类买量玩法。它们不是截图或演示片段，而是带完整源码、美术、操作说明和策划文档的可编辑工程。工具本身免费，代码、美术、3D 引擎与模板全部开放；花钱的地方是自己那个 agent 的订阅或 API，以及可选的云端模型额度。</p>
+<p>整个项目分三层：给 agent 读的操作手册与工程规范、一个把工具挂给 agent 的本地服务、一个跑在电脑上的 Game Studio 界面，用来浏览模板、试玩、管理进度和发布。嫌装环境麻烦，也可以直接在浏览器里打开云端 Studio 挑模板改，不用准备 Node 环境和密钥。仓库说明里列了 22 个受支持的本地 agent，从 Claude Code、Codex 到 DeepSeek、Gemini CLI 都在里面，选顺手的那个就行。</p>
+<h2>新意在哪</h2>
+<p>第一处是它没打算替换你手上的工具。今年「一句话生成游戏」的项目不少，常见做法是给一个新的对话入口、配一个自带模型，生成完把成品托管在自家平台上。OpenGame 反过来：不带模型、不做引擎，只给现有 agent 装一层游戏能力包，agent 还是那个 agent，模型额度与生成质量也由它决定。好处是不用迁移工作流、不被平台锁定；代价是产出质量的上限定在你选的模型上，换个弱一点的 agent，同一套模板也可能改坏。</p>
+<p>第二处是把玩法和内容拆开。让模型从空白提示词写出一个像样的完整游戏很难，常见结果是能打开却不好玩，关卡与胜负规则凑不齐。这里的思路是「游戏即工程」：每个模板都是一份确定性的玩法骨架，配上策划、风格、素材清单和验收说明；一键复刻（Remix）得到可编辑草稿，换风格（Re-style）只换角色、世界、美术和音乐，不碰物理与胜负规则。于是「做个游戏」变成「改一个已经验过的游戏」，便宜一些的模型也能接住换皮与调数值这类任务。想从零写 3D、体素或竖屏游戏同样可以，仓库给的示例提示词里就有一条要求格挡时机、闪避无敌帧和两阶段 boss。这套拆法对需要批量试不同题材、不同画风的场景尤其顺手。</p>
+<p>第三处是把验收和出包接进流程，而不停在「生成完给你一堆代码」。编码 agent 最常翻的车，是交回一个打不开、或者根本通不了关的游戏。OpenGame 在标记游戏就绪前会先跑一条自动流水线：检查工程结构与逻辑，用三档模拟玩家验证「技术好能赢、弱化会挣扎、挂机会输」，再让浏览器自动真按键、真触摸地试玩一遍，核对竖屏布局与报错，接着从游戏画面截取封面、录几段真实游玩片段合成一支约 19 秒的预告片。之后才能发布到本地目录、拿网页分享链接，或导出单文件试玩广告。素材也有兜底：配自己的图像、音乐、配音密钥就调用模型，一个密钥都不给，就用程序化画图与合成音效零成本出活，密钥始终留在本地、不写进游戏源码。</p>
+<h2>怎么开始用</h2>
+<p>最轻的一条路是云端：浏览器打开 Game Studio，选个模板就能试玩、复刻和改风格，不准备任何环境也能动手。本地用则把一句设置指令贴给你的 agent，让它自己连上工具、打开模板库；或者用 Skills CLI 装一个入口 Skill。从源码启动工作室也行，需要 Git LFS 和较新的 Node，仓库比较大、模板素材在第一次试玩时才按需下载，其中一款竞速模板能离线跑。</p>
+<p>接好之后的工作更像对话式开发：挑一个模板，说清楚要换成什么题材、保留哪些机制，agent 去改代码、补素材、调数值，再跑一遍验收，最后截封面、出预告片或导出广告包。想验证一个玩法是否成立，或者要给投放团队批量出不同版本的试玩广告，这条链路省掉的主要是「从点子到能发出去的链接」之间那段杂活。</p>
+<h2>边界与适合谁</h2>
+<p>先把预期摆正：它做的是轻量网页游戏，3D 部分靠 Three.js 与 HTML5，不是 Unity、Unreal 的替代品，复杂 3D 场景与物理、需要长期运营的商业项目、必须部署在自有服务器的玩法，都不在这套工具的射程内。发布环节也一样，眼下能拿到的是本地目录、云端分享链接、自包含网页工程和竖屏试玩广告；TapTap 有官方命令行引导，微信、抖音、QQ 小游戏等渠道的打包与提审仍在路线图，平台资质与审核还得自己走，工具替不了。</p>
+<p>仓库描述写着「100+ 爆款游戏可复刻」和「做出第一款 10 万美元游戏」，但目录里可玩模板是 25 个，收入说法也找不到对应证据；把这两句当宣传口径看即可，别拿它当功能清单。框架本身 Apache-2.0 免费，本地创作栈不收订阅费，费用只在模型调用与可选的云端套餐上；素材来源要留意，模板自带的第三方素材与生成式素材授权边界不同，商用前逐个确认。</p>
+<p>综合下来，适合的是已经习惯用编码 agent、想在一两天内验证玩法、或需要批量产出试玩广告与换风格版本的开发者，它替这些人省下工程组织、验收和出包的重复劳动。若只是想找几个能直接玩的小游戏，那 25 个模板本身就是不错的网页游戏参考实现。想上手，就从云端挑一个竖屏模板复刻、换一次题材，看验收报告能不能如实给出胜负判断，再决定要不要接本地环境。</p>
 <h2>参考来源</h2>
 <p class="fetch-date">数据抓取：2026-12-27</p>
 <ul class="sources">
-  <li>VibeGamer 独立实测 — <a href="https://vibegamer.io/blog/opengame" target="_blank" rel="noopener">链接</a> — 读模板源码并试玩三款，逐项对照宣传口径与目录</li>
-  <li>AIGAMEHOT 调查稿 — <a href="https://aigamehot.com/items/cfblljw1yn53nkd2yscmfwhs1" target="_blank" rel="noopener">链接</a> — 梳理 nexu-io 产品线、star 曲线、付费与借鉴争议</li>
-  <li>52okp 工程评估 — <a href="https://52okp.com/2825.html" target="_blank" rel="noopener">链接</a> — 给出上下文长度约束与适用、不适用的边界</li>
-  <li>自我进化雷达裁决 — <a href="https://gaoqiangq.cn/articles/opengame-radar.html" target="_blank" rel="noopener">链接</a> — 11 月 27 日时点快照与试用不迁移的四条风险</li>
+  <li>仓库说明文档 — <a href="https://github.com/nexu-io/opengame/blob/main/README.md" target="_blank" rel="noopener">链接</a> — 功能定位、模板、验收与发布链路的主要依据</li>
+  <li>VibeGamer 独立实测 — <a href="https://vibegamer.io/blog/opengame" target="_blank" rel="noopener">链接</a> — 试玩内置模板，核对宣传数字与目录的差别</li>
+  <li>52okp 工程评估 — <a href="https://52okp.com/2825.html" target="_blank" rel="noopener">链接</a> — 适用与不适用场景的边界</li>
 </ul>
 <footer>👤 fly的AI学习 | 每日更新 AI 大模型最新动态</footer>
 </div>
