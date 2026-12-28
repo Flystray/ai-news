@@ -103,7 +103,8 @@
     "zheznanohana/nekodrop",
     "lymvista/DeskDive",
     "anshpay/simbox",
-    "nexu-io/opengame"
+    "nexu-io/opengame",
+    "context-dot-dev/blood-browser"
   ],
   "meta": [
     {
@@ -420,6 +421,13 @@
       "org": "nexu-io",
       "topic": "ai-game-generation",
       "title": "OpenGame 把编码 agent 变成游戏工作室"
+    },
+    {
+      "repo": "context-dot-dev/blood-browser",
+      "date": "2026-12-28",
+      "org": "context-dot-dev",
+      "topic": "headless-browser",
+      "title": "blood-browser 把无头浏览器压到 26MB"
     }
   ]
 }

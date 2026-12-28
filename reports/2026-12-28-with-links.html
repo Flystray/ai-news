@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>blood-browser 把无头浏览器压到 26MB</title>
+<style>
+  :root{
+    --grad-a:#667eea; --grad-b:#764ba2;
+    --text:#e0e0e0; --muted:#a8a8b8; --dim:#8a8a9a;
+    --card:rgba(255,255,255,0.03); --border:rgba(255,255,255,0.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(135deg,#0f0f1a,#1a1a2e,#16213e);
+    background-attachment:fixed;
+    color:#e0e0e0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.8;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    padding:0 16px 96px;
+  }
+  .wrap{max-width:820px;margin:0 auto;}
+  header{padding:56px 0 8px;}
+  .article-title{
+    font-size:34px;line-height:1.35;font-weight:800;letter-spacing:.5px;margin:0 0 18px;
+    background:linear-gradient(120deg,#667eea,#764ba2 70%,#9f7aea);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:#8b9cf0;
+  }
+  .subtitle{
+    font-size:14px;color:#a8a8b8;letter-spacing:.6px;margin:0 0 32px;padding-bottom:22px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .subtitle span{color:#667eea;}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;
+    padding:24px 26px;margin:0 0 34px;
+  }
+  .card h3{margin:0 0 14px;font-size:15px;letter-spacing:1.5px;color:#b9b9ff;}
+  .card ul{margin:0;padding-left:20px;}
+  .card li{margin:7px 0;}
+  h2{
+    font-size:21px;color:#ffffff;margin:46px 0 20px;padding-left:14px;
+    border-left:4px solid;border-image:linear-gradient(180deg,#667eea,#764ba2) 1;line-height:1.5;
+  }
+  h3{font-size:17px;color:#b8bcf5;margin:28px 0 12px;font-weight:600;}
+  p{margin:0 0 18px;}
+  a{color:#8b93f8;text-decoration:none;border-bottom:1px dotted rgba(139,147,248,0.5);}
+  a:hover{color:#aeb6ff;border-bottom-color:#aeb6ff;}
+  strong{color:#f0f0f5;}
+  code{
+    background:rgba(102,126,234,0.12);border:1px solid rgba(102,126,234,0.25);
+    border-radius:6px;padding:1px 7px;font-size:14px;
+    font-family:Consolas,Menlo,monospace;color:#c3c9ff;
+  }
+  pre{
+    background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:14px;
+    padding:18px 20px;overflow-x:auto;margin:0 0 20px;
+  }
+  pre code{background:none;border:none;padding:0;color:#d6daff;font-size:13.5px;line-height:1.7;}
+  blockquote{
+    margin:0 0 20px;padding:14px 20px;border-left:3px solid;
+    border-image:linear-gradient(180deg,#667eea,#764ba2) 1;
+    background:rgba(255,255,255,0.04);border-radius:0 12px 12px 0;
+    color:#c9c9de;font-style:italic;
+  }
+  blockquote p{margin:0 0 8px;}
+  blockquote p:last-child{margin:0;}
+  .table-wrap{overflow-x:auto;margin:0 0 20px;border-radius:14px;border:1px solid var(--border);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px;}
+  th{background:rgba(102,126,234,0.16);color:#dfe3ff;text-align:left;padding:11px 14px;font-weight:600;}
+  td{padding:11px 14px;border-top:1px solid rgba(255,255,255,0.06);vertical-align:top;}
+  tbody tr:nth-child(odd){background:rgba(255,255,255,0.03);}
+  tbody tr:nth-child(even){background:rgba(255,255,255,0.015);}
+  td strong{color:#ffd98a;}
+  ul{margin:0 0 18px;padding-left:22px;}
+  ol{margin:0 0 18px;padding-left:24px;}
+  li{margin:8px 0;}
+  .sources{font-size:14px;color:var(--muted);}
+  .sources li{margin:6px 0;}
+  .fetch-date{font-size:12.5px;color:#8a8a9a;margin:-4px 0 14px;}
+  footer{
+    margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);
+    text-align:center;color:#9a9ab8;font-size:14px;letter-spacing:.5px;
+  }
+  @media (max-width:600px){
+    .article-title{font-size:26px;}
+    h2{font-size:19px;}
+    body{padding:0 14px 72px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 class="article-title">blood-browser 把无头浏览器压到 26MB</h1>
+  <p class="subtitle"><span>GitHub AI 项目日报</span> · 2026-12-28 · 公众号「fly的AI学习」</p>
+</header>
+<h2>项目速览</h2>
+<div class="card">
+  <h3>项目速览</h3>
+<ul>
+  <li><strong>项目地址</strong>：<a href="https://github.com/context-dot-dev/blood-browser" target="_blank" rel="noopener">context-dot-dev/blood-browser</a></li>
+  <li><strong>Star/Fork</strong>：⭐ 3531 · 🍴 245</li>
+  <li><strong>主要语言</strong>：Blood（引擎源码），GitHub 语言统计归为 JavaScript</li>
+  <li><strong>开源协议</strong>：MIT</li>
+  <li><strong>形态</strong>：单文件命令行工具 + 本地服务 + 内置 MCP 服务</li>
+  <li><strong>官网</strong>：<a href="https://bloodbrowser.context.dev" target="_blank" rel="noopener">Blood Browser 官网</a></li>
+  <li><strong>文档</strong>：仓库说明与架构、基准、兼容性三份文档</li>
+</ul>
+</div>
+<h2>从一页价格说起</h2>
+<p>发布博客里举了个小例子：一家茶叶店的价格不在 HTML 里，页面先返回一个空货架，再由脚本把商品和价格填进去。想读出伯爵茶多少钱，普通 HTTP 请求拿不到，得把这段脚本真的跑完，还得判断它什么时候算结束。这几年的标准答案是启动一个无头 Chromium，兼容性最好，代价是为了读几行字，容器里要塞进一整套桌面浏览器。blood-browser 走的是反方向：Context.dev 本来是做网页抓取服务的，他们想看看自家爬虫能不能用少得多的资源跑起来，于是把浏览器重做了一个。</p>
+<p>它对外是一个 26 MB 的单文件程序，里面没有一行 Chromium 代码，HTML 解析、样式排版、JavaScript 执行和画图都是自己写的。给它一个网址，可以要页面脚本跑完之后的 HTML、干净的 Markdown、链接清单、按选择器抽出来的结构化数据，也可以是整页截图或 PDF。目标用户很具体：批量抓页面的人、跑浏览器自动化的脚本，以及需要让 AI agent 读网页的那套工具链。</p>
+<p>运行方式按活分三种节奏。单个网址一条命令出结果；成批互不相干的网址交给带工作池的本地服务，某个工作进程崩了或超时由监督者换掉；需要连着点筛选、看新价格、再翻下一页，就保持一条不断开的浏览器连接，让页面状态留着。同一个程序覆盖这三种，不用为批量任务另装一套调度。</p>
+<h2>新在哪</h2>
+<p>第一处是不套现成内核，只保留够用的部分。常规做法是把 Chromium 或它的精简版打进镜像，两百多兆起步，音视频解码、复杂图形合成、历史兼容代码一起带上。这里从零写，是为了只做抓取真正需要的那部分，设计上还有一条「能不算就不算」：脚本用到哪个函数才编译哪个，样式和布局只在脚本读尺寸或要取可见文字时才重算，图片只在输出真的要显示时才解码。如果 agent 只要 Markdown，把像素画出来这一步直接跳过，要截图才补上。好处在小页面上最明显：从启动到出图约 20 毫秒，作为对照的无头 Chromium 是 144 毫秒；抓 933 个轻页面用 3.8 秒、约 29 MB 内存，对手是 14.5 秒、约 1 GB。这些数字出自团队在自有脚本上的测量，公开脚本没改过、可以自行复跑，重站点上的差距要小得多。</p>
+<p>第二处是让现有工具链只改一行，而不是换一套。从零写的浏览器最容易死在迁移成本上，所以接口做成了兼容层：说 Chrome 的调试协议，说 WebDriver，还自带一个给 agent 用的 MCP 服务（模型调用外部工具的一套约定）。已有 Playwright、Puppeteer 脚本把启动那一行改成连本地端口就行，Selenium 把地址指过去，Claude Code、Codex、Cursor 之类通过 MCP 直接调用；也能开一个 HTTP 服务给任意语言用。对 agent 场景，最有价值的不是截图，而是那条直接把网页转成干净 Markdown 的命令，模型需要的本来就是文字。仓库还给了与 Chrome 的对照通过率，浏览器控制类测试大多在 97% 以上，Web 平台测试约七成，JavaScript 语言测试接近全过；这些是各套测试分别算的通过率，不是功能支持分数，搬测试套件前值得先拿自己信得过的一条脚本对比两边结果。</p>
+<p>第三处藏在写法里。它用 Blood 这门很新的系统语言实现，函数要声明自己会用到哪些宿主服务，编译器据此保证跑网页的那部分代码拿不到开文件、开网络连接的权限，网络、Cookie、代理和各种限额统一放在独立的 I/O 线程。DOM 节点、样式盒和 JavaScript 对象都放进扁平数组、用整数索引互相指，坏索引是陷阱而不是内存破坏。再配一页一进程的服务池：某个页面的脚本跑飞或者内存爆掉，只结束那一个工作进程，几毫秒拉起新的，服务本身不受影响。这套安排是为大规模抓取设计的，不是安全沙箱，安全说明也特意提醒别把它当成用户之间的隔离边界。</p>
+<p>轻量无头浏览器不是新方向，Lightpanda 几年前就走过「不套 Chromium、专为 AI 与自动化造浏览器」这条路，仓库的公开抓取基准也直接沿用了它的演示脚本。这里的差别主要在两处：把兼容现有自动化脚本的协议层做全，并且给出按套件分开算的对照通过率，让迁移前有个可查的预期，而不是只报一个速度倍数。</p>
+<h2>怎么开始</h2>
+<p>最轻的路是装了 Node 就直接跑一行命令：<code>npx -y @context-dot-dev/blood-browser html example.com</code>，不用先下载浏览器和驱动。Linux 与苹果芯片的 Mac 有安装脚本和预编译二进制，Windows 原生命令行还是实验性的，建议走 WSL 或 Docker，Intel Mac 也用 Docker。装好之后，命令行直接覆盖常见的抓取与出图任务；要接现有脚本就起一个本地服务，把连接地址换掉；要接 agent 就用 MCP 入口注册。容器镜像也是现成的，注意服务端口只留本机、自己设一个 token。</p>
+<h2>边界与适合谁</h2>
+<p>先把不能做的摆清楚。它不播音视频，很重的 Web 应用可能偏慢，也不伪装身份：拦机器人的站点照样会拦它。Windows 与 Intel Mac 支持不全，调试协议和 WebDriver 只实现了一部分，有些命令会返回成功却没真正生效，发布博客建议先用一条自己信得过的脚本、带着同样的断言分别跑两边。安全上更直接：浏览器本身没做过外部审计，底层 Blood 还处在早期阶段，加密通信的实现也没有审计，别在放着密钥的机器上打开不可信网页；控制端口能被谁连上，谁就能驱动浏览器、读页面和 Cookie。安全说明还写明只有最新版本会拿到修复，打算长期挂着旧版本跑的要留意升级。</p>
+<p>数字也要看条件。933 页那组跑的是公开的轻页面脚本，换到 240 个带脚本的真实网页，每秒抓 8.6 页对 4.7 页，优势收窄到约 1.8 倍，峰值内存 2.1 GB 对 2.7 GB；团队自己承认重站点上差距会缩小，有些场景 Chrome 反而更快。这些全是自家测量，录制用的真实页面不随仓库分发，第三方独立复现目前未见；Show HN 原帖只有十来分两条评论，其中一条在追问加密通信怎么处理，尚无回复。项目建仓三天就发了十几个版本，跟踪时留意手上的资料多半是旧口径。</p>
+<p>综合下来，适合的是资源敏感、目标页面可控的一批活：批量抓公开轻页面、给 agent 供干净文字、把已有自动化脚本搬进更省内存的容器。需要完整浏览器兼容性、强反爬或登录态、复杂 Web 应用，或者机器上有敏感信息，就先别用它替掉 Chrome。想试，从那条 npx 命令开始，拿一个自己熟的页面对比 Markdown 和截图，再决定要不要把脚本迁过来。</p>
+<h2>参考来源</h2>
+<p class="fetch-date">数据抓取：2026-12-28</p>
+<ul class="sources">
+  <li>Context.dev 发布博客 — <a href="https://context.dev/blog/introducing-blood-browser" target="_blank" rel="noopener">链接</a> — 设计动机、茶叶店例子、基准方法与兼容性的诚实提醒</li>
+  <li>律动快讯（新浪科技转载） — <a href="https://c.sina.com.cn/article/8300672153/spuuntdwq9l" target="_blank" rel="noopener">链接</a> — 中文独立快讯，补真实网页回落与安全审计边界</li>
+  <li>The Specialty News 独立评测 — <a href="https://thespecialtynews.com/article/blood-browser-26mb-headless-browser-no-chromium" target="_blank" rel="noopener">链接</a> — 核对基准方法、指出无第三方独立审计与被排除的测试页</li>
+  <li>仓库基准文档 — <a href="https://github.com/context-dot-dev/blood-browser/blob/main/docs/BENCHMARKS.md" target="_blank" rel="noopener">链接</a> — 原始数字、复跑条件与重站点差距收窄的说明</li>
+</ul>
+<footer>👤 fly的AI学习 | 每日更新 AI 大模型最新动态</footer>
+</div>
+</body>
+</html>
