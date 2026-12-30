@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GFlow4AI 让 agent 排队出图和视频</title>
+<style>
+  :root{
+    --grad-a:#667eea; --grad-b:#764ba2;
+    --text:#e0e0e0; --muted:#a8a8b8; --dim:#8a8a9a;
+    --card:rgba(255,255,255,0.03); --border:rgba(255,255,255,0.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(135deg,#0f0f1a,#1a1a2e,#16213e);
+    background-attachment:fixed;
+    color:#e0e0e0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.8;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    padding:0 16px 96px;
+  }
+  .wrap{max-width:820px;margin:0 auto;}
+  header{padding:56px 0 8px;}
+  .article-title{
+    font-size:34px;line-height:1.35;font-weight:800;letter-spacing:.5px;margin:0 0 18px;
+    background:linear-gradient(120deg,#667eea,#764ba2 70%,#9f7aea);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:#8b9cf0;
+  }
+  .subtitle{
+    font-size:14px;color:#a8a8b8;letter-spacing:.6px;margin:0 0 32px;padding-bottom:22px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .subtitle span{color:#667eea;}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:18px;
+    padding:24px 26px;margin:0 0 34px;
+  }
+  .card h3{margin:0 0 14px;font-size:15px;letter-spacing:1.5px;color:#b9b9ff;}
+  .card ul{margin:0;padding-left:20px;}
+  .card li{margin:7px 0;}
+  h2{
+    font-size:21px;color:#ffffff;margin:46px 0 20px;padding-left:14px;
+    border-left:4px solid;border-image:linear-gradient(180deg,#667eea,#764ba2) 1;line-height:1.5;
+  }
+  h3{font-size:17px;color:#b8bcf5;margin:28px 0 12px;font-weight:600;}
+  p{margin:0 0 18px;}
+  a{color:#8b93f8;text-decoration:none;border-bottom:1px dotted rgba(139,147,248,0.5);}
+  a:hover{color:#aeb6ff;border-bottom-color:#aeb6ff;}
+  strong{color:#f0f0f5;}
+  code{
+    background:rgba(102,126,234,0.12);border:1px solid rgba(102,126,234,0.25);
+    border-radius:6px;padding:1px 7px;font-size:14px;
+    font-family:Consolas,Menlo,monospace;color:#c3c9ff;
+  }
+  pre{
+    background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:14px;
+    padding:18px 20px;overflow-x:auto;margin:0 0 20px;
+  }
+  pre code{background:none;border:none;padding:0;color:#d6daff;font-size:13.5px;line-height:1.7;}
+  blockquote{
+    margin:0 0 20px;padding:14px 20px;border-left:3px solid;
+    border-image:linear-gradient(180deg,#667eea,#764ba2) 1;
+    background:rgba(255,255,255,0.04);border-radius:0 12px 12px 0;
+    color:#c9c9de;font-style:italic;
+  }
+  blockquote p{margin:0 0 8px;}
+  blockquote p:last-child{margin:0;}
+  .table-wrap{overflow-x:auto;margin:0 0 20px;border-radius:14px;border:1px solid var(--border);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:640px;}
+  th{background:rgba(102,126,234,0.16);color:#dfe3ff;text-align:left;padding:11px 14px;font-weight:600;}
+  td{padding:11px 14px;border-top:1px solid rgba(255,255,255,0.06);vertical-align:top;}
+  tbody tr:nth-child(odd){background:rgba(255,255,255,0.03);}
+  tbody tr:nth-child(even){background:rgba(255,255,255,0.015);}
+  td strong{color:#ffd98a;}
+  ul{margin:0 0 18px;padding-left:22px;}
+  ol{margin:0 0 18px;padding-left:24px;}
+  li{margin:8px 0;}
+  .sources{font-size:14px;color:var(--muted);}
+  .sources li{margin:6px 0;}
+  .fetch-date{font-size:12.5px;color:#8a8a9a;margin:-4px 0 14px;}
+  footer{
+    margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);
+    text-align:center;color:#9a9ab8;font-size:14px;letter-spacing:.5px;
+  }
+  @media (max-width:600px){
+    .article-title{font-size:26px;}
+    h2{font-size:19px;}
+    body{padding:0 14px 72px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 class="article-title">GFlow4AI 让 agent 排队出图和视频</h1>
+  <p class="subtitle"><span>GitHub AI 项目日报</span> · 2026-12-30 · 公众号「fly的AI学习」</p>
+</header>
+<h2>项目速览</h2>
+<div class="card">
+  <h3>项目速览</h3>
+<ul>
+  <li><strong>项目地址</strong>：<a href="https://github.com/andrew-babo/gflow4ai" target="_blank" rel="noopener">andrew-babo/gflow4ai</a></li>
+  <li><strong>Star/Fork</strong>：⭐ 2071 · 🍴 48</li>
+  <li><strong>主要语言</strong>：TypeScript</li>
+  <li><strong>开源协议</strong>：MIT</li>
+  <li><strong>形态</strong>：Windows 桌面应用 + 本机 MCP / REST 接口</li>
+  <li><strong>官网</strong>：<a href="https://gflow4ai.andrewbabo.com" target="_blank" rel="noopener">GFlow4AI 官网</a></li>
+  <li><strong>文档</strong>：仓库说明、安装与各 agent 接入指南</li>
+</ul>
+</div>
+<h2>从一条提示词说起</h2>
+<p>仓库的接入示例里有一句很具体的话：先看一眼状态，再做一条三秒的雨街纸船视频，等它完成，然后说出文件在哪。讲这话的不是人，是挂在 Claude、Cursor 或别的 agent 上的一段自然语言指令。GFlow4AI 就是让这句话能落地的那个 Windows 程序：它把你已经登录的 Google Flow 账号收拾成一个提示框、一条能跨重启保留的任务队列和一个本机素材库，agent 把需求递进来，程序用那个账号在 Flow 网页里把图或视频真正做出来，成品下载到你自己的磁盘上。</p>
+<p>这里要先说清前提，免得误会成又一个生成模型。GFlow4AI 不生成任何东西，做图做视频的是 Google Flow，用的是你自己账号的额度和限制。它解决的是接口问题：Flow 是给人点网页用的，没给 agent 留调用入口，而不少人手里已经有 Google AI 订阅、有一批想批量产出的短片或配图。于是它把一个已经登录的 Chrome 会话当成可被驱动的生产单元，让 agent 不必先去申请官方 API，也不必把创作流程搬进另一套托管服务。目标用户很明确：已经为 Flow 付过费、想让 agent 按脚本批量出素材的创作者，以及想看看网页会话该怎么交给 agent 管的开发者。</p>
+<h2>新在哪</h2>
+<p>第一处是复用现成会话，再给它套一层工程结构。常见的生成类 agent 要么停在文本，要么去调官方生成接口；这里走的是第三条路：不换内核，只围绕一个已经登录的浏览器会话补齐排队、隔离和落盘。一条需求进来变成队列里的任务，空闲的账号接走；每个账号对应一份独立的浏览器数据目录，还能单独挂代理，代理连不上就不打开浏览器，避免把真实 IP 露出去；做完的文件进本地库，而不是留在厂商的后台。设计动机也直白：消费者网页从来没有为 agent 设计过，复用它是眼下最快能用上已有订阅额度的办法。好处是不用等接口权限、不用改工作流，代价后面会讲。</p>
+<p>做出来的素材也不是终点。已完成的视频可以再延长几秒、按一句提示词改、生成更高分辨率的副本，或者拿本机的一段视频接着编辑；常用的人物形象与音色留在本机，需要时才在各个账号里重建；多个账号同时干活时，还能开一整面实时画面墙，随手点进去手动接管。这一层补的是从一句需求到一批本地素材之间的流程，生成什么仍由 Flow 和账号决定。</p>
+<p>第二处是把「让 agent 花钱」做成了有护栏的流程。给 agent 一个能扣额度的工具，最怕的是失控重试和循环。这里的处理是：Flow 已经接受的任务不会再次提交，程序崩了重启之后只去读状态、把结果取回来；每次创建都带一个幂等标识，用同一个标识重试会返回原来那个任务，不会重复扣额度；发送前先估一次价，再读回 Flow 当下的价格，还有单任务和每日的上限，超了就停，一个额度都不花。技术媒体 ExplainX 的核对把这一层点得很清楚：它对照了仓库说明与 Google 的额度帮助页，认为额度护栏针对的正是给 agent 一个消费工具这件事本身。</p>
+<p>第三处是省资源的编排和一套克制的接入层。作者给的说法是，二十个已登录账号不该等于二十个开着的浏览器：登录检查完就关掉浏览器，空闲一段时间再关，来活才重开；Flow 已经在渲染时，甚至可以让浏览器退出，改由程序去问状态、再下载结果，作者在一台 Windows 机器上测到内存从 913 MiB 降到 64 MiB。接到 agent 那一侧同样收得紧：接口默认关闭，只听本机地址，每个 agent 拿单独的密钥，只看得见自己创建的东西，能设每日额度上限，从网页里发起的调用一律拒绝；云端 agent 连不上本机时，可以开一条按需启停的隧道，结果用一小时的签名链接返回，而且电脑和程序得一直开着。这些安排都围绕一条线：账号归账号，任务归任务，文件归本机。</p>
+<h2>怎么开始</h2>
+<p>最快的路径不需要写命令：装好 Windows 应用，加一个账号配置并在弹出的正常 Chrome 窗口里登录 Google，之后在 Studio 里写提示词、选图片或视频就能出东西。要接 agent，在设置里打开接口、生成一把密钥，把给出的本机地址填进 agent 的 MCP 配置或直接用 REST；MCP 是 agent 调用外部工具的一套约定，仓库按 Claude Code、Cursor、Codex 等分别写了接入指南。对外开放的接口默认是关的，远程访问也默认关，这两处按需再开。</p>
+<h2>边界与适合谁</h2>
+<p>先把不能做的摆清楚。它用的是你 Flow 账号的额度与限制，程序不改限制，也不声称是绕过 Google 政策的办法；仓库说明里直接写明 Google 可能限制使用自动化的账号，遵守条款是账号持有人的事。它驱动的是 Flow 网页，Google 改一次版就可能坏，2026 年 12 月已经坏过一次，随后靠 0.5.13 跟上；登录态会过期，电脑和程序必须一直开着，排期交给 agent 自己安排。AI Matter 的独立报道还补了一个时间点：Google 已宣布从 2027 年 2 月起要求 Workspace 场景的 agent 走官方 MCP 服务或命令行工具，这条驱动网页的路径能走多久并不由项目决定。安装程序目前没有签名，仓库说明让安装前比对下载页给出的 SHA-256；可选的去标记功能只去掉可见的角标，Google 的隐形 AI 标记仍在，怎么标注和使用生成内容还是用户自己的责任。</p>
+<p>额度也值得先算一下。Google 的帮助页写明每个账号每天有 50 点免费额度，订阅档位按月给得更多，非订阅账号在高峰时段可能排不上视频；前面提到的额度护栏之所以要紧，是因为 8 秒 720p 的一段视频一次就要花掉约 10 点。这决定了它更像把已有订阅用起来的工具，而不是一条免费出片通道。</p>
+<p>数字也要看条件。自检通过项、内存与关掉浏览器的耗时，以及一份测试账号上记下的额度价格，都是作者单机单账号的自行测量，独立的第三方评测目前未见；仓库只有六次提交、一位维护者、没有正式发布版本，属于刚起步的项目。DEV Community 那篇架构稿也把界面改版、会话过期和反自动化列为这条路的固有代价，并建议用专用账号、核对校验值、给失败任务留重试路径。</p>
+<p>所以适合的人比较具体：已经有 Google AI 订阅、想让 agent 按脚本批量出短片或配图，并且愿意拿一个不重要的账号先试、把额度上限调低的人。主力 Google 账号、公司政策不允许自动化第三方站点、或者需要一份有服务条款可查的正式接口，就先别用它替掉官方开发者渠道。想试的话，从一条三秒的短片开始，核对额度估算和 Flow 的实际价格是否对得上，再决定要不要把队列接进日常流程。</p>
+<h2>参考来源</h2>
+<p class="fetch-date">数据抓取：2026-12-30</p>
+<ul class="sources">
+  <li>仓库说明文档 — <a href="https://raw.githubusercontent.com/andrew-babo/gflow4ai/main/README.md" target="_blank" rel="noopener">链接</a> — 功能、队列与账号隔离、额度护栏与官方局限的完整口径</li>
+  <li>ExplainX 独立核对 — <a href="https://www.explainx.ai/blog/gflow4ai-open-source-google-flow-mcp-rest-agents-multi-account-queue-terms-risk-december-2026" target="_blank" rel="noopener">链接</a> — 对照 Google 额度帮助页，指出账户风险与尚无独立评测</li>
+  <li>AI Matter 独立报道 — <a href="https://aimatter.in/2026/12/29/an-open-tool-lets-ai-agents-make-videos-in" target="_blank" rel="noopener">链接</a> — 站点改版致失效与 Google 2027 年接口政策的时间点</li>
+  <li>DEV Community 架构稿 — <a href="https://dev.to/tdjiwhmoznae/gflow4ai-turn-your-own-google-flow-account-into-an-agent-controlled-studio-296j" target="_blank" rel="noopener">链接</a> — Trending 热度、队列与账号隔离范式及运维清单</li>
+</ul>
+<footer>👤 fly的AI学习 | 每日更新 AI 大模型最新动态</footer>
+</div>
+</body>
+</html>

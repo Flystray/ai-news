@@ -104,7 +104,8 @@
     "lymvista/DeskDive",
     "anshpay/simbox",
     "nexu-io/opengame",
-    "context-dot-dev/blood-browser"
+    "context-dot-dev/blood-browser",
+    "andrew-babo/gflow4ai"
   ],
   "meta": [
     {
@@ -428,6 +429,13 @@
       "org": "context-dot-dev",
       "topic": "headless-browser",
       "title": "blood-browser 把无头浏览器压到 26MB"
+    },
+    {
+      "repo": "andrew-babo/gflow4ai",
+      "date": "2026-12-30",
+      "org": "andrew-babo",
+      "topic": "agent-creative-studio",
+      "title": "GFlow4AI 让 agent 排队出图和视频"
     }
   ]
 }
