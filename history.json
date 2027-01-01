@@ -105,7 +105,8 @@
     "anshpay/simbox",
     "nexu-io/opengame",
     "context-dot-dev/blood-browser",
-    "andrew-babo/gflow4ai"
+    "andrew-babo/gflow4ai",
+    "INK-Q/agy-fast"
   ],
   "meta": [
     {
@@ -436,6 +437,13 @@
       "org": "andrew-babo",
       "topic": "agent-creative-studio",
       "title": "GFlow4AI 让 AI 助手用 Flow 出图出视频"
+    },
+    {
+      "repo": "INK-Q/agy-fast",
+      "date": "2027-01-01",
+      "org": "INK-Q",
+      "topic": "coding-agent-accelerator",
+      "title": "agy-fast 合并 Antigravity 工具调用"
     }
   ]
 }
