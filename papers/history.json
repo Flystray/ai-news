@@ -183,6 +183,29 @@
       "html": "reports/2026-12-26-sdq.html",
       "pushed": true,
       "url": "https://flystray.github.io/ai-news/papers/2026-12-26-sdq.html"
+    },
+    {
+      "date": "2027-01-02",
+      "arxiv_id": "2612.48268",
+      "title": "Replacing Serial Denoising with Parallel Mixtures for Generative Recommendation",
+      "short": "SwiftDiff",
+      "venue": "arXiv (cs.IR preprint)",
+      "score": 90,
+      "family": "parallel-mixture-one-pass",
+      "authors": [
+        "Chen",
+        "Zhang",
+        "Mi",
+        "Luo",
+        "Kong",
+        "Cheng",
+        "Zhuo",
+        "Li"
+      ],
+      "slug": "swiftdiff",
+      "file": "digests/2027-01-02-swiftdiff.md",
+      "html": "reports/2027-01-02-swiftdiff.html",
+      "pushed": false
     }
   ]
 }
